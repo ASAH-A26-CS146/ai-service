@@ -64,7 +64,7 @@ Python 3.13, scikit-learn, TensorFlow/Keras (hanya untuk BiLSTM pembanding), pan
 ## Struktur Folder
 
 ```
-ai/
+ai-ae-1/
   README.md
   notebooks/
     NBQ_Training_BloomCraft_v2.ipynb   # pelatihan, perbandingan, data tambahan, uji
@@ -86,7 +86,7 @@ ai/
   hasil/                               # hasil uji LLM
     uji_llm_A.csv   
     uji_llm_B.csv      
-requirements.txt   .env.example
+requirements.txt  
 ```
 
 ## Data
@@ -139,7 +139,7 @@ Dua model dibandingkan dengan **data, split, dan metrik yang sama** (accuracy, m
 | TF-IDF + Logistic Regression | 0,9673 ± 0,0211 | 0,9668 ± 0,0202 |
 | BiLSTM | 0,9546 ± 0,0218 | 0,9528 ± 0,0215 |
 
-TF-IDF + LR lebih tinggi pada 4 dari 5 ulangan. Selisihnya tidak besar dibanding simpangan baku, jadi kedua model cukup dekat. **Alasan memilih TF-IDF + LR:** performa sama atau lebih baik, pelatihan sekitar 240 kali lebih cepat (pada satu kali jalan), ukuran model sekitar 24 kali lebih kecil.
+TF-IDF + LR lebih tinggi pada 4 dari 5 ulangan. Selisihnya tidak besar dibanding simpangan baku, jadi kedua model cukup dekat. **Alasan memilih TF-IDF + LR:** performa sama atau lebih baik serta pelatihan sekitar 240 kali lebih cepat (pada satu kali jalan), ukuran model sekitar 24 kali lebih kecil.
 
 ## Peningkatan Model
 
@@ -274,7 +274,7 @@ print(nbq)   # {'next_action': 'tanya_warna', 'confidence': ...}
 ## Sumber dan Referensi
 
 - Dataset NBQ: tim Data Science (DS-1) Capstone BloomCraft AI, sintetis.
-- Data tambahan: AE-1, sintetis (`data/catatan_data_tambahan_ae1.md`).
+- Data tambahan: AE-1, sintetis (`data/data_tambahan_ae1.csv`).
 - scikit-learn (TfidfVectorizer, LogisticRegression, StratifiedGroupKFold), TensorFlow/Keras, Google Gemini API (`google-genai`).
 - Capstone Playbook Asah 2026.
 
