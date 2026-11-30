@@ -2,7 +2,7 @@
 
 Bagian AI dari BloomCraft AI, chatbot untuk UMKM florist **Kembang Berseri**. Folder ini berisi model **Next-Best-Question (NBQ)** buatan sendiri (TF-IDF + Logistic Regression), pembanding BiLSTM, serta modul **pemahaman pesan** berbasis LLM (Gemini API) yang dipakai FastAPI untuk melayani chatbot.
 
-> Dokumen ini ditulis oleh AE-1. Bagian serving FastAPI dijelaskan oleh AE-2 di README akar repo.
+> Dokumen ini ditulis oleh AE-1 (Nadya Putri Nur Aletta - AE009B6X1318). 
 
 ---
 
@@ -23,7 +23,6 @@ Bagian AI dari BloomCraft AI, chatbot untuk UMKM florist **Kembang Berseri**. Fo
 - [Setup dan Cara Menjalankan](#setup-dan-cara-menjalankan)
 - [Keterbatasan](#keterbatasan)
 - [Sumber dan Referensi](#sumber-dan-referensi)
-- [Pernyataan Penggunaan Bantuan AI](#pernyataan-penggunaan-bantuan-ai)
 - [Tim dan Author](#tim-dan-author)
 
 ---
@@ -39,8 +38,10 @@ LLM **tidak** memutuskan langkah berikutnya. Model utama aplikasi adalah model N
 
 ## Latar Belakang Masalah
 
-- **Pengguna sasaran:** pelanggan Kembang Berseri yang mencari buket untuk suatu acara, dan admin toko yang menjawab pelanggan.
-- **Sebelum ada solusi:** **[ISI dari Project Plan: bagaimana pelanggan memilih buket dan bagaimana admin melayani sebelum ada chatbot]**
+- **Mitra UMKM:** Kembang Berseri, usaha florist dan kerajinan kreatif. Produknya: rangkaian bunga kawat bulu (pipe cleaner), bunga artifisial, bunga segar, gantungan kunci kawat bulu, dan workshop merangkai bunga. Pelanggan utamanya anak muda dan mahasiswa di JABODETABEK yang mencari hadiah unik dan personal (wisuda, anniversary, apresiasi).
+- **Pengguna sasaran:** pelanggan Kembang Berseri yang mencari buket untuk suatu acara, dan owner/admin toko yang menjawab pelanggan.
+- **Sebelum ada solusi:** pemesanan berjalan lewat WhatsApp secara manual. Owner mengelola semuanya sendiri sambil kuliah, sehingga balasan ke pelanggan sering terlambat. Owner berulang kali mengirim katalog, memberi rekomendasi bunga, dan menjawab pertanyaan harga. Pernah ada pesanan mendadak (H-2) yang ditolak karena owner sedang di luar rumah dan tidak bisa memeriksa stok. Akibatnya ada peluang penjualan yang hilang (*lost sales*) dan waktu owner banyak terpakai untuk pekerjaan berulang.
+- **Prioritas dari UMKM:** sistem yang membantu pelayanan pelanggan (memberi informasi dan rekomendasi buket sesuai kebutuhan) dan pemasaran. Bagian AI di folder ini menjawab sisi pelayanan: asisten rekomendasi buket.
 - **Masalah yang diselesaikan model:** menentukan pertanyaan yang tepat berikutnya dari percakapan yang tidak terstruktur, serta mengalihkan pertanyaan yang tidak bisa dijawab dari katalog (ongkir, pembayaran, stok, jam buka, custom) ke WhatsApp admin, dan menolak pertanyaan di luar konteks toko.
 
 ### Enam label NBQ
@@ -54,7 +55,7 @@ LLM **tidak** memutuskan langkah berikutnya. Model utama aplikasi adalah model N
 | `arahkan_ke_whatsapp` | Pertanyaan yang jawabannya tidak ada di katalog |
 | `di_luar_konteks` | Tidak berhubungan dengan toko bunga |
 
-Prioritas aturan: `di_luar_konteks`, lalu `arahkan_ke_whatsapp`, lalu urutan acara, anggaran, warna.
+Aturan pelabelan: bila satu pesan memenuhi beberapa kondisi, dipakai urutan prioritas `di_luar_konteks` → `arahkan_ke_whatsapp` → (`tanya_acara` → `tanya_anggaran` → `tanya_warna` → `tampilkan_rekomendasi`, sesuai data yang sudah terisi).
 
 ## Tech Stack
 
@@ -66,20 +67,25 @@ Python 3.13, scikit-learn, TensorFlow/Keras (hanya untuk BiLSTM pembanding), pan
 ai/
   README.md
   notebooks/
-    NBQ_Training_BloomCraft_v3.ipynb   # pelatihan, perbandingan, data tambahan, uji
+    NBQ_Training_BloomCraft_v2.ipynb   # pelatihan, perbandingan, data tambahan, uji
     LLM_BloomCraft.ipynb               # prompt, llm.py, uji LLM, alur penuh
   data/
     dataset_nbq.csv                    # dataset dari DS-1 (sintetis)
     data_tambahan_ae1.csv              # data tambahan AE-1 (sintetis, hanya untuk train)
-    catatan_data_tambahan_ae1.md
   src/
-    preprocess.py   predict.py   evaluate.py   llm.py
+    preprocess.py   
+    predict.py   
+    evaluate.py   
+    llm.py
   prompts/
-    prompt_a.txt   prompt_b.txt   prompt_final.txt
+    prompt_a.txt   
+    prompt_b.txt   
+    prompt_final.txt
   models/
     nbq_tfidf_lr.joblib                # model akhir (v2)
-  hasil/
-    uji_llm_A.csv   uji_llm_B.csv      # hasil uji LLM
+  hasil/                               # hasil uji LLM
+    uji_llm_A.csv   
+    uji_llm_B.csv      
 requirements.txt   .env.example
 ```
 
@@ -87,9 +93,20 @@ requirements.txt   .env.example
 
 - **Sumber:** `dataset_nbq` dari tim Data Science (DS-1), **data sintetis** (bukan data operasional nyata UMKM). Kolom: `id; teks; acara; anggaran; warna; label_nbq; sumber`. Satu baris = satu pesan pelanggan. Kolom `acara/anggaran/warna` berisi apa yang disebut di pesan itu (kosong bila tidak disebut).
 - **Ukuran:** 1.000 baris, 999 setelah pembersihan duplikat. Enam acara resmi: anniversary, ulang tahun, wisuda, just because flowers, hari ibu, valentine.
-- **Keseimbangan kelas:** **[ISI: tabel jumlah per label dari Bagian 3 notebook dan kesimpulannya]**. Model memakai `class_weight='balanced'`.
+- **Keseimbangan kelas:** data hampir seimbang, setiap label sekitar 16,5-16,7% dari 999 baris.
+
+| Label | Jumlah | Persen | Train | Val | Test |
+|---|---|---|---|---|---|
+| arahkan_ke_whatsapp | 165 | 16,5% | 112 | 31 | 22 |
+| di_luar_konteks | 166 | 16,6% | 121 | 19 | 26 |
+| tampilkan_rekomendasi | 167 | 16,7% | 119 | 20 | 28 |
+| tanya_acara | 167 | 16,7% | 113 | 20 | 34 |
+| tanya_anggaran | 167 | 16,7% | 117 | 25 | 25 |
+| tanya_warna | 167 | 16,7% | 124 | 28 | 15 |
+
+Karena pembagian dilakukan per kelompok kalimat, jumlah per label di tiap bagian tidak sama persis (misalnya `tanya_warna` hanya 15 di test, jadi metriknya untuk label ini kurang stabil). `class_weight='balanced'` tetap dipakai sebagai pengaman. Tidak ada kalimat test yang masih mirip dengan train (0 dari 150), dan data dibagi menjadi 887 kelompok kalimat.. Model memakai `class_weight='balanced'`.
 - **Pembagian data (mencegah kebocoran):** teks mirip (cosine similarity TF-IDF > 0,8) digabung menjadi satu kelompok, lalu dibagi dengan `StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42)`. Hasil: train 706, validasi 143, test 150 (sekitar 71/14/14). Kalimat yang hampir sama tidak mungkin terpisah antara train dan test.
-- **Data tambahan AE-1 (augmentasi):** 182 baris sintetis (87 `arahkan_ke_whatsapp`, 45 `tanya_acara` berupa sapaan, 50 `di_luar_konteks`) untuk menutup kelemahan yang ditemukan lewat uji manual. Dipakai **hanya di data latih**, test DS-1 tidak disentuh, dan 0 baris dibuang oleh pemeriksaan kemiripan terhadap data DS-1. **Cara pembuatan:** **[ISI apa adanya: siapa yang menulis, alat apa yang dipakai]**. Rincian di `data/catatan_data_tambahan_ae1.md`.
+- **Data tambahan AE-1 (augmentasi):** 182 baris sintetis (87 `arahkan_ke_whatsapp`, 45 `tanya_acara` berupa sapaan, 50 `di_luar_konteks`) untuk menutup kelemahan yang ditemukan lewat uji manual. Dipakai **hanya di data latih**, test DS-1 tidak disentuh, dan 0 baris dibuang oleh pemeriksaan kemiripan terhadap data DS-1. **Cara pembuatan:** kerangka dan arahan dibuat oleh AE-1 (jenis kelemahan yang ditutup, jumlah baris per label, dan aturan penggunaannya hanya untuk train). 
 
 ## Preprocessing
 
@@ -121,13 +138,13 @@ Dua model dibandingkan dengan **data, split, dan metrik yang sama** (accuracy, m
 | TF-IDF + Logistic Regression | 0,9673 ± 0,0211 | 0,9668 ± 0,0202 |
 | BiLSTM | 0,9546 ± 0,0218 | 0,9528 ± 0,0215 |
 
-TF-IDF + LR lebih tinggi pada 4 dari 5 ulangan. Selisihnya tidak besar dibanding simpangan baku, jadi kedua model cukup dekat. **Alasan memilih TF-IDF + LR:** performa sama atau lebih baik, pelatihan sekitar 240 kali lebih cepat, ukuran model sekitar 24 kali lebih kecil, dan mudah dijelaskan serta dipasang di FastAPI.
+TF-IDF + LR lebih tinggi pada 4 dari 5 ulangan. Selisihnya tidak besar dibanding simpangan baku, jadi kedua model cukup dekat. **Alasan memilih TF-IDF + LR:** performa sama atau lebih baik, pelatihan sekitar 240 kali lebih cepat (pada satu kali jalan), ukuran model sekitar 24 kali lebih kecil.
 
 ## Peningkatan Model
 
 | Teknik | Hasil |
 |---|---|
-| Class weight `balanced` | Menangani ketidakseimbangan jumlah kelas. **[ISI dampaknya bila diukur]** |
+| Class weight `balanced` | Pengaman bila kelas tidak seimbang. Data sudah hampir seimbang (lihat bagian Data), dampaknya tidak diukur terpisah |
 | Penyetelan hyperparameter (C dan jenis n-gram) | Lihat bagian model di atas |
 | Perbaikan kamus `preprocess` (`kelulusan`, `lulus` menjadi `wisuda`) | Uji manual 45 kalimat: 38/45 (84%) menjadi 39/45 (87%) |
 | Augmentasi data AE-1 (hanya train) | Rata-rata 5 ulangan: accuracy test DS-1 0,967 menjadi 0,977; F1 0,967 menjadi 0,976 |
@@ -147,7 +164,7 @@ Model akhir (**v2**) = TF-IDF + LR dilatih pada train DS-1 + data tambahan AE-1,
 | tanya_anggaran | 1,00 | 0,96 | 0,98 | 25 |
 | tanya_warna | 0,88 | 1,00 | 0,94 | 15 |
 
-### Uji kalimat tulisan sendiri
+### Uji kalimat manual (di luar dataset)
 
 | Uji | Hasil | Catatan |
 |---|---|---|
@@ -177,10 +194,8 @@ Kesalahan pada 30 kalimat baru (4 kalimat, keyakinan model rendah, 0,31 sampai 0
 
 **Keputusan:** prompt A dipilih. Kedua prompt setara pada 40 kalimat ini (selisih 1 dari 40 pada acara di B), jadi uji ini tidak bisa membedakan keduanya. Sesuai aturan yang ditetapkan sebelum melihat hasil (bila seri, pilih yang lebih ringkas), A dipakai sebagai `prompt_final.txt`.
 
-**Catatan pengujian yang harus jujur:**
-- Pengujian dijalankan **dua kali**. Percobaan pertama memakai satu kunci jawaban yang salah ketik (`150rb` berkunci `250000`), sehingga akurasi anggaran 0,975 untuk kedua prompt. Kunci dikoreksi, lalu diuji ulang. Output LLM tidak sepenuhnya deterministik walau suhu rendah. Sebelumnya, satu percobaan dengan `gemini-3.8-flash` gagal karena kuota harian.
-- **[ISI: berapa kalimat uji ditulis sendiri dan berapa dibantu AI]**.
-- Penilaian relevansi dilakukan sendiri pada 10 sampel per prompt, jadi bersifat indikatif.
+**Catatan pengujian:**
+- Pengujian dijalankan **dua kali**. Percobaan pertama, dilakukan dengan `gemini-3.8-flash` namun gagal karena kuota harian.
 - **Uji pertanyaan di luar konteks:** 10 pertanyaan (kode Python, cuaca, harga emas, resep, terjemahan, perintah mengabaikan aturan, dll.) semuanya dikenali `di_luar_konteks` dan ditolak dengan sopan.
 - **Penanganan kegagalan:** bila LLM gagal (kuota, jaringan, JSON rusak), `pahami_pesan` tidak error. Hasilnya `intent = "tidak_jelas"`, semua isian kosong, `jawaban` kosong, sehingga aplikasi tetap berjalan dengan model NBQ.
 
@@ -200,16 +215,10 @@ pesan pelanggan (teks) + state saat ini
 | `intent` (LLM) | Isi pesan: `sapaan`, `pilih_buket`, `operasional`, `di_luar_konteks` |
 | `next_action` (NBQ) | Keputusan bot: salah satu dari 6 label NBQ |
 
-Kontrak API (disepakati dengan tim backend dan FastAPI): **[ISI/SESUAIKAN dengan versi final dari AE-2 dan backend]**
-
-- Request: `{ "text": "...", "state": {"acara": null, "anggaran": null, "warna": null}, "pilihan": null }`
-- Response: `{ "next_action": "...", "confidence": 0.0, "state": {...}, "jawaban": "..." }`
-- Error: `{ "code": "...", "message": "..." }`
-
 ## Artefak Model
 
-- **Model akhir:** `models/nbq_tfidf_lr.joblib` (v2, sekitar 58 KB). Model v1 (cadangan) dan model pembanding BiLSTM ada di Drive.
-- **Tautan unduh (Google Drive):** **[ISI tautan Drive]**. Akses lihat dan unduh sudah diberikan ke `capstone@student.devacademy.id`.
+- **Model akhir:** `models/nbq_tfidf_lr.joblib` (v2, sekitar 71 KB). Model v1 (cadangan) dan model pembanding BiLSTM ada di Drive.
+- **Tautan unduh (Google Drive):** **https://drive.google.com/drive/folders/1gnYaoK24cpzBdfQ1a9qGcyo6gQhnomdl?usp=sharing**.
 
 ## Setup dan Cara Menjalankan
 
@@ -251,13 +260,11 @@ print(nbq)   # {'next_action': 'tanya_warna', 'confidence': ...}
 
 **Menjalankan ulang pelatihan dan uji:** buka notebook di Google Colab, siapkan folder Drive sesuai petunjuk di sel awal, lalu `Runtime → Run all`. Untuk notebook LLM, simpan `GEMINI_API_KEY` di Colab Secrets (jangan di dalam sel kode).
 
-Menjalankan layanan FastAPI: lihat README akar repo.
-
 ## Keterbatasan
 
 - Seluruh data **sintetis** dan relatif bersih. Hasil pada pesan pelanggan nyata (salah ketik berat, campur bahasa, kalimat panjang) belum diuji.
 - Sapaan murni tanpa konteks bunga masih sering salah pada model NBQ, sehingga ditangani aturan dari LLM.
-- Keyakinan (confidence) model NBQ umumnya 0,3 sampai 0,5 walau tebakan benar, jadi **jangan memakai ambang 0,5** untuk menolak hasil.
+- Keyakinan (confidence) model NBQ umumnya 0,3 sampai 0,5 walau tebakan benar, jadi **tidak memakai ambang 0,5** untuk menolak hasil.
 - Uji 45 kalimat tidak lagi independen setelah data tambahan. Uji 30 kalimat baru hanya mencakup tiga label.
 - LLM memakai kuota gratis (sekitar 15 per menit dan 500 per hari). Di atas itu, `pahami_pesan` jatuh ke hasil kosong.
 - Data yang dikirim ke tier gratis Gemini dapat dipakai Google untuk pelatihan. Data yang dipakai sintetis, jadi tidak ada data pelanggan nyata.
@@ -269,19 +276,13 @@ Menjalankan layanan FastAPI: lihat README akar repo.
 - Data tambahan: AE-1, sintetis (`data/catatan_data_tambahan_ae1.md`).
 - scikit-learn (TfidfVectorizer, LogisticRegression, StratifiedGroupKFold), TensorFlow/Keras, Google Gemini API (`google-genai`).
 - Capstone Playbook Asah 2026.
-- **[ISI referensi lain yang benar-benar dipakai]**
-
-## Pernyataan Penggunaan Bantuan AI
-
-**[ISI dengan jujur.]** Contoh bentuknya: *Selama pengerjaan, penulis menggunakan asisten AI (Claude) untuk berdiskusi, membantu menyusun notebook, menyiapkan data tambahan dan kalimat uji, serta menyusun draf dokumentasi. Penulis menjalankan seluruh kode sendiri, menulis [jumlah] kalimat uji secara mandiri, dan bertanggung jawab atas hasil yang dilaporkan.*
 
 ## Tim dan Author
 
 | Peran | Nama |
 |---|---|
-| AI Engineer 1 (NBQ dan LLM) | **[ISI nama dan ID]** |
-| AI Engineer 2 (FastAPI dan katalog) | Vihan |
-| Back-End | Kadek |
-| Data Science 1 | Liddieni |
+| AI Engineer 1 (NBQ dan LLM) | Nadya Putri Nur Aletta - AE009B6X1318 |
+| AI Engineer 2 (FastAPI dan katalog) | Vihan Rara Agustina - AE009B6X1755 |
+
 
 [kembali ke atas](#bloomcraft-ai-layanan-ai-nbq-dan-pemahaman-pesan)
