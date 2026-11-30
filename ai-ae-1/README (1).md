@@ -104,7 +104,8 @@ requirements.txt   .env.example
 | tanya_anggaran | 167 | 16,7% | 117 | 25 | 25 |
 | tanya_warna | 167 | 16,7% | 124 | 28 | 15 |
 
-Karena pembagian dilakukan per kelompok kalimat, jumlah per label di tiap bagian tidak sama persis (misalnya `tanya_warna` hanya 15 di test, jadi metriknya untuk label ini kurang stabil). `class_weight='balanced'` tetap dipakai sebagai pengaman. Tidak ada kalimat test yang masih mirip dengan train (0 dari 150), dan data dibagi menjadi 887 kelompok kalimat.. Model memakai `class_weight='balanced'`.
+Karena pembagian dilakukan per kelompok kalimat, jumlah per label di tiap bagian tidak sama persis (misalnya `tanya_warna` hanya 15 di test, jadi metriknya untuk label ini kurang stabil). `class_weight='balanced'` tetap dipakai sebagai pengaman. Tidak ada kalimat test yang masih mirip dengan train (0 dari 150), dan data dibagi menjadi 887 kelompok kalimat.
+
 - **Pembagian data (mencegah kebocoran):** teks mirip (cosine similarity TF-IDF > 0,8) digabung menjadi satu kelompok, lalu dibagi dengan `StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42)`. Hasil: train 706, validasi 143, test 150 (sekitar 71/14/14). Kalimat yang hampir sama tidak mungkin terpisah antara train dan test.
 - **Data tambahan AE-1 (augmentasi):** 182 baris sintetis (87 `arahkan_ke_whatsapp`, 45 `tanya_acara` berupa sapaan, 50 `di_luar_konteks`) untuk menutup kelemahan yang ditemukan lewat uji manual. Dipakai **hanya di data latih**, test DS-1 tidak disentuh, dan 0 baris dibuang oleh pemeriksaan kemiripan terhadap data DS-1. **Cara pembuatan:** kerangka dan arahan dibuat oleh AE-1 (jenis kelemahan yang ditutup, jumlah baris per label, dan aturan penggunaannya hanya untuk train). 
 
