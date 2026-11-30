@@ -217,7 +217,7 @@ pesan pelanggan (teks) + state saat ini
 
 ## Artefak Model
 
-- **Model akhir:** `models/nbq_tfidf_lr.joblib` (v2, sekitar 71 KB). Model v1 (cadangan) dan model pembanding BiLSTM ada di Drive.
+- **Model akhir:** `models/nbq_tfidf_lr.joblib` (v2, sekitar 58 KB). Model v1 (cadangan) dan model pembanding BiLSTM ada di Drive.
 - **Tautan unduh (Google Drive):** **https://drive.google.com/drive/folders/1gnYaoK24cpzBdfQ1a9qGcyo6gQhnomdl?usp=sharing**.
 
 ## Setup dan Cara Menjalankan
