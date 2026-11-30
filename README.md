@@ -2,7 +2,7 @@
 
 Bagian AI dari BloomCraft AI, chatbot untuk UMKM florist **Kembang Berseri**. Folder ini berisi model **Next-Best-Question (NBQ)** buatan sendiri (TF-IDF + Logistic Regression), pembanding BiLSTM, serta modul **pemahaman pesan** berbasis LLM (Gemini API) yang dipakai FastAPI untuk melayani chatbot.
 
-> Dokumen ini ditulis oleh AE-1 (Nadya Putri Nur Aletta - AE009B6X1318). 
+> Dokumen ini ditulis oleh AE-1 (Nadya Putri Nur Aletta - AE009B6X1318) & AE-2 (Vihan Rara Agustina - AE009B6X1755). 
 
 ---
 
