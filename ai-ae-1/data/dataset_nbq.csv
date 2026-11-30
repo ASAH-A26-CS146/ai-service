@@ -1,0 +1,1001 @@
+﻿id;teks;acara;anggaran;warna;label_nbq;sumber
+NBQ0001;Kak, aku mau kirim buket buat orang spesial, budget 100rb. Cocoknya yang mana?;;100000;;tanya_acara;sintetis
+NBQ0002;Aku cari buket buat wisda nanti, kira-kira pilih yang mana?;wisuda;;;tanya_anggaran;sintetis
+NBQ0003;Untuk Valentine, aku siapin Rp200.000.;valentine;200000;;tanya_warna;sintetis
+NBQ0004;Buket buat ultah sahabat, budget 150rb, pengen pink pastel ya kak.;ulang tahun;150000;pink pastel;tampilkan_rekomendasi;sintetis
+NBQ0005;Kalau kirim buket ke Bogor malam ini, ongkir pastinya berapa kak?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0006;Laptop kuliah yang baterainya awet rekomendasinya apa?;;;;di_luar_konteks;sintetis
+NBQ0007;Mau bunga buat Hari Ibu, temanya merah marun. Ada ide buket?;hari ibu;;merah marun;tanya_anggaran;sintetis
+NBQ0008;Anniv bulan depan, dana 175k.;anniversary;175000;;tanya_warna;sintetis
+NBQ0009;Min, ada buket warna lilac dengan budjet 100rb? Aku belum tentuin momennya.;;100000;lilac;tanya_acara;sintetis
+NBQ0010;Valentine buat pacar, dana 250k, bunganya warna merah. Minta rekomendasi dong.;valentine;250000;merah;tampilkan_rekomendasi;sintetis
+NBQ0011;Cara pakai rumus VLOOKUP di Excel gimana ya?;;;;di_luar_konteks;sintetis
+NBQ0012;Pengen kirim bunga buat teman tanpa acara khusus, sukanya warna putih.;just because flowers;;putih;tanya_anggaran;sintetis
+NBQ0013;buket wisuda 200rb;wisuda;200000;;tanya_warna;sintetis
+NBQ0014;Saya ingin buket anniversary dengan anggaran 180 ribu, warna peach, nuansanya kalem.;anniversary;180000;peach;tampilkan_rekomendasi;sintetis
+NBQ0015;Buat Valentine, budget 200rb warna merah. Bisa custom bentuk di luar katalog?;valentine;200000;merah;arahkan_ke_whatsapp;sintetis
+NBQ0016;Halo kak, aku suka buket warna biru muda, tapi belum tahu mau dipakai untuk apa.;;;biru muda;tanya_acara;sintetis
+NBQ0017;bday adik 120k, warnanya nyusul ya min;ulang tahun;120000;;tanya_warna;sintetis
+NBQ0018;Buat Hari Ibu ya, budjet 160rb, pengen warna ungu.;hari ibu;160000;ungu;tampilkan_rekomendasi;sintetis
+NBQ0019;Kalau pesan sekarang, bisa dipastikan dikirim besok jam 7 pagi?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0020;Minta resep mie goreng tanpa telur dong.;;;;di_luar_konteks;sintetis
+NBQ0021;"Min, aku mau bunga pipe cleaner yang lucu buat dikasih ke orang, danaku Rp130.000; prefer biru pastel hehe?";;130000;biru pastel;tanya_acara;sintetis
+NBQ0022;Bagaimana cara kompres file ZIP.;;;;di_luar_konteks;sintetis
+NBQ0023;mau beli bouquet untuk ultah;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0024;Kak, mau lihat inspirasi rangkaian bunga buatan di toko ini, budget-nya 80k min?;;80000;;tanya_acara;sintetis
+NBQ0025;hari ibu mau kasih buket aja. Pengennya navy;hari ibu;;navy;tanya_anggaran;sintetis
+NBQ0026;"terkait pesan buket pipe cleaner; Bisa delivery ke area yang belum tercantum di website?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0027;Untuk hari kasih sayang nanti aku mau yang kesannya hangat.;valentine;;;tanya_anggaran;sintetis
+NBQ0028;hari kasih sayang nih. putih ya, dananya Rp160.000;valentine;160000;putih;tampilkan_rekomendasi;sintetis
+NBQ0029;Contoh pseudocode pencarian biner dong min?;;;;di_luar_konteks;sintetis
+NBQ0030;Tolong bantu, Bagaimana menghitung peluang ambil dua kelereng kak?;;;;di_luar_konteks;sintetis
+NBQ0031;Tolong bantu, Kalau mau bikin omelet, telurnya dikocok berapa lama?;;;;di_luar_konteks;sintetis
+NBQ0032;buat hadiah iseng tanpa acara khusus kak;just because flowers;;;tanya_anggaran;sintetis
+NBQ0033;Boleh tanya, mau pesan bouquet buat wisudaan, budget Rp 350.000. Bisa dikirim hari yang sama kalau pesan mendadak?;wisuda;350000;;arahkan_ke_whatsapp;sintetis
+NBQ0034;bingung pilih bunga buat Valentine;valentine;;;tanya_anggaran;sintetis
+NBQ0035;mau pesan buket, warna putih. Berapa ongkir pasti kalau kirim ke Bogor malam ini?;;;putih;arahkan_ke_whatsapp;sintetis
+NBQ0036;bunga deposito bank itu dihitung gimana?;;;;di_luar_konteks;sintetis
+NBQ0037;ada bouquet yg cocok buat ulang tahun?. Pengennya biru pastel;ulang tahun;;biru pastel;tanya_anggaran;sintetis
+NBQ0038;bunga pinjaman motor berapa persen?;;;;di_luar_konteks;sintetis
+NBQ0039;Permisi, soal layanan buket pipe cleaner, Bisa cetak label nama brand untuk pesanan event kantor?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0040;Haloo, mau bouquet wisuda adik, modal Rp 250.000, pilih warna putih tulang ya min;wisuda;250000;putih tulang;tampilkan_rekomendasi;sintetis
+NBQ0041;mau order buket Hari Ibu sekitar Rp260.000;hari ibu;260000;;tanya_warna;sintetis
+NBQ0042;buket buat hadiah Hari Ibu yg peach ya;hari ibu;;peach;tanya_anggaran;sintetis
+NBQ0043;"Mau konfirmasi, mau pesan buket untuk kelulusan kuliah, budget 220 ribu; Apakah stok bunga pipe cleaner tertentu tersedia untuk hari ini?";wisuda;220000;;arahkan_ke_whatsapp;sintetis
+NBQ0044;Min, hari ibu buat emak pengen buket warna belum ditentuin, budget 230 ribu?;hari ibu;230000;;tanya_warna;sintetis
+NBQ0045;"Min, mau pesan buket pipe cleaner, budget 250 ribu; Bisa diberikan estimasi biaya di luar ongkir untuk packing khusus?";;250000;;arahkan_ke_whatsapp;sintetis
+NBQ0046;Saya ingin buket hadiah Hari Ibu dengan anggaran 150 ribu ya min;hari ibu;150000;;tanya_warna;sintetis
+NBQ0047;Permisi, boleh konsultasi pilih buket bunga hehe?;;;;tanya_acara;sintetis
+NBQ0048;Buat hari ibu, budget 90 ribu, warnanya terserah kak.;hari ibu;90000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0049;Rp210.000 buat Valentine nanti, maunya navy;valentine;210000;navy;tampilkan_rekomendasi;sintetis
+NBQ0050;Hai kak, aku punya Rp 180.000, mau buket anniversary pernikahan yang dominan kuning kak;anniversary;180000;kuning;tampilkan_rekomendasi;sintetis
+NBQ0051;Mau custom buket sederhana untuk ulangtahun dengan Rp 190.000?;ulang tahun;190000;;tanya_warna;sintetis
+NBQ0052;"min buket dong. Dana 200rb aja; acaranya belum ditentukan";;200000;;tanya_acara;sintetis
+NBQ0053;mau pesan bouquet buat anniversary sama pasangan, Ada diskon khusus untuk pesanan komunitas?;anniversary;;;arahkan_ke_whatsapp;sintetis
+NBQ0054;"Min aku cari buket dengan nuansa lembut, bisa bantu pilih, aku ada budget 75rb; warna krem kalau ada ya";;75000;krem;tanya_acara;sintetis
+NBQ0055;Boleh tanya, mau pesan bunga artificial buat random kasih bunga, budget 200rb. Ada aturan pengembalian dana jika kurir terlambat?;just because flowers;200000;;arahkan_ke_whatsapp;sintetis
+NBQ0056;birthday teman nanti pengin beli bunga, uangku Rp240.000?;ulang tahun;240000;;tanya_warna;sintetis
+NBQ0057;untuk pesanan khusus perlu DP berapa persen?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0058;saya mencari buket graduation dengan dana Rp70.000;wisuda;70000;;tanya_warna;sintetis
+NBQ0059;buket peach buat mothers day, max 300 ribu;hari ibu;300000;peach;tampilkan_rekomendasi;sintetis
+NBQ0060;bujet 300 ribu, buat aniv min;anniversary;300000;;tanya_warna;sintetis
+NBQ0061;kalau 90rb buat wisudaan yg sage green ada rekomendasi?;wisuda;90000;sage green;tampilkan_rekomendasi;sintetis
+NBQ0062;Tanaman hidroponik pakai nutrisi apa;;;;di_luar_konteks;sintetis
+NBQ0063;Min ada inspirasi bunga handmade buat anniv setahun. Penginnya nuansa baby blue;anniversary;;baby blue;tanya_anggaran;sintetis
+NBQ0064;Besok aku mau siapin hadiah bunga untuk Hari Ibu buat mama. Pilihanku warna oranye pastel nih;hari ibu;;oranye pastel;tanya_anggaran;sintetis
+NBQ0065;Untuk momen Valentine tahun ini, anggaran Rp65.000 dan pilihan tone oranye pastel kak;valentine;65000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0066;Min, Gimana membersihkan akuarium kecil;;;;di_luar_konteks;sintetis
+NBQ0067;terkait pesan bouquet. Untuk pesanan khusus perlu DP berapa persen?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0068;permisi, saya ingin mencari rangkaian bunga, budget 260 ribu;;260000;;tanya_acara;sintetis
+NBQ0069;ada rekomendasi bouquet?, budget 200 ribu;;200000;;tanya_acara;sintetis
+NBQ0070;Buat hari jadi hubungan, budget 95k, warna ikut saran florist.;anniversary;95000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0071;Siapin 110 ribu nih buat buket hadiah Hari Ibu ya min;hari ibu;110000;;tanya_warna;sintetis
+NBQ0072;"Aku lagi cari inspirasi bunga buat hadiah kecil di hari biasa; ada Rp 250.000, warnanya lavender ya min";just because flowers;250000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0073;boleh bantu pilih buket?;;;;tanya_acara;sintetis
+NBQ0074;buket buat ulang tahun, danaku 95k. suka cokelat;ulang tahun;95000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0075;cara bikin bunga dari kertas buat tugas sekolah?;;;;di_luar_konteks;sintetis
+NBQ0076;bisa kirim ke luar kota lewat ekspedisi khusus?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0077;Mau konfirmasi, mau pesan bouquet, budget Rp85.000, Untuk pengantaran ke apartemen perlu biaya tambahan nggak?;;85000;;arahkan_ke_whatsapp;sintetis
+NBQ0078;Siapin buket buat surprise kecil tanpa momen khusus nih.;just because flowers;;;tanya_anggaran;sintetis
+NBQ0079;Min pengin bunga yang warnanya soft dan nggak norak.;;;;tanya_acara;sintetis
+NBQ0080;permisi, saya ingin mencari rangkaian bunga;;;;tanya_acara;sintetis
+NBQ0081;lagi cari buket kecil, suka sage green;;;sage green;tanya_acara;sintetis
+NBQ0082;"Min, untuk pembelian bouquet; Bisa minta kirim tanpa logo toko pada kemasannya?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0083;arti bunga dalam puisi ini apa?;;;;di_luar_konteks;sintetis
+NBQ0084;Buat hadiah Hari Ibu, budget 135rb, warnanya terserah kak.;hari ibu;135000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0085;Buket pipe cleaner buat anniversary, ada Rp85.000 ya min;anniversary;85000;;tanya_warna;sintetis
+NBQ0086;saya mencari buket Hari Ibu dengan dana 60rb;hari ibu;60000;;tanya_warna;sintetis
+NBQ0087;Halo admin, mau pesan bouquet buat mother's day, budget 160 ribu, Berapa biaya tambahan untuk permintaan pengerjaan ekspres?;hari ibu;160000;;arahkan_ke_whatsapp;sintetis
+NBQ0088;Untuk valentin aku mau yang kesannya hangat?;valentine;;;tanya_anggaran;sintetis
+NBQ0089;Buket ngasih bunga cuma karena pengin yang nggak terlalu ramai ada pilihan dong;just because flowers;;;tanya_anggaran;sintetis
+NBQ0090;min, rekomendasi bunga buat ultahnya dong yg lavender ya;ulang tahun;;lavender;tanya_anggaran;sintetis
+NBQ0091;Lagi nyari bouquet ngasih bunga cuma karena pengin, bisa bantu pilih, maunya warna cokelat dong;just because flowers;;cokelat;tanya_anggaran;sintetis
+NBQ0092;Bagaimana cara pakai VLOOKUP beda sheet;;;;di_luar_konteks;sintetis
+NBQ0093;Min, Bagaimana cara menyimpan roti supaya nggak cepat keras.;;;;di_luar_konteks;sintetis
+NBQ0094;Buat hari kasih sayang, budget Rp140.000, warnanya terserah kak.;valentine;140000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0095;Permisi, soal layanan buket pipe cleaner. Berapa lama estimasi pengerjaan untuk custom yang sangat kompleks?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0096;boleh konsultasi soal pilihan bunga, budget 220 ribu yg salmon ya;;220000;salmon;tanya_acara;sintetis
+NBQ0097;cara nanam mawar dari biji di kebun?;;;;di_luar_konteks;sintetis
+NBQ0098;permisi, saya ingin mencari rangkaian bunga, budget Rp140.000;;140000;;tanya_acara;sintetis
+NBQ0099;ada buket yg simpel ga;;;;tanya_acara;sintetis
+NBQ0100;Kenapa pecahan negatif dikali negatif jadi positif;;;;di_luar_konteks;sintetis
+NBQ0101;mau belajar fotosintesis pada bunga;;;;di_luar_konteks;sintetis
+NBQ0102;hari jadi hubungan, budget Rp225.000, prefer pink;anniversary;225000;pink;tampilkan_rekomendasi;sintetis
+NBQ0103;Kayaknya mau beli bunga, tapi baru tahap lihat-lihat, 90 ribu hehe.;;90000;;tanya_acara;sintetis
+NBQ0104;Buat Hari Ibu buat mama, siapkan buket dengan batas Rp 260.000 dong kak;hari ibu;260000;;tanya_warna;sintetis
+NBQ0105;buket buat Valentine, warna rose pink;valentine;;rose pink;tanya_anggaran;sintetis
+NBQ0106;cara menghitung bunga tunggal matematika;;;;di_luar_konteks;sintetis
+NBQ0107;Buat hadiah Hari Ibu, budget 260 ribu, warna bebas.;hari ibu;260000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0108;"Boleh tanya, mau pesan buket pipe cleaner untuk surprise kecil tanpa momen khusus, budget Rp275.000; Untuk permintaan partai besar perlu persetujuan owner dulu nggak?";just because flowers;275000;;arahkan_ke_whatsapp;sintetis
+NBQ0109;ada ide hadiah berupa buket?, budget 240 ribu;;240000;;tanya_acara;sintetis
+NBQ0110;mau pesen dusty pink buat hadiah Hari Ibu harga sekitar 50 ribu;hari ibu;50000;dusty pink;tampilkan_rekomendasi;sintetis
+NBQ0111;buket salmon buat mothers day, max 230rb;hari ibu;230000;salmon;tampilkan_rekomendasi;sintetis
+NBQ0112;warna sage green, buat hari kasih sayang, Rp210.000 aja;valentine;210000;sage green;tampilkan_rekomendasi;sintetis
+NBQ0113;Mau pilih buket self reward tanpa momen tertentu yang cocok difoto nih;just because flowers;;;tanya_anggaran;sintetis
+NBQ0114;275rb cukup buat bunga biru pastel untuk birthday?;ulang tahun;275000;biru pastel;tampilkan_rekomendasi;sintetis
+NBQ0115;70rb cukup buat bunga putih tulang untuk hari kasih sayang?;valentine;70000;putih tulang;tampilkan_rekomendasi;sintetis
+NBQ0116;Aku ingin lihat inspirasi bunga artificial untuk hari wisuda, detail warnanya biru pastel;wisuda;;biru pastel;tanya_anggaran;sintetis
+NBQ0117;halo, ada rekomendasi rangkaian artificial yang simpel nggak, danaku Rp150.000 nih?;;150000;;tanya_acara;sintetis
+NBQ0118;kalau 110k buat hari ibu yg krem ada rekomendasi?;hari ibu;110000;krem;tampilkan_rekomendasi;sintetis
+NBQ0119;budget 65rb. kalau mau tukar produk setelah dibuat ada ketentuannya?;;65000;;arahkan_ke_whatsapp;sintetis
+NBQ0120;Min, mau pesan bouquet, warna ungu, Bisa ubah alamat pengiriman setelah pembayaran?;;;ungu;arahkan_ke_whatsapp;sintetis
+NBQ0121;Kalau momen Hari Ibu aku pilih warna lavender, siapkan sekitar Rp 300.000 dong;hari ibu;300000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0122;mothers day mau kasih buket aja yg merah marun ya;hari ibu;;merah marun;tanya_anggaran;sintetis
+NBQ0123;Sis, Naik kereta dari Jakarta ke Bandung perlu pesan tiket kapan;;;;di_luar_konteks;sintetis
+NBQ0124;ada jasa joki tugas kuliah?;;;;di_luar_konteks;sintetis
+NBQ0125;mau cari bunga buat seseorang. Warna cokelat;;;cokelat;tanya_acara;sintetis
+NBQ0126;birthday Rp220.000;ulang tahun;220000;;tanya_warna;sintetis
+NBQ0127;rekomendasi kado elektronik buat ultah;;;;di_luar_konteks;sintetis
+NBQ0128;sekadar kasih bunga nih, duitnya Rp65.000 aja;just because flowers;65000;;tanya_warna;sintetis
+NBQ0129;cara bikin undangan wisuda di Canva;;;;di_luar_konteks;sintetis
+NBQ0130;warna cokelat, buat graduation, 200rb aja;wisuda;200000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0131;Bagaimana membuat kalimat pasif bahasa Inggris dong.;;;;di_luar_konteks;sintetis
+NBQ0132;Min saran buket untuk self reward tanpa momen tertentu budget Rp60.000, prefer dusty pink ya min;just because flowers;60000;dusty pink;tampilkan_rekomendasi;sintetis
+NBQ0133;Untuk hadiah graduation day anggaranku 175k.;wisuda;175000;;tanya_warna;sintetis
+NBQ0134;buat anniv pernikahan, warna sage green. berapa ongkir pasti kalau kirim ke Bogor malam ini?;anniversary;;sage green;arahkan_ke_whatsapp;sintetis
+NBQ0135;Boleh tanya, Apakah kelinci bisa makan wortel setiap hari dong.;;;;di_luar_konteks;sintetis
+NBQ0136;Hai kak, aku butuh ide hadiah berupa bunga buat hari jadi kami ya kak;anniversary;;;tanya_anggaran;sintetis
+NBQ0137;Min ada contoh buket ukuran kecil, prefer biru pastel deh.;;;biru pastel;tanya_acara;sintetis
+NBQ0138;saya mencari buket putih tulang untuk anniv pernikahan dengan anggaran Rp275.000;anniversary;275000;putih tulang;tampilkan_rekomendasi;sintetis
+NBQ0139;"Mau buket cantik untuk anniv setahun; pilihan warnanya putih, dana Rp175.000.";anniversary;175000;putih;tampilkan_rekomendasi;sintetis
+NBQ0140;buat ultah. bisa pengiriman ke daerah pelosok kalau bayar tambahan?;ulang tahun;;;arahkan_ke_whatsapp;sintetis
+NBQ0141;mau beli bouquet untuk hadiah iseng tanpa acara khusus;just because flowers;;;tanya_anggaran;sintetis
+NBQ0142;buat Valentine, budget Rp130.000. bisa minta buket dirahasiakan dari penerima sampai waktu tertentu?;valentine;130000;;arahkan_ke_whatsapp;sintetis
+NBQ0143;bingung pilih bunga buat hadiah Hari Ibu;hari ibu;;;tanya_anggaran;sintetis
+NBQ0144;Kalau aku minta buket self reward tanpa momen tertentu tema dusty pink dengan 160rb, rekomendasinya apa kak;just because flowers;160000;dusty pink;tampilkan_rekomendasi;sintetis
+NBQ0145;"Permisi, soal layanan rangkaian bunga; Bisakah kirim ke dua alamat dari satu order?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0146;Kak, aku ingin merangkai buket custom tapi belum menetapkan acaranya plis?;;;;tanya_acara;sintetis
+NBQ0147;Aku mau order buket untuk ulangtahun minggu depan dong;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0148;180k buat ulang tahun, maunya putih tulang;ulang tahun;180000;putih tulang;tampilkan_rekomendasi;sintetis
+NBQ0149;surprise spontan tanpa acara khusus 260k pink;just because flowers;260000;pink;tampilkan_rekomendasi;sintetis
+NBQ0150;Kak aku suka bunga artificial, pengen pesan satu hehe;;;;tanya_acara;sintetis
+NBQ0151;wisudaan, ada ide buket? yg hijau mint ya;wisuda;;hijau mint;tanya_anggaran;sintetis
+NBQ0152;boleh bantu pilih buket?, budget 210k. Warna lavender;;210000;lavender;tanya_acara;sintetis
+NBQ0153;Adakah ide buket pipe cleaner buat mother's day, maunya warna sage green nih;hari ibu;;sage green;tanya_anggaran;sintetis
+NBQ0154;minnn ada pilihan buket?, budget 170 ribu;;170000;;tanya_acara;sintetis
+NBQ0155;Aku ingin buket mungil untuk graduation, total anggaran 300k ya min;wisuda;300000;;tanya_warna;sintetis
+NBQ0156;jadwal wisuda kampus kapan?;;;;di_luar_konteks;sintetis
+NBQ0157;saya mencari rangkaian bunga untuk surprise spontan tanpa acara khusus yg rose pink ya;just because flowers;;rose pink;tanya_anggaran;sintetis
+NBQ0158;kalau 50k untuk birthday bisa dapat apa?;ulang tahun;50000;;tanya_warna;sintetis
+NBQ0159;Tips menghindari mabuk perjalanan di mobil.;;;;di_luar_konteks;sintetis
+NBQ0160;Permisi, Kenapa suara gitar akustik beda dengan elektrik;;;;di_luar_konteks;sintetis
+NBQ0161;ada buket yg simpel ga, budget 95rb;;95000;;tanya_acara;sintetis
+NBQ0162;budget 260 ribu. apa bisa minta nota fisik dan cap toko?;;260000;;arahkan_ke_whatsapp;sintetis
+NBQ0163;buketnya buat apa masih bingung, aku ada 70rb;;70000;;tanya_acara;sintetis
+NBQ0164;Punya 100k buat hari ibu buat emak, rekomendasi yang cocok apa dong kak;hari ibu;100000;;tanya_warna;sintetis
+NBQ0165;cara edit foto graduation di hp;;;;di_luar_konteks;sintetis
+NBQ0166;"Permisi, mau pesan bunga artificial, warna biru pastel; Apakah owner bisa konsultasi langsung soal ide desain khusus?";;;biru pastel;arahkan_ke_whatsapp;sintetis
+NBQ0167;Min tolong cariin buket ulang tahun adik, dana 95 ribu ya min;ulang tahun;95000;;tanya_warna;sintetis
+NBQ0168;Kalau buat wisuda sahabat, yang merah dengan budget 90 ribu ada rekomendasi kak;wisuda;90000;merah;tampilkan_rekomendasi;sintetis
+NBQ0169;Buat ulang tahun, budget Rp85.000, warna apa aja boleh.;ulang tahun;85000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0170;buket buat hadiah tanpa acara khusus, danaku 120 ribu. suka pink;just because flowers;120000;pink;tampilkan_rekomendasi;sintetis
+NBQ0171;mau pesen untuk hari jadi hubungan yg biru muda ya;anniversary;;biru muda;tanya_anggaran;sintetis
+NBQ0172;self reward, budget Rp100.000, warna belum kepikiran;just because flowers;100000;;tanya_warna;sintetis
+NBQ0173;Kak, saya mencari buket yang tidak terlalu besar untuk hari jadi hubungan, temanya navy?;anniversary;;navy;tanya_anggaran;sintetis
+NBQ0174;Sis, Bagaimana cara pakai VLOOKUP beda sheet;;;;di_luar_konteks;sintetis
+NBQ0175;buket baby blue buat valentin, max Rp85.000;valentine;85000;baby blue;tampilkan_rekomendasi;sintetis
+NBQ0176;Pengen buket yang fotogenik buat dikasih ke orang terdekat nih.;;;;tanya_acara;sintetis
+NBQ0177;bantu pilihin bunga dong, budget Rp70.000;;70000;;tanya_acara;sintetis
+NBQ0178;Kak, Bagaimana menulis email izin tidak masuk kelas?;;;;di_luar_konteks;sintetis
+NBQ0179;Permisi, buket untuk hadiah iseng buat sahabat bisa dibantu rekomendasinya, lebih suka lilac?;just because flowers;;lilac;tanya_anggaran;sintetis
+NBQ0180;Haii, aku mau pesan bunga, masih bingung acaranya nih?;;;;tanya_acara;sintetis
+NBQ0181;buat Valentine, max 70rb;valentine;70000;;tanya_warna;sintetis
+NBQ0182;Mau nyiapin kejutan buat orang spesial, enaknya pilih buket apa, aku siapin 225 ribu min?;;225000;;tanya_acara;sintetis
+NBQ0183;"Siapin 220rb untuk buket anniv; maunya warna dusty pink kak";anniversary;220000;dusty pink;tampilkan_rekomendasi;sintetis
+NBQ0184;mau pesen untuk birthday;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0185;buketnya buat apa masih bingung, budget 110 ribu, suka pink;;110000;pink;tanya_acara;sintetis
+NBQ0186;ada ide hadiah berupa buket?;;;;tanya_acara;sintetis
+NBQ0187;buat wisuda. kalau order banyak boleh nego harga langsung sama owner?;wisuda;;;arahkan_ke_whatsapp;sintetis
+NBQ0188;Adakah ide buket pipe cleaner buat anniversary pernikahan, warna yang kupilih dusty pink ya kak;anniversary;;dusty pink;tanya_anggaran;sintetis
+NBQ0189;aku mau pesen bunga tapi acaranya belum fix. Warna merah;;;merah;tanya_acara;sintetis
+NBQ0190;"Mau konfirmasi, mau pesan bouquet pas ulang tahun, budget Rp250.000; Ada layanan antar malam lewat jam operasional?";ulang tahun;250000;;arahkan_ke_whatsapp;sintetis
+NBQ0191;Buat valentin, budget 70rb, warna apa aja boleh.;valentine;70000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0192;buket yg lucu ada?. Dana Rp50.000 aja. Warna sage green;;50000;sage green;tanya_acara;sintetis
+NBQ0193;buat hadiah iseng tanpa acara khusus, budget Rp85.000. bisa pengiriman ke daerah pelosok kalau bayar tambahan?;just because flowers;85000;;arahkan_ke_whatsapp;sintetis
+NBQ0194;"Permisi, untuk pembelian bouquet; Bisa menambahkan boneka titipan pelanggan ke buket?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0195;"bantu pilihin bunga dong. Warna oranye pastel; acaranya belum ditentukan";;;oranye pastel;tanya_acara;sintetis
+NBQ0196;Siapa penulis novel Laskar Pelangi;;;;di_luar_konteks;sintetis
+NBQ0197;Kak, soal layanan buket, Kalau salah transfer apakah bisa langsung dibantu refund?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0198;buat ulang tahun anggarannya 180 ribu dulu;ulang tahun;180000;;tanya_warna;sintetis
+NBQ0199;buat hadiah tanpa acara khusus pls, 275 ribu, pilih biru pastel;just because flowers;275000;biru pastel;tampilkan_rekomendasi;sintetis
+NBQ0200;budget 80 ribu. bisa buka jadwal pick-up di luar jam yang tertera?;;80000;;arahkan_ke_whatsapp;sintetis
+NBQ0201;Sis, Kenapa pecahan negatif dikali negatif jadi positif.;;;;di_luar_konteks;sintetis
+NBQ0202;"Mau konfirmasi, kalau order bouquet di sini; Bisa delivery ke area yang belum tercantum di website?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0203;Boleh tanya, Cara pemanasan sebelum badminton gimana;;;;di_luar_konteks;sintetis
+NBQ0204;Buat Valentine, budget 260 ribu, warna ikut saran florist.;valentine;260000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0205;resep kue ulang tahun tanpa oven;;;;di_luar_konteks;sintetis
+NBQ0206;hari kasih sayang besok, perlu bouquet putih tulang, anggaran 75rb.;valentine;75000;putih tulang;tampilkan_rekomendasi;sintetis
+NBQ0207;"Permisi, mau pesan buket pipe cleaner pas ulang tahun, budget 220 ribu, warna navy; Boleh ambil order di workshop setelah toko tutup?";ulang tahun;220000;navy;arahkan_ke_whatsapp;sintetis
+NBQ0208;Kak, aku ingin merangkai buket custom tapi belum menetapkan acaranya, danaku Rp240.000 min.;;240000;;tanya_acara;sintetis
+NBQ0209;aku ada 170 ribu buat hadiah tanpa acara khusus, pilih yg mana?;just because flowers;170000;;tanya_warna;sintetis
+NBQ0210;pengen lihat pilihan buket dulu, budget 220k;;220000;;tanya_acara;sintetis
+NBQ0211;bisa dijamin tiba tepat pada jam yang kupilih?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0212;aku mau kasih bunga untuk hadiah tanpa acara khusus;just because flowers;;;tanya_anggaran;sintetis
+NBQ0213;ada rekomendasi bouquet?;;;;tanya_acara;sintetis
+NBQ0214;lagu buat anniversary enaknya apa?;;;;di_luar_konteks;sintetis
+NBQ0215;240k untuk bunga anniv pernikahan ya;anniversary;240000;;tanya_warna;sintetis
+NBQ0216;cara bikin kartu ucapan hari ibu di Word;;;;di_luar_konteks;sintetis
+NBQ0217;Pengen bunga yang mungil buat hadiah iseng buat sahabat, warna lavender, budget Rp150.000 dong;just because flowers;150000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0218;buket krem buat Hari Ibu, max 320k;hari ibu;320000;krem;tampilkan_rekomendasi;sintetis
+NBQ0219;Bedanya present perfect dengan past simple.;;;;di_luar_konteks;sintetis
+NBQ0220;Pengin bouquet buat wisudaan, bisa cari yang sekitar 120 ribu ya min;wisuda;120000;;tanya_warna;sintetis
+NBQ0221;saya mencari buket birthday dengan dana Rp220.000;ulang tahun;220000;;tanya_warna;sintetis
+NBQ0222;Buat anniv, budget 65 ribu, warna apa aja boleh.;anniversary;65000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0223;"mau cari bunga buat seseorang; acaranya belum ditentukan";;;;tanya_acara;sintetis
+NBQ0224;min jual tiket konser ga;;;;di_luar_konteks;sintetis
+NBQ0225;pengen hadiah bunga pas hadiah Hari Ibu;hari ibu;;;tanya_anggaran;sintetis
+NBQ0226;"Aku akan kasih bunga saat Hari Ibu; warna putih, anggaran 210k";hari ibu;210000;putih;tampilkan_rekomendasi;sintetis
+NBQ0227;Aku tertarik buket artificial dusty pink untuk Hari Ibu buat mama, dana 90k.;hari ibu;90000;dusty pink;tampilkan_rekomendasi;sintetis
+NBQ0228;Ada buket pipe cleaner yang bentuknya unik, warna ungu kalau ada deh?;;;ungu;tanya_acara;sintetis
+NBQ0229;warna cokelat, buat hadiah tanpa acara khusus, Rp80.000 aja;just because flowers;80000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0230;aku belum tau buat acara apa. Dana 260rb aja yg putih tulang ya;;260000;putih tulang;tanya_acara;sintetis
+NBQ0231;aku butuh referensi bunga, belum tahu momennya;;;;tanya_acara;sintetis
+NBQ0232;Hai kak, aku punya Rp 100.000, mau buket anniversary pacaran yang dominan pink;anniversary;100000;pink;tampilkan_rekomendasi;sintetis
+NBQ0233;"Permisi, mau pesan buket untuk surprise kecil tanpa momen khusus, budget Rp 90.000, warna kuning; Bisa minta buket dirahasiakan dari penerima sampai waktu tertentu?";just because flowers;90000;kuning;arahkan_ke_whatsapp;sintetis
+NBQ0234;Min, mau pesan rangkaian bunga buat birthday, budget 350k, Stok buket yang kemarin diposting masih ready nggak?;ulang tahun;350000;;arahkan_ke_whatsapp;sintetis
+NBQ0235;"Boleh tanya, mau pesan buket pipe cleaner pas self reward tanpa momen tertentu, budget 80 ribu; Bisa ganti komponen buket yang tidak ada di katalog resmi?";just because flowers;80000;;arahkan_ke_whatsapp;sintetis
+NBQ0236;"mau pesan rangkaian bunga, warna baby blue; Boleh pakai kartu ucapan dengan ukuran di luar opsi standar?";;;baby blue;arahkan_ke_whatsapp;sintetis
+NBQ0237;buat anniversary, budget 210k. bisa bikin invoice atas nama perusahaan nggak?;anniversary;210000;;arahkan_ke_whatsapp;sintetis
+NBQ0238;Min, aku butuh buket untuk ultah pasangan, lebih suka biru muda.;ulang tahun;;biru muda;tanya_anggaran;sintetis
+NBQ0239;mau cari bunga buat seseorang;;;;tanya_acara;sintetis
+NBQ0240;Ini pertama kalinya aku beli buket buat momen Hari Ibu?;hari ibu;;;tanya_anggaran;sintetis
+NBQ0241;Sis, Apa beda matriks identitas dan matriks nol?;;;;di_luar_konteks;sintetis
+NBQ0242;buat hari jadi hubungan. bisa pesan ukuran jumbo di luar pilihan katalog?;anniversary;;;arahkan_ke_whatsapp;sintetis
+NBQ0243;min, rekomendasi bunga buat bday dong;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0244;boleh lihat pilihan buat hadiah tanpa acara khusus? yg biru muda ya;just because flowers;;biru muda;tanya_anggaran;sintetis
+NBQ0245;warna cat tembok yg cocok buat kamar kecil;;;;di_luar_konteks;sintetis
+NBQ0246;budget 160k. ada diskon khusus untuk pesanan komunitas?;;160000;;arahkan_ke_whatsapp;sintetis
+NBQ0247;Ada buket pipe cleaner yang bentuknya unik, dana 210k kalau bisa.;;210000;;tanya_acara;sintetis
+NBQ0248;aku mau pesen bunga tapi acaranya belum fix. Dana 280k aja;;280000;;tanya_acara;sintetis
+NBQ0249;"Kak, rencana buat anniversary pacaran; budget di 110rb dong kak";anniversary;110000;;tanya_warna;sintetis
+NBQ0250;Tolong rekomendasikan rangkaian oranye pastel untuk ultah pasangan sesuai budget 95k kak;ulang tahun;95000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0251;Cara bersihin cache browser Chrome gimana;;;;di_luar_konteks;sintetis
+NBQ0252;buket yg lucu ada?, aku ada 150rb;;150000;;tanya_acara;sintetis
+NBQ0253;permisi, saya ingin mencari rangkaian bunga. Dana Rp220.000 aja;;220000;;tanya_acara;sintetis
+NBQ0254;buketnya buat apa masih bingung;;;;tanya_acara;sintetis
+NBQ0255;Halo, Apakah monitor 144Hz berguna kalau game cuma 60 fps;;;;di_luar_konteks;sintetis
+NBQ0256;minnn, haii, aku mau pesan bunga, masih bingung acaranya, maunya biru muda hehe?;;;biru muda;tanya_acara;sintetis
+NBQ0257;Permisi, Gimana menulis query SQL left join.;;;;di_luar_konteks;sintetis
+NBQ0258;Kalau buket bday yang ukurannya medium ada referensi.;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0259;Untuk anniversary, aku minta buket oranye pastel dengan anggaran 65 ribu ya min;anniversary;65000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0260;pengen lihat pilihan buket dulu;;;;tanya_acara;sintetis
+NBQ0261;kalau Rp280.000 untuk hari kasih sayang bisa dapat apa?;valentine;280000;;tanya_warna;sintetis
+NBQ0262;buat hari jadi hubungan, max Rp275.000;anniversary;275000;;tanya_warna;sintetis
+NBQ0263;Apakah monitor 144Hz berguna kalau game cuma 60 fps;;;;di_luar_konteks;sintetis
+NBQ0264;Saya sedang mencari buket tetapi belum menentukan tujuan pemberiannya min?;;;;tanya_acara;sintetis
+NBQ0265;kalau 190rb buat valentin yg sage green ada rekomendasi?;valentine;190000;sage green;tampilkan_rekomendasi;sintetis
+NBQ0266;budget 275rb. ada diskon khusus untuk pesanan komunitas?;;275000;;arahkan_ke_whatsapp;sintetis
+NBQ0267;Buat bday, budget 220k, warnanya terserah kak.;ulang tahun;220000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0268;Mau kado buket surprise kecil tanpa momen khusus yang lucu, pilih putih, siapin Rp 230.000.;just because flowers;230000;putih;tampilkan_rekomendasi;sintetis
+NBQ0269;"wisuda adik, Rp95.000; mau lihat rekomendasi buket.";wisuda;95000;;tanya_warna;sintetis
+NBQ0270;Kalau momen kasih bunga buat nyemangatin tanpa acara, cocoknya buket seperti apa, prefer sage green ya kak;just because flowers;;sage green;tanya_anggaran;sintetis
+NBQ0271;bujet 110 ribu, buat valentin min;valentine;110000;;tanya_warna;sintetis
+NBQ0272;aku butuh referensi bunga, belum tahu momennya, suka baby blue;;;baby blue;tanya_acara;sintetis
+NBQ0273;Bahasa Inggrisnya 'jalan pintas' apa?;;;;di_luar_konteks;sintetis
+NBQ0274;Siapa pencetak gol terbanyak Piala Dunia 2018.;;;;di_luar_konteks;sintetis
+NBQ0275;buket buat kejutan tanpa acara khusus;just because flowers;;;tanya_anggaran;sintetis
+NBQ0276;buat graduation. ada slot produksi tambahan untuk pesanan besok pagi?;wisuda;;;arahkan_ke_whatsapp;sintetis
+NBQ0277;150k untuk bunga valentin ya;valentine;150000;;tanya_warna;sintetis
+NBQ0278;"Mau konfirmasi, mau pesan bouquet untuk wisuda, warna merah; Stok buket yang kemarin diposting masih ready nggak?";wisuda;;merah;arahkan_ke_whatsapp;sintetis
+NBQ0279;Min, terkait pesan bouquet. Untuk pengantaran ke apartemen perlu biaya tambahan nggak?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0280;ada rekomendasi bouquet?, budget Rp150.000;;150000;;tanya_acara;sintetis
+NBQ0281;budget 200rb buat servis hp cukup ga;;;;di_luar_konteks;sintetis
+NBQ0282;Nyari buket yang nggak terlalu rame, ada ide dong?;;;;tanya_acara;sintetis
+NBQ0283;cara bayar pajak kendaraan online;;;;di_luar_konteks;sintetis
+NBQ0284;Buket handmade untuk ultah pasangan, warna yang diminta lavender, anggaran 95 ribu dong;ulang tahun;95000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0285;Buat wisudaan, budget 275k, warna apa aja boleh.;wisuda;275000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0286;Permisi, Apa perbedaan opini dan fakta;;;;di_luar_konteks;sintetis
+NBQ0287;Rencana pesan bunga pas anniversary pernikahan, masih cari modelnya?;anniversary;;;tanya_anggaran;sintetis
+NBQ0288;gimana cara daftar beasiswa;;;;di_luar_konteks;sintetis
+NBQ0289;buat Hari Ibu, budget 280rb. boleh request bentuk karakter khusus yang nggak tersedia di katalog?;hari ibu;280000;;arahkan_ke_whatsapp;sintetis
+NBQ0290;Pengen buket yang fotogenik buat dikasih ke orang terdekat, maunya hijau mint nih?;;;hijau mint;tanya_acara;sintetis
+NBQ0291;buat wisda. bisa minta pengecekan stok komponen tertentu sebelum order?;wisuda;;;arahkan_ke_whatsapp;sintetis
+NBQ0292;dana Rp250.000, cari bunga untuk hadiah tanpa acara khusus;just because flowers;250000;;tanya_warna;sintetis
+NBQ0293;Mau bunga handmade untuk wisda, plafon 210 ribu dong kak;wisuda;210000;;tanya_warna;sintetis
+NBQ0294;Min, ada ide bouquet anniversary pacaran dengan dana 175rb ya min;anniversary;175000;;tanya_warna;sintetis
+NBQ0295;buket buat graduation, danaku 135 ribu. suka cokelat;wisuda;135000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0296;Kalau hari jadi hubungan aku pilih warna merah, siapkan sekitar 95rb?;anniversary;95000;merah;tampilkan_rekomendasi;sintetis
+NBQ0297;buat mothers day nih, masih cari pilihan yg ungu ya;hari ibu;;ungu;tanya_anggaran;sintetis
+NBQ0298;boleh konsultasi soal pilihan bunga;;;;tanya_acara;sintetis
+NBQ0299;kenapa wifi lemot padahal sinyal penuh;;;;di_luar_konteks;sintetis
+NBQ0300;Film animasi keluarga yang seru apa;;;;di_luar_konteks;sintetis
+NBQ0301;pengen hadiah bunga pas hari ibu;hari ibu;;;tanya_anggaran;sintetis
+NBQ0302;"Siapin 280k untuk buket hari jadi hubungan; maunya warna cokelat?";anniversary;280000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0303;tolong jelasin rumus luas lingkaran;;;;di_luar_konteks;sintetis
+NBQ0304;Kak, mau pesan buket pipe cleaner untuk hadiah iseng buat sahabat, budget Rp125.000, warna kuning, Bisa sampai sebelum jam enam pagi besok?;just because flowers;125000;kuning;arahkan_ke_whatsapp;sintetis
+NBQ0305;budget 200 ribu. bisa minta pengecekan stok komponen tertentu sebelum order?;;200000;;arahkan_ke_whatsapp;sintetis
+NBQ0306;hari jadi hubungan nih, duitnya Rp80.000 aja;anniversary;80000;;tanya_warna;sintetis
+NBQ0307;permisi, saya ingin mencari rangkaian bunga, suka pink;;;pink;tanya_acara;sintetis
+NBQ0308;"pengen lihat pilihan buket dulu; acaranya belum ditentukan";;;;tanya_acara;sintetis
+NBQ0309;saya mencari buket pink pastel untuk ultahnya dengan anggaran Rp130.000;ulang tahun;130000;pink pastel;tampilkan_rekomendasi;sintetis
+NBQ0310;Kalau mother's day aku pilih warna oranye pastel, siapkan sekitar 220rb dong;hari ibu;220000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0311;cara reset password laptop;;;;di_luar_konteks;sintetis
+NBQ0312;warna merah, buat hadiah tanpa acara khusus, Rp85.000 aja;just because flowers;85000;merah;tampilkan_rekomendasi;sintetis
+NBQ0313;mau cari bunga buat seseorang, budget Rp320.000. Warna lilac;;320000;lilac;tanya_acara;sintetis
+NBQ0314;Aku mau bouquet bentuk simpel warna krem buat Valentine untuk pasangan, dana 80rb?;valentine;80000;krem;tampilkan_rekomendasi;sintetis
+NBQ0315;Buat wisda, budget 110rb, bebas warnanya.;wisuda;110000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0316;Halo admin, mau pesan rangkaian bunga, warna hijau mint. Bisa request kurir perempuan untuk antar pesanan?;;;hijau mint;arahkan_ke_whatsapp;sintetis
+NBQ0317;birthday 135 ribu;ulang tahun;135000;;tanya_warna;sintetis
+NBQ0318;Mau konfirmasi, mau pesan buket pipe cleaner untuk Valentine tahun ini, budget 280rb, warna kuning. Bisa minta pengecekan stok komponen tertentu sebelum order?;valentine;280000;kuning;arahkan_ke_whatsapp;sintetis
+NBQ0319;"Permisi, mau pesan bouquet untuk graduation day, budget Rp60.000; Bisa kirim ke luar kota lewat ekspedisi khusus?";wisuda;60000;;arahkan_ke_whatsapp;sintetis
+NBQ0320;aku mau kasih bunga untuk hadiah tanpa acara khusus. Pengennya merah marun;just because flowers;;merah marun;tanya_anggaran;sintetis
+NBQ0321;aku belum tau buat acara apa;;;;tanya_acara;sintetis
+NBQ0322;Bagaimana cara menyimpan roti supaya nggak cepat keras;;;;di_luar_konteks;sintetis
+NBQ0323;Kalau untuk graduation day aku punya Rp 60.000 buat beli buket?;wisuda;60000;;tanya_warna;sintetis
+NBQ0324;Hari Ibu mau kasih buket aja;hari ibu;;;tanya_anggaran;sintetis
+NBQ0325;Buket buat birthday teman dong kak, aku masih cari konsep nih;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0326;Buat anniversary, budget 50k, bebas warnanya.;anniversary;50000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0327;Rumus Excel untuk menghitung jumlah sel kosong apa;;;;di_luar_konteks;sintetis
+NBQ0328;cara masak nasi goreng simple;;;;di_luar_konteks;sintetis
+NBQ0329;anniv pernikahan 90 ribu biru muda;anniversary;90000;biru muda;tampilkan_rekomendasi;sintetis
+NBQ0330;buat hari jadi hubungan, budget 135 ribu. bisa minta pengecekan stok komponen tertentu sebelum order?;anniversary;135000;;arahkan_ke_whatsapp;sintetis
+NBQ0331;Boleh tanya, Rumus luas permukaan balok itu apa;;;;di_luar_konteks;sintetis
+NBQ0332;Ada referensi buket minimalis untuk seseorang, budget-nya Rp 100.000 dong.;;100000;;tanya_acara;sintetis
+NBQ0333;"Mau buket cantik untuk kasih bunga tanpa alasan khusus; pilihan warnanya ungu, dana 150rb kak";just because flowers;150000;ungu;tampilkan_rekomendasi;sintetis
+NBQ0334;"Aku lagi cari inspirasi bunga buat wisudaan; ada Rp95.000, warnanya ungu.";wisuda;95000;ungu;tampilkan_rekomendasi;sintetis
+NBQ0335;birthday, budget 110 ribu, warna belum kepikiran;ulang tahun;110000;;tanya_warna;sintetis
+NBQ0336;bunga untuk hari ibu pls;hari ibu;;;tanya_anggaran;sintetis
+NBQ0337;minta ide nama tim futsal;;;;di_luar_konteks;sintetis
+NBQ0338;Sis, Kalau bikin bakso kuah, bumbunya apa saja dong.;;;;di_luar_konteks;sintetis
+NBQ0339;Bagaimana cara memperbaiki teknik servis voli nih?;;;;di_luar_konteks;sintetis
+NBQ0340;Abis lihat inspirasi buket anniversary, dana yang tersedia 210 ribu;anniversary;210000;;tanya_warna;sintetis
+NBQ0341;Aku mau bouquet bentuk simpel warna merah marun buat hari wisuda, dana 100 ribu kak;wisuda;100000;merah marun;tampilkan_rekomendasi;sintetis
+NBQ0342;"ada buket yg simpel ga yg kuning ya; acaranya belum ditentukan";;;kuning;tanya_acara;sintetis
+NBQ0343;Buat ultah, budget 135rb, bebas warnanya.;ulang tahun;135000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0344;beli pulsa dimana ya;;;;di_luar_konteks;sintetis
+NBQ0345;"Aku akan kasih bunga saat Hari Ibu tahun ini; warna baby blue, anggaran Rp300.000 dong";hari ibu;300000;baby blue;tampilkan_rekomendasi;sintetis
+NBQ0346;cara install python di windows;;;;di_luar_konteks;sintetis
+NBQ0347;"Permisi, mau pesan rangkaian bunga buat Hari Ibu untuk bunda, budget 160k; Ada aturan pengembalian dana jika kurir terlambat?";hari ibu;160000;;arahkan_ke_whatsapp;sintetis
+NBQ0348;Pengen beli buket buat hadiah, momennya belum kepikiran plis;;;;tanya_acara;sintetis
+NBQ0349;kalau 100rb untuk kelulusan kuliah bisa dapat apa?;wisuda;100000;;tanya_warna;sintetis
+NBQ0350;Mau request bouquet cantik tapi aku belum bisa jelasin tujuannya, danaku Rp 200.000 kalau bisa;;200000;;tanya_acara;sintetis
+NBQ0351;Rencana kasih orang terdekat bunga saat hari ibu?;hari ibu;;;tanya_anggaran;sintetis
+NBQ0352;Apa maksud bunga majemuk dalam matematika keuangan min.;;;;di_luar_konteks;sintetis
+NBQ0353;Buket yang lucu buat seseorang itu biasanya yang mana, prefer sage green kalau bisa.;;;sage green;tanya_acara;sintetis
+NBQ0354;"Boleh tanya, mau pesan buket, budget 100rb; Berapa biaya tambahan untuk permintaan pengerjaan ekspres?";;100000;;arahkan_ke_whatsapp;sintetis
+NBQ0355;200 ribu cukup buat bunga putih untuk Valentine?;valentine;200000;putih;tampilkan_rekomendasi;sintetis
+NBQ0356;min, hadiah Hari Ibu warna merah marun budjet 85rb;hari ibu;85000;merah marun;tampilkan_rekomendasi;sintetis
+NBQ0357;Pengen beli buket buat hadiah, momennya belum kepikiran, aku siapin Rp190.000 min?;;190000;;tanya_acara;sintetis
+NBQ0358;bujet Rp190.000, buat aniv min;anniversary;190000;;tanya_warna;sintetis
+NBQ0359;hai min, mau request bouquet cantik tapi aku belum bisa jelasin tujuannya, bujet Rp 60.000, pengen warna peach plis?;;60000;peach;tanya_acara;sintetis
+NBQ0360;Aku mau order bunga yang tampilannya kalem, belum tahu untuk keperluan apa ya;;;;tanya_acara;sintetis
+NBQ0361;Pengen rangkaian bunga buat anniversary pernikahan tapi cuma ada 260k;anniversary;260000;;tanya_warna;sintetis
+NBQ0362;Halo, Bedanya kopi arabika dan robusta apa kak;;;;di_luar_konteks;sintetis
+NBQ0363;Kak, mau buket buat tanggal 14 Februari pas Valentine, budget Rp140.000, warna merah marun dong;valentine;140000;merah marun;tampilkan_rekomendasi;sintetis
+NBQ0364;Boleh saran model buket hadiah Hari Ibu? Aku siapin Rp240.000 dong kak;hari ibu;240000;;tanya_warna;sintetis
+NBQ0365;mau beli bouquet untuk aniv, warna lilac;anniversary;;lilac;tanya_anggaran;sintetis
+NBQ0366;Min, Apa makna majas personifikasi.;;;;di_luar_konteks;sintetis
+NBQ0367;mau pesen putih buat mothers day harga sekitar 135k;hari ibu;135000;putih;tampilkan_rekomendasi;sintetis
+NBQ0368;valentin Rp175.000 kuning;valentine;175000;kuning;tampilkan_rekomendasi;sintetis
+NBQ0369;Rencana pesan bunga pas hadiah spontan buat pasangan, masih cari modelnya, detail warnanya salmon?;just because flowers;;salmon;tanya_anggaran;sintetis
+NBQ0370;Dear kak, bunga buat acara wisuda, dana kurang lebih Rp 110.000 dong kak;wisuda;110000;;tanya_warna;sintetis
+NBQ0371;"Halo admin, mau pesan buket, warna peach; Kalau order banyak boleh nego harga langsung sama owner?";;;peach;arahkan_ke_whatsapp;sintetis
+NBQ0372;Lagi butuh bouquet anniversary pacaran, budgetku 170k ya min;anniversary;170000;;tanya_warna;sintetis
+NBQ0373;Kak, untuk Hari Ibu untuk ibu ada rekomendasi bunga yang cocok;hari ibu;;;tanya_anggaran;sintetis
+NBQ0374;Rp240.000 untuk bunga aniv ya;anniversary;240000;;tanya_warna;sintetis
+NBQ0375;Bagaimana menghitung peluang ambil dua kelereng?;;;;di_luar_konteks;sintetis
+NBQ0376;budget 85 ribu. bisa bikin desain yang belum pernah ada di katalog?;;85000;;arahkan_ke_whatsapp;sintetis
+NBQ0377;bisa bikin invoice atas nama perusahaan nggak?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0378;Ukuran bola basket standar berapa;;;;di_luar_konteks;sintetis
+NBQ0379;"Halo admin, mau pesan bouquet buat anniv, warna krem; Bisa sampai sebelum jam enam pagi besok?";anniversary;;krem;arahkan_ke_whatsapp;sintetis
+NBQ0380;Min, aku butuh buket untuk hari ibu. Penginnya nuansa krem.;hari ibu;;krem;tanya_anggaran;sintetis
+NBQ0381;"Permisi, mau pesan bunga artificial, warna hijau mint; Kalau order banyak boleh nego harga langsung sama owner?";;;hijau mint;arahkan_ke_whatsapp;sintetis
+NBQ0382;Untuk momen ultah pasangan, anggaran 350 ribu dan pilihan tone cokelat?;ulang tahun;350000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0383;min ada ide hadiah ultah?;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0384;kalau 350 ribu untuk mothers day bisa dapat apa?;hari ibu;350000;;tanya_warna;sintetis
+NBQ0385;buat kejutan tanpa acara khusus, budget 260rb. bisa cetak label nama brand untuk pesanan event kantor?;just because flowers;260000;;arahkan_ke_whatsapp;sintetis
+NBQ0386;Kalau momen hadiah spontan buat pasangan, cocoknya buket seperti apa dong;just because flowers;;;tanya_anggaran;sintetis
+NBQ0387;mau order bouquet, belum tentuin acaranya, budget 180rb;;180000;;tanya_acara;sintetis
+NBQ0388;Untuk momen Hari Ibu boleh sarankan buket artificial krem sekitar 120rb dong;hari ibu;120000;krem;tampilkan_rekomendasi;sintetis
+NBQ0389;Apa perbedaan opini dan fakta.;;;;di_luar_konteks;sintetis
+NBQ0390;boleh minta buket diantar hari Minggu pagi?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0391;"anniv setahun, 250 ribu; mau lihat rekomendasi buket";anniversary;250000;;tanya_warna;sintetis
+NBQ0392;Permisi, soal layanan bunga artificial, Bisa dibungkus kotak kayu khusus di luar kemasan biasa?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0393;Aku baru mau coba pesan di sini, pilihan buketnya apa saja, aku ada dana 75k kalau bisa;;75000;;tanya_acara;sintetis
+NBQ0394;Pesan buket wisudaan ya min, bujetnya Rp 300.000 ya min;wisuda;300000;;tanya_warna;sintetis
+NBQ0395;Kak boleh dibantu cari buket lucu untuk graduation day, aku suka baby blue.;wisuda;;baby blue;tanya_anggaran;sintetis
+NBQ0396;Halo admin, mau pesan buket untuk self reward tanpa momen tertentu, budget Rp 100.000, warna putih tulang. Bisa cetak label nama brand untuk pesanan event kantor?;just because flowers;100000;putih tulang;arahkan_ke_whatsapp;sintetis
+NBQ0397;buket buat anniversary, danaku 125rb. suka oranye pastel;anniversary;125000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0398;Bisakah memberi saran pilihan buket untuk kasih bunga buat nyemangatin tanpa acara;just because flowers;;;tanya_anggaran;sintetis
+NBQ0399;buat mothers day, budget 250rb, warna baby blue. boleh pakai kartu ucapan dengan ukuran di luar opsi standar?;hari ibu;250000;baby blue;arahkan_ke_whatsapp;sintetis
+NBQ0400;Boleh tanya, mau pesan buket pas anniversary pernikahan. Apakah stok bunga pipe cleaner tertentu tersedia untuk hari ini?;anniversary;;;arahkan_ke_whatsapp;sintetis
+NBQ0401;mau order bouquet, belum tentuin acaranya;;;;tanya_acara;sintetis
+NBQ0402;kalau 135k buat graduation yg rose pink ada rekomendasi?;wisuda;135000;rose pink;tampilkan_rekomendasi;sintetis
+NBQ0403;mau beli bunga nih, aku ada 230k;;230000;;tanya_acara;sintetis
+NBQ0404;buat mothers day, warna putih. ada slot produksi tambahan untuk pesanan besok pagi?;hari ibu;;putih;arahkan_ke_whatsapp;sintetis
+NBQ0405;buat mothers day kak;hari ibu;;;tanya_anggaran;sintetis
+NBQ0406;ultah Rp85.000;ulang tahun;85000;;tanya_warna;sintetis
+NBQ0407;Pengen bouquet yang kesannya personal untuk anniversary pacaran, temanya pink pastel;anniversary;;pink pastel;tanya_anggaran;sintetis
+NBQ0408;rekomendasi film buat weekend;;;;di_luar_konteks;sintetis
+NBQ0409;buat aniv. untuk titik lokasi tanpa patokan jelas apakah kurir bisa cari?;anniversary;;;arahkan_ke_whatsapp;sintetis
+NBQ0410;mau order bouquet, belum tentuin acaranya yg putih ya;;;putih;tanya_acara;sintetis
+NBQ0411;Pengen bouquet yang kesannya personal untuk anniv ke-2 ya kak;anniversary;;;tanya_anggaran;sintetis
+NBQ0412;mau beli bunga nih;;;;tanya_acara;sintetis
+NBQ0413;ada saran bunga salmon untuk wisda sekitar 80k?;wisuda;80000;salmon;tampilkan_rekomendasi;sintetis
+NBQ0414;Ini pertama kalinya aku beli buket buat just because flowers.;just because flowers;;;tanya_anggaran;sintetis
+NBQ0415;75 ribu buat aniv, maunya merah;anniversary;75000;merah;tampilkan_rekomendasi;sintetis
+NBQ0416;Cara buat daftar isi otomatis di Word?;;;;di_luar_konteks;sintetis
+NBQ0417;apa arti kata bouquet dalam bahasa Prancis?;;;;di_luar_konteks;sintetis
+NBQ0418;Kalau Valentine tahun ini aku pilih handmade bouquet dengan budget Rp 190.000 dong kak;valentine;190000;;tanya_warna;sintetis
+NBQ0419;"Mau konfirmasi, untuk pembelian rangkaian bunga; Bisa minta foto hasil jadi sebelum buket dikirim?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0420;Boleh tanya, mau pesan buket pipe cleaner untuk anniv setahun, warna pink. Kalau order banyak boleh nego harga langsung sama owner?;anniversary;;pink;arahkan_ke_whatsapp;sintetis
+NBQ0421;Buat hadiah tanpa acara khusus, budget 125 ribu, nggak ada preferensi warna.;just because flowers;125000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0422;buket yg lucu ada?;;;;tanya_acara;sintetis
+NBQ0423;Buat bday, budget Rp275.000, bebas warnanya.;ulang tahun;275000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0424;"Mau konfirmasi, mau pesan rangkaian bunga untuk hadiah iseng buat sahabat; Bisa pesan buket paket langganan tiap bulan?";just because flowers;;;arahkan_ke_whatsapp;sintetis
+NBQ0425;Permisi, Apa itu metode Pomodoro nih?;;;;di_luar_konteks;sintetis
+NBQ0426;mau pesen untuk hari ibu. Pengennya hijau mint;hari ibu;;hijau mint;tanya_anggaran;sintetis
+NBQ0427;buat Valentine nanti. untuk permintaan partai besar perlu persetujuan owner dulu nggak?;valentine;;;arahkan_ke_whatsapp;sintetis
+NBQ0428;cara menghitung diskon di spreadsheet;;;;di_luar_konteks;sintetis
+NBQ0429;Kalau bikin bakso kuah, bumbunya apa saja?;;;;di_luar_konteks;sintetis
+NBQ0430;Bagaimana memilah sampah organik dan anorganik;;;;di_luar_konteks;sintetis
+NBQ0431;saya mencari buket self reward dengan dana 260k;just because flowers;260000;;tanya_warna;sintetis
+NBQ0432;Aku tertarik buket artificial salmon untuk anniv setahun, dana 300rb ya min;anniversary;300000;salmon;tampilkan_rekomendasi;sintetis
+NBQ0433;buat mothers day. ada pengiriman ke luar Pulau Jawa?;hari ibu;;;arahkan_ke_whatsapp;sintetis
+NBQ0434;bisa bantu translate tugas bahasa Inggris?;;;;di_luar_konteks;sintetis
+NBQ0435;Kak, mau pesan buket buat hari wisuda, budget 280rb. Ada kuota pengerjaan custom untuk besok?;wisuda;280000;;arahkan_ke_whatsapp;sintetis
+NBQ0436;buat ulang tahun, budget 65 ribu. bisa delivery ke area yang belum tercantum di website?;ulang tahun;65000;;arahkan_ke_whatsapp;sintetis
+NBQ0437;bantu pilih bunga untuk ultahnya ya;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0438;cara bikin akun email baru;;;;di_luar_konteks;sintetis
+NBQ0439;buket buat hadiah Hari Ibu;hari ibu;;;tanya_anggaran;sintetis
+NBQ0440;lagi cari buket kecil, budget Rp110.000;;110000;;tanya_acara;sintetis
+NBQ0441;untuk pengantaran ke apartemen perlu biaya tambahan nggak?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0442;kak ada rekomendasi rangkaian artificial yang simpel nggak, budget-nya 350 ribu.;;350000;;tanya_acara;sintetis
+NBQ0443;"buket yg lucu ada?. Warna lilac; acaranya belum ditentukan";;;lilac;tanya_acara;sintetis
+NBQ0444;dana 60k, cari bunga untuk hadiah Hari Ibu;hari ibu;60000;;tanya_warna;sintetis
+NBQ0445;tips latihan lari 5 km;;;;di_luar_konteks;sintetis
+NBQ0446;Haii, aku mau pesan bunga, masih bingung acaranya kalau bisa;;;;tanya_acara;sintetis
+NBQ0447;"mau beli bunga nih, aku ada Rp60.000 yg kuning ya; acaranya belum ditentukan";;60000;kuning;tanya_acara;sintetis
+NBQ0448;"Min, mau pesan buket untuk aniv, budget Rp 165.000; Bisa diantar ke bandara pada jam tertentu?";anniversary;165000;;arahkan_ke_whatsapp;sintetis
+NBQ0449;min buket dong;;;;tanya_acara;sintetis
+NBQ0450;"permisi, saya ingin mencari rangkaian bunga, suka navy; acaranya belum ditentukan";;;navy;tanya_acara;sintetis
+NBQ0451;Rp350.000 buat mothers day, maunya putih tulang;hari ibu;350000;putih tulang;tampilkan_rekomendasi;sintetis
+NBQ0452;"Rekomendasiin buket yang manis dong, kak, bujet Rp75.000; nuansanya merah marun hehe";;75000;merah marun;tanya_acara;sintetis
+NBQ0453;Buket bday pacar dengan budget 210k, warnanya belum mikir;ulang tahun;210000;;tanya_warna;sintetis
+NBQ0454;Permisi, buket untuk tanggal 14 Februari pas Valentine bisa dibantu rekomendasinya?;valentine;;;tanya_anggaran;sintetis
+NBQ0455;Untuk hari ibu buat emak, aku siapin Rp 260.000 dong kak;hari ibu;260000;;tanya_warna;sintetis
+NBQ0456;Buat Valentine nanti, budget 200rb, warna bebas.;valentine;200000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0457;Bedanya RAM DDR4 sama DDR5 itu apa;;;;di_luar_konteks;sintetis
+NBQ0458;Boleh saran model buket ultah sahabat? Aku siapin Rp 85.000?;ulang tahun;85000;;tanya_warna;sintetis
+NBQ0459;ultahnya, ada ide buket? yg cokelat ya;ulang tahun;;cokelat;tanya_anggaran;sintetis
+NBQ0460;Permisi, mau pesan buket untuk wisuda. Kalau pengiriman antarkota ada jaminan kerusakan nggak?;wisuda;;;arahkan_ke_whatsapp;sintetis
+NBQ0461;Siapin 190rb nih buat buket momen Hari Ibu dong kak;hari ibu;190000;;tanya_warna;sintetis
+NBQ0462;buat kejutan tanpa acara khusus kak;just because flowers;;;tanya_anggaran;sintetis
+NBQ0463;Punya 120 ribu buat anniversary sama pasangan, rekomendasi yang cocok apa ya min;anniversary;120000;;tanya_warna;sintetis
+NBQ0464;Permisi, mau pesan bouquet untuk hadiah iseng buat sahabat, budget 60k. Bisa ubah alamat pengiriman setelah pembayaran?;just because flowers;60000;;arahkan_ke_whatsapp;sintetis
+NBQ0465;gimana cara cek saldo e-money;;;;di_luar_konteks;sintetis
+NBQ0466;budget 180rb. bisa diantar ke bandara pada jam tertentu?;;180000;;arahkan_ke_whatsapp;sintetis
+NBQ0467;lagi cari buket kecil, budget Rp75.000;;75000;;tanya_acara;sintetis
+NBQ0468;Min aku pengin bunga yang bisa jadi hadiah, mau tanya pilihannya, prefer lilac ya?;;;lilac;tanya_acara;sintetis
+NBQ0469;buat hadiah iseng tanpa acara khusus, budget 260rb. boleh request bentuk karakter khusus yang nggak tersedia di katalog?;just because flowers;260000;;arahkan_ke_whatsapp;sintetis
+NBQ0470;buat ultah nih, masih cari pilihan. Pengennya lilac;ulang tahun;;lilac;tanya_anggaran;sintetis
+NBQ0471;iseng kasih bunga, ada ide buket?. Pengennya pink pastel;just because flowers;;pink pastel;tanya_anggaran;sintetis
+NBQ0472;buket merah buat ultahnya, max Rp240.000;ulang tahun;240000;merah;tampilkan_rekomendasi;sintetis
+NBQ0473;350k untuk bunga hari kasih sayang ya;valentine;350000;;tanya_warna;sintetis
+NBQ0474;bantu pilih bunga untuk aniv ya yg dusty pink ya;anniversary;;dusty pink;tanya_anggaran;sintetis
+NBQ0475;Kak boleh dibantu cari buket lucu untuk graduation, warna yang kupilih lavender?;wisuda;;lavender;tanya_anggaran;sintetis
+NBQ0476;buat bday, budget Rp150.000. kalau buket rusak waktu diterima, prosedur klaimnya apa?;ulang tahun;150000;;arahkan_ke_whatsapp;sintetis
+NBQ0477;"Halo admin, mau pesan bouquet untuk hadiah kecil di hari biasa; Bisa buka jadwal pick-up di luar jam yang tertera?";just because flowers;;;arahkan_ke_whatsapp;sintetis
+NBQ0478;Bedanya kopi arabika dan robusta apa?;;;;di_luar_konteks;sintetis
+NBQ0479;boleh request bentuk karakter khusus yang nggak tersedia di katalog?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0480;min buket Hari Ibu budget 65 ribu;hari ibu;65000;;tanya_warna;sintetis
+NBQ0481;Boleh tanya, kalau order bouquet di sini, Kalau jadwal penerima mendadak berubah, bisa ganti waktu kirim?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0482;aku ada 175k buat ultahnya, pilih yg mana?;ulang tahun;175000;;tanya_warna;sintetis
+NBQ0483;Mau pilih buket wisuda yang cocok difoto nih;wisuda;;;tanya_anggaran;sintetis
+NBQ0484;Valentine nih, duitnya 80rb aja;valentine;80000;;tanya_warna;sintetis
+NBQ0485;Mau konfirmasi, soal layanan buket pipe cleaner, Stok buket yang kemarin diposting masih ready nggak?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0486;kalau 200 ribu untuk ulang tahun bisa dapat apa?;ulang tahun;200000;;tanya_warna;sintetis
+NBQ0487;Buket pipe cleaner buat Valentine buat pacar, hijau mint, 100 ribu?;valentine;100000;hijau mint;tampilkan_rekomendasi;sintetis
+NBQ0488;125k cukup buat buket anniv ga?;anniversary;125000;;tanya_warna;sintetis
+NBQ0489;Saya ingin memesan rangkaian bunga untuk wisda dong;wisuda;;;tanya_anggaran;sintetis
+NBQ0490;minnn ada pilihan buket?;;;;tanya_acara;sintetis
+NBQ0491;buket yg lucu ada? yg sage green ya;;;sage green;tanya_acara;sintetis
+NBQ0492;"ngasih bunga cuma karena pengin, 50 ribu; mau lihat rekomendasi buket";just because flowers;50000;;tanya_warna;sintetis
+NBQ0493;Cara melatih anjing duduk tanpa paksaan gimana;;;;di_luar_konteks;sintetis
+NBQ0494;budget 350rb. boleh minta buket diantar hari Minggu pagi?;;350000;;arahkan_ke_whatsapp;sintetis
+NBQ0495;hari kasih sayang, ada ide buket? yg salmon ya;valentine;;salmon;tanya_anggaran;sintetis
+NBQ0496;bantu pilihin bunga dong;;;;tanya_acara;sintetis
+NBQ0497;Halo, Penulisan kata 'di rumah' yang benar gimana ya;;;;di_luar_konteks;sintetis
+NBQ0498;budget 90k. ada pengiriman ke luar Pulau Jawa?;;90000;;arahkan_ke_whatsapp;sintetis
+NBQ0499;lagi cari hadiah bunga, momennya belum pasti;;;;tanya_acara;sintetis
+NBQ0500;hari jadi hubungan 65rb;anniversary;65000;;tanya_warna;sintetis
+NBQ0501;"Mau konfirmasi, untuk pembelian bouquet; Boleh minta ongkir final ke alamat kantor?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0502;ada bouquet yg cocok buat graduation?. Pengennya putih;wisuda;;putih;tanya_anggaran;sintetis
+NBQ0503;"lagi cari buket kecil; acaranya belum ditentukan";;;;tanya_acara;sintetis
+NBQ0504;Gimana cara membuat mind map untuk tugas;;;;di_luar_konteks;sintetis
+NBQ0505;ultah, budget 280k, warna belum kepikiran;ulang tahun;280000;;tanya_warna;sintetis
+NBQ0506;Buat wisuda temen, siapkan buket dengan batas 175k ya min;wisuda;175000;;tanya_warna;sintetis
+NBQ0507;Halo, Film animasi keluarga yang seru apa;;;;di_luar_konteks;sintetis
+NBQ0508;Bunga artificial buat anniversary, bawa dana 175 ribu?;anniversary;175000;;tanya_warna;sintetis
+NBQ0509;Kalau anniversary pacaran aku pilih handmade bouquet dengan budget 160rb dong kak;anniversary;160000;;tanya_warna;sintetis
+NBQ0510;Min, aku mau bunga pipe cleaner yang lucu buat dikasih ke orang.;;;;tanya_acara;sintetis
+NBQ0511;mau beli bunga nih, aku ada 320k;;320000;;tanya_acara;sintetis
+NBQ0512;minnn ada pilihan buket?. Dana Rp225.000 aja;;225000;;tanya_acara;sintetis
+NBQ0513;min buket hadiah tanpa acara khusus budget 160 ribu;just because flowers;160000;;tanya_warna;sintetis
+NBQ0514;mau pesen dusty pink buat wisda harga sekitar 100k;wisuda;100000;dusty pink;tampilkan_rekomendasi;sintetis
+NBQ0515;pengen hadiah bunga pas anniv pernikahan;anniversary;;;tanya_anggaran;sintetis
+NBQ0516;warna dusty pink. kalau mau tukar produk setelah dibuat ada ketentuannya?;;;dusty pink;arahkan_ke_whatsapp;sintetis
+NBQ0517;bday pacar nanti pengin beli bunga, uangku Rp 210.000 ya min;ulang tahun;210000;;tanya_warna;sintetis
+NBQ0518;Min, ada ide bouquet kelulusan kuliah dengan dana Rp 200.000;wisuda;200000;;tanya_warna;sintetis
+NBQ0519;min ada ide hadiah Hari Ibu?, warna kuning;hari ibu;;kuning;tanya_anggaran;sintetis
+NBQ0520;buat Valentine. kalau salah transfer apakah bisa langsung dibantu refund?;valentine;;;arahkan_ke_whatsapp;sintetis
+NBQ0521;"Mau bawain buket pas mother's day; uang yang disisihkan Rp95.000?";hari ibu;95000;;tanya_warna;sintetis
+NBQ0522;Budget 150k cukup buat nyari buket anniv setahun ya min;anniversary;150000;;tanya_warna;sintetis
+NBQ0523;Aku cari buket merah buat ulangtahun dengan batas dana Rp 280.000 kak;ulang tahun;280000;merah;tampilkan_rekomendasi;sintetis
+NBQ0524;Buket buat hari jadi kami dong kak, aku masih cari konsep dong;anniversary;;;tanya_anggaran;sintetis
+NBQ0525;mau pesen untuk Valentine;valentine;;;tanya_anggaran;sintetis
+NBQ0526;minnn ada pilihan buket?. Warna putih tulang;;;putih tulang;tanya_acara;sintetis
+NBQ0527;mau pesen lilac buat hadiah Hari Ibu harga sekitar 200 ribu;hari ibu;200000;lilac;tampilkan_rekomendasi;sintetis
+NBQ0528;Buat hari ibu, budget 90rb, nggak ada preferensi warna.;hari ibu;90000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0529;hari jadi hubungan, ada ide buket?;anniversary;;;tanya_anggaran;sintetis
+NBQ0530;"Permisi, mau pesan rangkaian bunga, budget 85rb; Bisa delivery ke area yang belum tercantum di website?";;85000;;arahkan_ke_whatsapp;sintetis
+NBQ0531;Mau nyiapin kejutan buat orang spesial, enaknya pilih buket apa kak.;;;;tanya_acara;sintetis
+NBQ0532;"Min, terkait pesan rangkaian bunga; Boleh minta buket diantar hari Minggu pagi?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0533;"Boleh tanya, terkait pesan bunga artificial; Untuk pesanan khusus perlu DP berapa persen?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0534;lagi cari buket kecil;;;;tanya_acara;sintetis
+NBQ0535;mau order buket mothers day sekitar 220rb;hari ibu;220000;;tanya_warna;sintetis
+NBQ0536;aniv mau kasih buket aja;anniversary;;;tanya_anggaran;sintetis
+NBQ0537;buket buat valentin;valentine;;;tanya_anggaran;sintetis
+NBQ0538;Aku suka model bouquet kecil, pengin lihat contohnya, aku siapin 90k min;;90000;;tanya_acara;sintetis
+NBQ0539;mau beli bouquet untuk hadiah tanpa acara khusus, warna ungu;just because flowers;;ungu;tanya_anggaran;sintetis
+NBQ0540;mau pesan bouquet, budget Rp 150.000. Bisa minta pengecekan stok komponen tertentu sebelum order?;;150000;;arahkan_ke_whatsapp;sintetis
+NBQ0541;Tolong bantu, Cara menghilangkan bau apek dari sepatu dong?;;;;di_luar_konteks;sintetis
+NBQ0542;buat kelulusan kuliah, max 130k;wisuda;130000;;tanya_warna;sintetis
+NBQ0543;ulang tahun kakak, bunga warna putih dan budget 125rb ya dong;ulang tahun;125000;putih;tampilkan_rekomendasi;sintetis
+NBQ0544;Mau bunga handmade untuk hadiah spontan buat pasangan, plafon 90 ribu?;just because flowers;90000;;tanya_warna;sintetis
+NBQ0545;apa bedanya planet dan bintang;;;;di_luar_konteks;sintetis
+NBQ0546;Sis, Apa beda tabungan dan deposito.;;;;di_luar_konteks;sintetis
+NBQ0547;cara bersihin sepatu putih;;;;di_luar_konteks;sintetis
+NBQ0548;Buat wisudaan, budget Rp95.000, bebas warnanya.;wisuda;95000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0549;Aku ingin lihat inspirasi bunga artificial untuk wisuda sahabat. Pilihanku warna krem nih;wisuda;;krem;tanya_anggaran;sintetis
+NBQ0550;graduation 110rb;wisuda;110000;;tanya_warna;sintetis
+NBQ0551;buket buat bday, danaku 175k. suka merah marun;ulang tahun;175000;merah marun;tampilkan_rekomendasi;sintetis
+NBQ0552;Kenapa mouse wireless lag ketika digunakan;;;;di_luar_konteks;sintetis
+NBQ0553;"Min, mau pesan buket untuk anniv, budget 350 ribu, warna putih tulang; Untuk permintaan partai besar perlu persetujuan owner dulu nggak?";anniversary;350000;putih tulang;arahkan_ke_whatsapp;sintetis
+NBQ0554;"Boleh dibantu pilih buket buat hadiah personal, 125k; maunya biru pastel.";;125000;biru pastel;tanya_acara;sintetis
+NBQ0555;Kalau momen Hari Ibu, cocoknya buket seperti apa, maunya warna putih nih;hari ibu;;putih;tanya_anggaran;sintetis
+NBQ0556;Halo admin, mau pesan bouquet, warna lilac, Boleh minta faktur dengan rincian pajak untuk kantor?;;;lilac;arahkan_ke_whatsapp;sintetis
+NBQ0557;bikin CV magang gimana;;;;di_luar_konteks;sintetis
+NBQ0558;ada saran bunga merah marun untuk ulang tahun sekitar 75 ribu?;ulang tahun;75000;merah marun;tampilkan_rekomendasi;sintetis
+NBQ0559;cara isi daftar pustaka otomatis;;;;di_luar_konteks;sintetis
+NBQ0560;boleh lihat pilihan buat hari kasih sayang?;valentine;;;tanya_anggaran;sintetis
+NBQ0561;Buket pipe cleaner buat hadiah tanpa acara khusus, dusty pink, Rp 75.000 dong;just because flowers;75000;dusty pink;tampilkan_rekomendasi;sintetis
+NBQ0562;kira2 buket buat Hari Ibu yg bagus apa. Pengennya putih;hari ibu;;putih;tanya_anggaran;sintetis
+NBQ0563;Kak, Film animasi keluarga yang seru apa.;;;;di_luar_konteks;sintetis
+NBQ0564;aku mau pesen bunga tapi acaranya belum fix. Dana 125 ribu aja yg krem ya;;125000;krem;tanya_acara;sintetis
+NBQ0565;cara packing baju buat liburan;;;;di_luar_konteks;sintetis
+NBQ0566;Hai kak, aku butuh ide hadiah berupa bunga buat hari jadi sama pasangan nih;anniversary;;;tanya_anggaran;sintetis
+NBQ0567;kira2 buket buat hadiah iseng tanpa acara khusus yg bagus apa;just because flowers;;;tanya_anggaran;sintetis
+NBQ0568;Kak, aku mau yang gaya minimalis buat hari kasih sayang nanti, maunya warna merah dong;valentine;;merah;tanya_anggaran;sintetis
+NBQ0569;"ada ide hadiah berupa buket?; acaranya belum ditentukan";;;;tanya_acara;sintetis
+NBQ0570;Halo admin, untuk pembelian bunga artificial, Bisa buka jadwal pick-up di luar jam yang tertera?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0571;Min, untuk hari kasih sayang aku ingin desain yang elegan;valentine;;;tanya_anggaran;sintetis
+NBQ0572;mothers day, budget 160rb, prefer krem;hari ibu;160000;krem;tampilkan_rekomendasi;sintetis
+NBQ0573;Min, aku butuh buket untuk wisda. Pilihanku warna lilac?;wisuda;;lilac;tanya_anggaran;sintetis
+NBQ0574;buat hari ibu, budget 230rb. bisa minta pengecekan stok komponen tertentu sebelum order?;hari ibu;230000;;arahkan_ke_whatsapp;sintetis
+NBQ0575;buat wisuda, budget 210 ribu. untuk pesanan khusus perlu DP berapa persen?;wisuda;210000;;arahkan_ke_whatsapp;sintetis
+NBQ0576;mothers day nih, duitnya 150rb aja;hari ibu;150000;;tanya_warna;sintetis
+NBQ0577;Penulisan kata 'di rumah' yang benar gimana.;;;;di_luar_konteks;sintetis
+NBQ0578;sekadar kasih bunga 150 ribu cokelat;just because flowers;150000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0579;Valentine nanti nih. oranye pastel ya, dananya Rp150.000;valentine;150000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0580;mau pesan bouquet, budget 130rb. Kalau mau tambah aksesori personal yang tidak ada di katalog bisa?;;130000;;arahkan_ke_whatsapp;sintetis
+NBQ0581;kenapa baterai hp cepet habis;;;;di_luar_konteks;sintetis
+NBQ0582;Rp240.000 cukup buat buket wisuda ga?;wisuda;240000;;tanya_warna;sintetis
+NBQ0583;Min, Kenapa es mencair lebih cepat di suhu ruang.;;;;di_luar_konteks;sintetis
+NBQ0584;Apa perbedaan HTTP dan HTTPS;;;;di_luar_konteks;sintetis
+NBQ0585;mau pesen untuk hari kasih sayang;valentine;;;tanya_anggaran;sintetis
+NBQ0586;Tips menghilangkan noda kopi pada baju please?;;;;di_luar_konteks;sintetis
+NBQ0587;mau pesen peach buat hadiah Hari Ibu harga sekitar 220 ribu;hari ibu;220000;peach;tampilkan_rekomendasi;sintetis
+NBQ0588;Aku cari buket hijau mint buat ulang tahun dengan batas dana 110 ribu dong;ulang tahun;110000;hijau mint;tampilkan_rekomendasi;sintetis
+NBQ0589;buketnya buat apa masih bingung, suka baby blue;;;baby blue;tanya_acara;sintetis
+NBQ0590;harga emas hari ini berapa;;;;di_luar_konteks;sintetis
+NBQ0591;Buket handmade untuk wisuda, warna yang diminta sage green, anggaran 220rb.;wisuda;220000;sage green;tampilkan_rekomendasi;sintetis
+NBQ0592;min buket hadiah Hari Ibu budget 65k;hari ibu;65000;;tanya_warna;sintetis
+NBQ0593;Buket wisuda yang kalem, pilih warna pink, budget 100 ribu kak;wisuda;100000;pink;tampilkan_rekomendasi;sintetis
+NBQ0594;Aku ingin buket mungil untuk Valentine untuk pasangan, total anggaran 75k?;valentine;75000;;tanya_warna;sintetis
+NBQ0595;Mau custom buket sederhana untuk valentine day dengan Rp130.000 dong kak;valentine;130000;;tanya_warna;sintetis
+NBQ0596;cara bikin origami burung;;;;di_luar_konteks;sintetis
+NBQ0597;birthday nih. merah ya, dananya 150rb;ulang tahun;150000;merah;tampilkan_rekomendasi;sintetis
+NBQ0598;Abis lihat inspirasi buket acara wisuda, dana yang tersedia Rp165.000.;wisuda;165000;;tanya_warna;sintetis
+NBQ0599;Kak boleh dibantu cari buket lucu untuk hadiah Hari Ibu, warna yang kupilih sage green;hari ibu;;sage green;tanya_anggaran;sintetis
+NBQ0600;butuh buket Hari Ibu untuk bunda, budjet 50rb.;hari ibu;50000;;tanya_warna;sintetis
+NBQ0601;"Hai kak, aku butuh ide hadiah berupa bunga buat bday pacar; kalau bisa warna lilac ya kak";ulang tahun;;lilac;tanya_anggaran;sintetis
+NBQ0602;kalau 190rb untuk valentin bisa dapat apa?;valentine;190000;;tanya_warna;sintetis
+NBQ0603;mau pesen pink pastel buat hari kasih sayang harga sekitar 50k;valentine;50000;pink pastel;tampilkan_rekomendasi;sintetis
+NBQ0604;"pengen lihat pilihan buket dulu. Warna putih; acaranya belum ditentukan";;;putih;tanya_acara;sintetis
+NBQ0605;bday 260k;ulang tahun;260000;;tanya_warna;sintetis
+NBQ0606;Aku ingin lihat inspirasi bunga artificial untuk graduation day.;wisuda;;;tanya_anggaran;sintetis
+NBQ0607;Buket pipe cleaner buat Hari Ibu untuk bunda, oranye pastel, Rp75.000;hari ibu;75000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0608;mau pesan rangkaian bunga, budget Rp260.000. Bisa pesan seratus buket sekaligus untuk minggu depan?;;260000;;arahkan_ke_whatsapp;sintetis
+NBQ0609;rencana kasih bunga untuk valentin;valentine;;;tanya_anggaran;sintetis
+NBQ0610;"Boleh tanya, mau pesan buket buat ulang tahun, budget Rp 300.000, warna ungu; Untuk titik lokasi tanpa patokan jelas apakah kurir bisa cari?";ulang tahun;300000;ungu;arahkan_ke_whatsapp;sintetis
+NBQ0611;"Min, soal layanan buket; Bisa dijamin tiba tepat pada jam yang kupilih?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0612;min buket wisudaan budget 110rb;wisuda;110000;;tanya_warna;sintetis
+NBQ0613;aku mau pesen bunga tapi acaranya belum fix;;;;tanya_acara;sintetis
+NBQ0614;lagi cari buket kecil, aku ada 130rb;;130000;;tanya_acara;sintetis
+NBQ0615;Ada buket pipe cleaner yang bentuknya unik deh.;;;;tanya_acara;sintetis
+NBQ0616;Cara mengubah desimal menjadi biner;;;;di_luar_konteks;sintetis
+NBQ0617;Tolong bantu, Apa beda paspor dan visa.;;;;di_luar_konteks;sintetis
+NBQ0618;"bantu pilihin bunga dong; acaranya belum ditentukan";;;;tanya_acara;sintetis
+NBQ0619;Buat wisuda, budget Rp240.000, bebas warnanya.;wisuda;240000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0620;Saya ingin memesan rangkaian bunga untuk birthday?;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0621;mau pesan bouquet buat self reward tanpa momen tertentu, budget 65k. Bisa cetak label nama brand untuk pesanan event kantor?;just because flowers;65000;;arahkan_ke_whatsapp;sintetis
+NBQ0622;dana Rp220.000, cari bunga untuk wisda;wisuda;220000;;tanya_warna;sintetis
+NBQ0623;Berapa menit merebus makaroni supaya al dente?;;;;di_luar_konteks;sintetis
+NBQ0624;self reward, budget Rp90.000, warna belum kepikiran;just because flowers;90000;;tanya_warna;sintetis
+NBQ0625;Buket Hari Ibu untuk ibu yang simple aja, dana Rp275.000 dong kak;hari ibu;275000;;tanya_warna;sintetis
+NBQ0626;ada layanan antar malam lewat jam operasional?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0627;Buat surprise spontan tanpa acara khusus, budget 200rb, nggak ada preferensi warna.;just because flowers;200000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0628;"Halo min, bisa bantu pilih bouquet yang cocok untuk seseorang, bujet Rp260.000; prefer baby blue kak?";;260000;baby blue;tanya_acara;sintetis
+NBQ0629;Permisi, boleh konsultasi pilih buket bunga nih;;;;tanya_acara;sintetis
+NBQ0630;buat ulang tahun. kalau jadwal penerima mendadak berubah, bisa ganti waktu kirim?;ulang tahun;;;arahkan_ke_whatsapp;sintetis
+NBQ0631;Buat birthday, budget 125 ribu, warnanya terserah kak.;ulang tahun;125000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0632;mau pesen merah buat wisda harga sekitar 350 ribu;wisuda;350000;merah;tampilkan_rekomendasi;sintetis
+NBQ0633;Berapa lama teh celup direndam nih.;;;;di_luar_konteks;sintetis
+NBQ0634;buat birthday, budget 225k. bisa pesan buket paket langganan tiap bulan?;ulang tahun;225000;;arahkan_ke_whatsapp;sintetis
+NBQ0635;budget Rp75.000. berapa lama estimasi pengerjaan untuk custom yang sangat kompleks?;;75000;;arahkan_ke_whatsapp;sintetis
+NBQ0636;Pengen bunga yang simpel buat Valentine buat pacar nih;valentine;;;tanya_anggaran;sintetis
+NBQ0637;boleh saran bunga untuk aniv? anggaran 65 ribu;anniversary;65000;;tanya_warna;sintetis
+NBQ0638;Mau bunga handmade untuk Hari Ibu tahun ini, plafon Rp350.000.;hari ibu;350000;;tanya_warna;sintetis
+NBQ0639;Pengen bunga yang mungil buat hadiah tanpa acara khusus, warna lavender, budget 170k ya min;just because flowers;170000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0640;Min aku pengin bunga yang bisa jadi hadiah, mau tanya pilihannya dong.;;;;tanya_acara;sintetis
+NBQ0641;Mau request bouquet cantik tapi aku belum bisa jelasin tujuannya, bujet Rp 240.000 hehe.;;240000;;tanya_acara;sintetis
+NBQ0642;Buket valentine day yang kalem, pilih warna peach, budget 190 ribu ya min;valentine;190000;peach;tampilkan_rekomendasi;sintetis
+NBQ0643;mau beli bouquet untuk hari jadi hubungan;anniversary;;;tanya_anggaran;sintetis
+NBQ0644;buat hari ibu anggarannya Rp150.000 dulu;hari ibu;150000;;tanya_warna;sintetis
+NBQ0645;Min, hari jadi kami pengen buket warna belum ditentuin, budget 250k?;anniversary;250000;;tanya_warna;sintetis
+NBQ0646;Aku cari buket salmon buat graduation dengan batas dana 125k.;wisuda;125000;salmon;tampilkan_rekomendasi;sintetis
+NBQ0647;Kayaknya mau beli bunga, tapi baru tahap lihat-lihat min;;;;tanya_acara;sintetis
+NBQ0648;kira2 buket buat anniv pernikahan yg bagus apa;anniversary;;;tanya_anggaran;sintetis
+NBQ0649;wisudaan 200k;wisuda;200000;;tanya_warna;sintetis
+NBQ0650;bantu pilihin bunga dong yg pink pastel ya;;;pink pastel;tanya_acara;sintetis
+NBQ0651;Min, carikan bouquet wisuda adik nuansa krem, bujet 200 ribu.;wisuda;200000;krem;tampilkan_rekomendasi;sintetis
+NBQ0652;Boleh tanya, mau pesan buket buat acara wisuda, warna dusty pink, Kalau kirim ke rumah sakit boleh dijadwalkan sesuai jam besuk?;wisuda;;dusty pink;arahkan_ke_whatsapp;sintetis
+NBQ0653;kalau 140rb untuk graduation bisa dapat apa?;wisuda;140000;;tanya_warna;sintetis
+NBQ0654;Min, carikan bouquet ultah pasangan nuansa baby blue, bujet Rp200.000 dong;ulang tahun;200000;baby blue;tampilkan_rekomendasi;sintetis
+NBQ0655;Min, Resep nasi goreng tanpa kecap itu gimana.;;;;di_luar_konteks;sintetis
+NBQ0656;Aku tertarik buket artificial buat tanggal 14 Februari pas Valentine budget 260 ribu?;valentine;260000;;tanya_warna;sintetis
+NBQ0657;aku mau kasih bunga untuk Valentine, warna biru pastel;valentine;;biru pastel;tanya_anggaran;sintetis
+NBQ0658;saya mencari buket cokelat untuk ultah dengan anggaran 170k;ulang tahun;170000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0659;self reward nih, duitnya Rp130.000 aja;just because flowers;130000;;tanya_warna;sintetis
+NBQ0660;Min bantu pilih bouquet untuk hadiah tanpa acara khusus dong, prefer lavender ya kak;just because flowers;;lavender;tanya_anggaran;sintetis
+NBQ0661;Apa itu API dalam pengembangan aplikasi?;;;;di_luar_konteks;sintetis
+NBQ0662;Rencana pesan bunga pas graduation, masih cari modelnya, prefer putih tulang ya kak;wisuda;;putih tulang;tanya_anggaran;sintetis
+NBQ0663;min jual voucher game?;;;;di_luar_konteks;sintetis
+NBQ0664;"Saya ingin buket untuk hari kasih sayang; dana 50k; warna putih.";valentine;50000;putih;tampilkan_rekomendasi;sintetis
+NBQ0665;bantu pilihin bunga dong. Warna sage green;;;sage green;tanya_acara;sintetis
+NBQ0666;"Kak, rencana buat just because flowers; budget di Rp 65.000?";just because flowers;65000;;tanya_warna;sintetis
+NBQ0667;Buket pipe cleaner buat wisudaan, oranye pastel, Rp 225.000 dong;wisuda;225000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0668;Buat ultah, budget 90 ribu, warna bebas.;ulang tahun;90000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0669;warna krem. bisa minta pengecekan stok komponen tertentu sebelum order?;;;krem;arahkan_ke_whatsapp;sintetis
+NBQ0670;cara merawat ikan cupang;;;;di_luar_konteks;sintetis
+NBQ0671;apa beda debit sama kredit;;;;di_luar_konteks;sintetis
+NBQ0672;Aku sedang mempertimbangkan buket artificial buat ulangtahun dong;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0673;Sis, Bagaimana mematikan notifikasi aplikasi di Android;;;;di_luar_konteks;sintetis
+NBQ0674;Budget Rp 210.000 cukup buat nyari buket hari ibu nanti;hari ibu;210000;;tanya_warna;sintetis
+NBQ0675;300rb untuk bunga graduation ya;wisuda;300000;;tanya_warna;sintetis
+NBQ0676;Untuk ulang tahun adik boleh sarankan buket artificial krem sekitar 180 ribu kak;ulang tahun;180000;krem;tampilkan_rekomendasi;sintetis
+NBQ0677;cara setting alarm di hp;;;;di_luar_konteks;sintetis
+NBQ0678;"mau pesan buket untuk Valentine, warna sage green; Apakah stok bunga pipe cleaner tertentu tersedia untuk hari ini?";valentine;;sage green;arahkan_ke_whatsapp;sintetis
+NBQ0679;mothers day nih. lavender ya, dananya 225 ribu;hari ibu;225000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0680;Bagaimana menyusun paragraf argumentasi.;;;;di_luar_konteks;sintetis
+NBQ0681;Tolong bantu, Apa pengganti santan untuk bikin kari?;;;;di_luar_konteks;sintetis
+NBQ0682;bunga bank 5 persen setahun maksudnya apa;;;;di_luar_konteks;sintetis
+NBQ0683;halo, ada buket pipe cleaner yang bentuknya unik plis?;;;;tanya_acara;sintetis
+NBQ0684;cara membuat tabel HTML;;;;di_luar_konteks;sintetis
+NBQ0685;Nyari buket yang nggak terlalu rame, ada ide, aku suka navy deh.;;;navy;tanya_acara;sintetis
+NBQ0686;Halo admin, mau pesan bouquet pas hari jadi hubungan, warna navy, Apakah stok bunga pipe cleaner tertentu tersedia untuk hari ini?;anniversary;;navy;arahkan_ke_whatsapp;sintetis
+NBQ0687;min, rekomendasi bunga buat valentin dong, warna navy;valentine;;navy;tanya_anggaran;sintetis
+NBQ0688;Apakah kura-kura perlu lampu UVB;;;;di_luar_konteks;sintetis
+NBQ0689;Aku mau order buket untuk graduation day minggu depan;wisuda;;;tanya_anggaran;sintetis
+NBQ0690;Kak, mau pesan bunga artificial pas ultah, budget Rp 125.000, warna cokelat, Bisa delivery ke area yang belum tercantum di website?;ulang tahun;125000;cokelat;arahkan_ke_whatsapp;sintetis
+NBQ0691;ada saran bunga lavender untuk wisudaan sekitar 260rb?;wisuda;260000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0692;"buket yg lucu ada?, aku ada 280rb; acaranya belum ditentukan";;280000;;tanya_acara;sintetis
+NBQ0693;Kak, mau buket buat acara wisuda, budget 150k, warna rose pink ya min;wisuda;150000;rose pink;tampilkan_rekomendasi;sintetis
+NBQ0694;buat Valentine, max 170rb;valentine;170000;;tanya_warna;sintetis
+NBQ0695;Min aku pengin bunga yang bisa jadi hadiah, mau tanya pilihannya plis;;;;tanya_acara;sintetis
+NBQ0696;buat Valentine, max 120rb;valentine;120000;;tanya_warna;sintetis
+NBQ0697;buket buat hadiah tanpa acara khusus, danaku 125 ribu. suka oranye pastel;just because flowers;125000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0698;self reward mau kasih buket aja;just because flowers;;;tanya_anggaran;sintetis
+NBQ0699;110k cukup buat bunga cokelat untuk surprise spontan tanpa acara khusus?;just because flowers;110000;cokelat;tampilkan_rekomendasi;sintetis
+NBQ0700;boleh lihat pilihan buat bday?;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0701;Permisi, mau pesan bouquet, warna biru pastel, Bisa titip pesan rahasia dan tidak mencantumkan identitas pengirim?;;;biru pastel;arahkan_ke_whatsapp;sintetis
+NBQ0702;"minnn ada pilihan buket?; acaranya belum ditentukan";;;;tanya_acara;sintetis
+NBQ0703;Saya ingin memesan rangkaian bunga untuk hadiah tanpa acara khusus dong;just because flowers;;;tanya_anggaran;sintetis
+NBQ0704;aku mau kasih bunga untuk valentin;valentine;;;tanya_anggaran;sintetis
+NBQ0705;"ada rekomendasi bouquet?, budget 190rb, suka pink; acaranya belum ditentukan";;190000;pink;tanya_acara;sintetis
+NBQ0706;resep es teh lemon;;;;di_luar_konteks;sintetis
+NBQ0707;Buat self reward, budget Rp220.000, warna apa aja boleh.;just because flowers;220000;bebas;tampilkan_rekomendasi;sintetis
+NBQ0708;pengen hadiah bunga pas bday, warna oranye pastel;ulang tahun;;oranye pastel;tanya_anggaran;sintetis
+NBQ0709;Kak, Burung kenari butuh sinar matahari pagi nggak.;;;;di_luar_konteks;sintetis
+NBQ0710;Perbedaan Python list dan tuple apa;;;;di_luar_konteks;sintetis
+NBQ0711;wisuda, budget Rp220.000, warna belum kepikiran;wisuda;220000;;tanya_warna;sintetis
+NBQ0712;Pingin ngasih bunga ke seseorang, tapi masih cari alasan yang pas deh?;;;;tanya_acara;sintetis
+NBQ0713;buat aniv, budget Rp125.000, warna merah. bisa ubah alamat pengiriman setelah pembayaran?;anniversary;125000;merah;arahkan_ke_whatsapp;sintetis
+NBQ0714;Min aku cari buket dengan nuansa lembut, bisa bantu pilih kak;;;;tanya_acara;sintetis
+NBQ0715;Min aku pengin bunga yang bisa jadi hadiah, mau tanya pilihannya kak.;;;;tanya_acara;sintetis
+NBQ0716;"Permisi, soal layanan bunga artificial; Untuk permintaan partai besar perlu persetujuan owner dulu nggak?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0717;buat anniv pernikahan, budget 90rb. untuk titik lokasi tanpa patokan jelas apakah kurir bisa cari?;anniversary;90000;;arahkan_ke_whatsapp;sintetis
+NBQ0718;"Saya ingin buket untuk wisuda temen; dana Rp110.000; warna pink ya min";wisuda;110000;pink;tampilkan_rekomendasi;sintetis
+NBQ0719;bantu pilih bunga untuk ulang tahun ya;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0720;cara daftar lomba coding;;;;di_luar_konteks;sintetis
+NBQ0721;buat wisda anggarannya Rp50.000 dulu;wisuda;50000;;tanya_warna;sintetis
+NBQ0722;Kak, kalau order bouquet di sini, Bisa minta kirim tanpa logo toko pada kemasannya?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0723;Sis, Resep nasi goreng tanpa kecap itu gimana.;;;;di_luar_konteks;sintetis
+NBQ0724;dana 190k, cari bunga untuk wisda;wisuda;190000;;tanya_warna;sintetis
+NBQ0725;buat Valentine, budget 250 ribu, warna krem. bisa minta kirim tanpa logo toko pada kemasannya?;valentine;250000;krem;arahkan_ke_whatsapp;sintetis
+NBQ0726;min buket mothers day budget 120k;hari ibu;120000;;tanya_warna;sintetis
+NBQ0727;mau pesen krem buat hari ibu harga sekitar 190k;hari ibu;190000;krem;tampilkan_rekomendasi;sintetis
+NBQ0728;kalau 320k untuk wisuda bisa dapat apa?;wisuda;320000;;tanya_warna;sintetis
+NBQ0729;bunga untuk Hari Ibu pls yg dusty pink ya;hari ibu;;dusty pink;tanya_anggaran;sintetis
+NBQ0730;ada buket yg simpel ga. Dana 80k aja;;80000;;tanya_acara;sintetis
+NBQ0731;Ada buket pipe cleaner yang bentuknya unik, 210rb, prefer navy ya?;;210000;navy;tanya_acara;sintetis
+NBQ0732;Aku nyari hadiah bunga untuk hari Valentine, modal Rp180.000;valentine;180000;;tanya_warna;sintetis
+NBQ0733;Aku ingin buket mungil untuk anniv ke-2, total anggaran Rp95.000?;anniversary;95000;;tanya_warna;sintetis
+NBQ0734;Min ada inspirasi bunga handmade buat surprise kecil tanpa momen khusus dong;just because flowers;;;tanya_anggaran;sintetis
+NBQ0735;wisuda minggu depan, aku ada Rp 150.000 untuk bunga?;wisuda;150000;;tanya_warna;sintetis
+NBQ0736;warna pink. metode pembayaran selain yang tertera di katalog bisa dipakai?;;;pink;arahkan_ke_whatsapp;sintetis
+NBQ0737;kira2 buket buat Valentine yg bagus apa, warna baby blue;valentine;;baby blue;tanya_anggaran;sintetis
+NBQ0738;Untuk graduation day, aku minta buket kuning dengan anggaran 90 ribu kak;wisuda;90000;kuning;tampilkan_rekomendasi;sintetis
+NBQ0739;buat mothers day, max 110 ribu;hari ibu;110000;;tanya_warna;sintetis
+NBQ0740;mothers day 65rb ungu;hari ibu;65000;ungu;tampilkan_rekomendasi;sintetis
+NBQ0741;Kak, jenis buket artificial di sini seperti apa, budget-nya 150k kak.;;150000;;tanya_acara;sintetis
+NBQ0742;Untuk hadiah anniversary pernikahan anggaranku 130rb dong kak;anniversary;130000;;tanya_warna;sintetis
+NBQ0743;Mau nanya, Gimana cara bikin puding cokelat nggak menggumpal;;;;di_luar_konteks;sintetis
+NBQ0744;min buket dong, budget 275rb;;275000;;tanya_acara;sintetis
+NBQ0745;Cara pemanasan sebelum badminton gimana.;;;;di_luar_konteks;sintetis
+NBQ0746;mau pesen untuk ultahnya yg lilac ya;ulang tahun;;lilac;tanya_anggaran;sintetis
+NBQ0747;min ada ide hadiah Valentine nanti?;valentine;;;tanya_anggaran;sintetis
+NBQ0748;Bedanya RAM DDR4 sama DDR5 itu apa dong?;;;;di_luar_konteks;sintetis
+NBQ0749;Boleh tanya, mau pesan bunga artificial pas Valentine, budget 225rb, Bisa pesan ukuran jumbo di luar pilihan katalog?;valentine;225000;;arahkan_ke_whatsapp;sintetis
+NBQ0750;Min, aku lagi pilih-pilih bouquet buat Valentine tahun ini. Pilihanku warna hijau mint dong;valentine;;hijau mint;tanya_anggaran;sintetis
+NBQ0751;"Siapin Rp175.000 untuk buket anniversary pernikahan; maunya warna ungu kak";anniversary;175000;ungu;tampilkan_rekomendasi;sintetis
+NBQ0752;Bunga artificial buat Hari Ibu tahun ini, bawa dana 80k;hari ibu;80000;;tanya_warna;sintetis
+NBQ0753;Buat hari ibu, siapkan buket dengan batas 320rb.;hari ibu;320000;;tanya_warna;sintetis
+NBQ0754;Min, untuk ultah sahabat aku ingin desain yang elegan.;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0755;buat Hari Ibu, budget 90k, warna biru pastel. bisa bikin buket dengan bahan kiriman dari pelanggan sendiri?;hari ibu;90000;biru pastel;arahkan_ke_whatsapp;sintetis
+NBQ0756;ada saran bunga dusty pink untuk hadiah tanpa acara khusus sekitar 150 ribu?;just because flowers;150000;dusty pink;tampilkan_rekomendasi;sintetis
+NBQ0757;mau order buket sekadar kasih bunga sekitar Rp140.000;just because flowers;140000;;tanya_warna;sintetis
+NBQ0758;Halo, Bagaimana cara membuat pantun empat baris.;;;;di_luar_konteks;sintetis
+NBQ0759;Boleh tanya, Rumus Excel untuk menghitung jumlah sel kosong apa please;;;;di_luar_konteks;sintetis
+NBQ0760;Kak, mau lihat inspirasi rangkaian bunga buatan di toko ini kalau bisa;;;;tanya_acara;sintetis
+NBQ0761;Min, untuk hari Valentine aku ingin desain yang elegan nih;valentine;;;tanya_anggaran;sintetis
+NBQ0762;"Boleh tanya, soal layanan buket pipe cleaner; Bisa titip pesan rahasia dan tidak mencantumkan identitas pengirim?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0763;sis, halo min, bisa bantu pilih bouquet yang cocok untuk seseorang kalau bisa?;;;;tanya_acara;sintetis
+NBQ0764;wisuda temen dengan dana Rp190.000, pilihanku rose pink kak;wisuda;190000;rose pink;tampilkan_rekomendasi;sintetis
+NBQ0765;wisuda temen nanti mau kasih buket yang elegan, warna lavender, dana Rp60.000.;wisuda;60000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0766;Mau bunga handmade untuk valentine, plafon 65k;valentine;65000;;tanya_warna;sintetis
+NBQ0767;hari ibu sudah dekat, aku pengin bouquet krem, batas 110 ribu?;hari ibu;110000;krem;tampilkan_rekomendasi;sintetis
+NBQ0768;Permisi, Bagaimana cara menyimpan roti supaya nggak cepat keras?;;;;di_luar_konteks;sintetis
+NBQ0769;Haii, aku mau pesan bunga, masih bingung acaranya, budget-nya 300rb, pengen warna baby blue plis;;300000;baby blue;tanya_acara;sintetis
+NBQ0770;boleh tanya? permisi, boleh konsultasi pilih buket bunga, maunya navy nih.;;;navy;tanya_acara;sintetis
+NBQ0771;buat anniversary, budget 65 ribu. apakah owner bisa konsultasi langsung soal ide desain khusus?;anniversary;65000;;arahkan_ke_whatsapp;sintetis
+NBQ0772;Sis, Bagaimana cara kerja DNS di internet.;;;;di_luar_konteks;sintetis
+NBQ0773;Halo, Kenapa pecahan negatif dikali negatif jadi positif.;;;;di_luar_konteks;sintetis
+NBQ0774;Cara membuat anggaran belanja mingguan;;;;di_luar_konteks;sintetis
+NBQ0775;Halo, Kenapa anjing suka menggonggong malam hari nih?;;;;di_luar_konteks;sintetis
+NBQ0776;graduation nih. peach ya, dananya Rp120.000;wisuda;120000;peach;tampilkan_rekomendasi;sintetis
+NBQ0777;Kenapa anjing suka menggonggong malam hari nih?;;;;di_luar_konteks;sintetis
+NBQ0778;Sis, Bagaimana cara membuat pantun empat baris?;;;;di_luar_konteks;sintetis
+NBQ0779;hadiah tanpa acara khusus, budget Rp125.000, warna belum kepikiran;just because flowers;125000;;tanya_warna;sintetis
+NBQ0780;Kalau momen bday, cocoknya buket seperti apa, prefer biru pastel dong;ulang tahun;;biru pastel;tanya_anggaran;sintetis
+NBQ0781;dana 170rb, cari bunga untuk kelulusan kuliah;wisuda;170000;;tanya_warna;sintetis
+NBQ0782;buat Valentine, budget 240 ribu. apakah owner bisa konsultasi langsung soal ide desain khusus?;valentine;240000;;arahkan_ke_whatsapp;sintetis
+NBQ0783;Apakah cat tembok perlu primer dulu ya;;;;di_luar_konteks;sintetis
+NBQ0784;Min pengin bunga yang warnanya soft dan nggak norak plis?;;;;tanya_acara;sintetis
+NBQ0785;"ada rekomendasi bouquet?; acaranya belum ditentukan";;;;tanya_acara;sintetis
+NBQ0786;min, Hari Ibu warna merah marun budjet 200 ribu;hari ibu;200000;merah marun;tampilkan_rekomendasi;sintetis
+NBQ0787;buat wisudaan pls, 65 ribu, pilih pink pastel;wisuda;65000;pink pastel;tampilkan_rekomendasi;sintetis
+NBQ0788;Bisakah memberi saran pilihan buket untuk ulangtahun;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0789;Halo admin, untuk pembelian bouquet. Bisa pesan seratus buket sekaligus untuk minggu depan?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0790;ada buket yg simpel ga, suka kuning;;;kuning;tanya_acara;sintetis
+NBQ0791;Halo, Tips menghilangkan noda kopi pada baju;;;;di_luar_konteks;sintetis
+NBQ0792;min ada ide hadiah wisda? yg dusty pink ya;wisuda;;dusty pink;tanya_anggaran;sintetis
+NBQ0793;Tips menghilangkan noda kopi pada baju.;;;;di_luar_konteks;sintetis
+NBQ0794;Kak, aku lagi nyari buket tapi belum tentuin buat acara apa kalau bisa;;;;tanya_acara;sintetis
+NBQ0795;buat ulang tahun, warna merah. berapa biaya tambahan untuk permintaan pengerjaan ekspres?;ulang tahun;;merah;arahkan_ke_whatsapp;sintetis
+NBQ0796;Aku nyari hadiah bunga untuk hari kasih sayang, modal 190k.;valentine;190000;;tanya_warna;sintetis
+NBQ0797;Rumus luas permukaan balok itu apa?;;;;di_luar_konteks;sintetis
+NBQ0798;Boleh dibantu pilih buket buat hadiah personal hehe;;;;tanya_acara;sintetis
+NBQ0799;butuh buket buat anniversary, ada saran?;anniversary;;;tanya_anggaran;sintetis
+NBQ0800;Saya ingin buket ngasih bunga cuma karena pengin dengan anggaran 50k dong kak;just because flowers;50000;;tanya_warna;sintetis
+NBQ0801;untuk pembelian rangkaian bunga, Kalau kirim ke rumah sakit boleh dijadwalkan sesuai jam besuk?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0802;Pesan buket momen Hari Ibu ya min, bujetnya Rp70.000 dong kak;hari ibu;70000;;tanya_warna;sintetis
+NBQ0803;"ada buket yg simpel ga, suka krem; acaranya belum ditentukan";;;krem;tanya_acara;sintetis
+NBQ0804;Bagaimana mencari penginapan dekat stasiun;;;;di_luar_konteks;sintetis
+NBQ0805;ulang tahun mau kasih buket aja;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0806;ultah, budget 350rb, warna belum kepikiran;ulang tahun;350000;;tanya_warna;sintetis
+NBQ0807;Haloo, mau tanya buket untuk Hari Ibu. Penginnya nuansa pink pastel ya kak;hari ibu;;pink pastel;tanya_anggaran;sintetis
+NBQ0808;aku belum tau buat acara apa, aku ada 280 ribu, suka oranye pastel;;280000;oranye pastel;tanya_acara;sintetis
+NBQ0809;Boleh dibantu pilih buket buat hadiah personal, bujet Rp120.000 hehe.;;120000;;tanya_acara;sintetis
+NBQ0810;wisudaan mau kasih buket aja, warna pink pastel;wisuda;;pink pastel;tanya_anggaran;sintetis
+NBQ0811;ada saran bunga pink untuk anniversary sekitar 95k?;anniversary;95000;pink;tampilkan_rekomendasi;sintetis
+NBQ0812;Halo admin, untuk pembelian rangkaian bunga, Ada aturan pengembalian dana jika kurir terlambat?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0813;"Halo min, bisa bantu pilih bouquet yang cocok untuk seseorang, danaku 300rb; warna sage green kalau ada dong";;300000;sage green;tanya_acara;sintetis
+NBQ0814;Kenapa inflasi bisa memengaruhi harga barang?;;;;di_luar_konteks;sintetis
+NBQ0815;Kenapa baterai ponsel cepat turun walau nggak dipakai min?;;;;di_luar_konteks;sintetis
+NBQ0816;Halo, Apa itu foreign key dalam database;;;;di_luar_konteks;sintetis
+NBQ0817;Buket pipe cleaner buat hari kasih sayang, ada 320k dong kak;valentine;320000;;tanya_warna;sintetis
+NBQ0818;buat birthday. bisa pengiriman ke daerah pelosok kalau bayar tambahan?;ulang tahun;;;arahkan_ke_whatsapp;sintetis
+NBQ0819;budget 80 ribu. bisa buat buket dengan ukuran yang tidak ada di daftar?;;80000;;arahkan_ke_whatsapp;sintetis
+NBQ0820;Permisi, Gimana cara membuat folder bersama di Google Drive kak.;;;;di_luar_konteks;sintetis
+NBQ0821;Halo, Bagaimana menulis email izin tidak masuk kelas?;;;;di_luar_konteks;sintetis
+NBQ0822;Buket hari jadi hubungan yang nggak terlalu ramai ada pilihan. Penginnya nuansa merah marun.;anniversary;;merah marun;tanya_anggaran;sintetis
+NBQ0823;Boleh tanya, Resep nasi goreng tanpa kecap itu gimana?;;;;di_luar_konteks;sintetis
+NBQ0824;Untuk valentine, cari buket warna krem, maksimal 320k.;valentine;320000;krem;tampilkan_rekomendasi;sintetis
+NBQ0825;"mau beli bunga nih; acaranya belum ditentukan";;;;tanya_acara;sintetis
+NBQ0826;buket kuning buat graduation, max 110k;wisuda;110000;kuning;tampilkan_rekomendasi;sintetis
+NBQ0827;Kak, mau pesan rangkaian bunga pas valentine, warna lilac. Bisa pesan ukuran jumbo di luar pilihan katalog?;valentine;;lilac;arahkan_ke_whatsapp;sintetis
+NBQ0828;bantu pilihin bunga dong, aku ada 165k. Warna biru pastel;;165000;biru pastel;tanya_acara;sintetis
+NBQ0829;Kak, kalau order bunga artificial di sini, Kalau order banyak boleh nego harga langsung sama owner?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0830;mau order bouquet, belum tentuin acaranya. Dana 70 ribu aja;;70000;;tanya_acara;sintetis
+NBQ0831;kalau 65rb buat ulang tahun yg lavender ada rekomendasi?;ulang tahun;65000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0832;Permisi, mau pesan bouquet, warna putih tulang. Untuk pengantaran ke apartemen perlu biaya tambahan nggak?;;;putih tulang;arahkan_ke_whatsapp;sintetis
+NBQ0833;Apa arti idiom break the ice nih.;;;;di_luar_konteks;sintetis
+NBQ0834;Buket Valentine buat pacar yang simple aja, dana Rp 120.000;valentine;120000;;tanya_warna;sintetis
+NBQ0835;Halo, Berapa menit merebus makaroni supaya al dente.;;;;di_luar_konteks;sintetis
+NBQ0836;Saya ingin buket Hari Ibu untuk bunda dengan anggaran 260 ribu.;hari ibu;260000;;tanya_warna;sintetis
+NBQ0837;Halo admin, mau pesan buket untuk ultah, budget Rp350.000, warna navy. Untuk titik lokasi tanpa patokan jelas apakah kurir bisa cari?;ulang tahun;350000;navy;arahkan_ke_whatsapp;sintetis
+NBQ0838;wisda nih. oranye pastel ya, dananya 60k;wisuda;60000;oranye pastel;tampilkan_rekomendasi;sintetis
+NBQ0839;buat kelulusan kuliah kak. Pengennya sage green;wisuda;;sage green;tanya_anggaran;sintetis
+NBQ0840;buat ultah, budget 200 ribu, warna putih tulang. untuk titik lokasi tanpa patokan jelas apakah kurir bisa cari?;ulang tahun;200000;putih tulang;arahkan_ke_whatsapp;sintetis
+NBQ0841;"Halo admin, terkait pesan buket; Untuk pengantaran ke apartemen perlu biaya tambahan nggak?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0842;ada rekomendasi bouquet?. Warna krem;;;krem;tanya_acara;sintetis
+NBQ0843;Kak, mau pesan bunga artificial untuk hari kasih sayang nanti, budget Rp350.000, warna peach. Bisakah kirim ke dua alamat dari satu order?;valentine;350000;peach;arahkan_ke_whatsapp;sintetis
+NBQ0844;warna salmon, buat bday, 280k aja;ulang tahun;280000;salmon;tampilkan_rekomendasi;sintetis
+NBQ0845;Kenapa compiler bisa mendeteksi syntax error;;;;di_luar_konteks;sintetis
+NBQ0846;Permisi, mau pesan buket buat anniversary sama pasangan, budget 190rb, Bisa delivery ke area yang belum tercantum di website?;anniversary;190000;;arahkan_ke_whatsapp;sintetis
+NBQ0847;aku belum tau buat acara apa, budget 320 ribu;;320000;;tanya_acara;sintetis
+NBQ0848;mau cari bunga buat seseorang, budget 165k;;165000;;tanya_acara;sintetis
+NBQ0849;Kalau momen Valentine buat pacar, cocoknya buket seperti apa, temanya rose pink.;valentine;;rose pink;tanya_anggaran;sintetis
+NBQ0850;hadiah Hari Ibu mau kasih buket aja;hari ibu;;;tanya_anggaran;sintetis
+NBQ0851;Buket yang lucu buat seseorang itu biasanya yang mana, danaku 50k kak.;;50000;;tanya_acara;sintetis
+NBQ0852;boleh saran bunga untuk ulang tahun? anggaran 95rb;ulang tahun;95000;;tanya_warna;sintetis
+NBQ0853;boleh saran bunga untuk wisda? anggaran Rp210.000;wisuda;210000;;tanya_warna;sintetis
+NBQ0854;min, rekomendasi bunga buat aniv dong;anniversary;;;tanya_anggaran;sintetis
+NBQ0855;Pengen bunga yang mungil buat acara wisuda, warna merah marun, budget 275k kak;wisuda;275000;merah marun;tampilkan_rekomendasi;sintetis
+NBQ0856;min buket iseng kasih bunga budget Rp150.000;just because flowers;150000;;tanya_warna;sintetis
+NBQ0857;saya mencari buket biru muda untuk surprise spontan tanpa acara khusus dengan anggaran 70 ribu;just because flowers;70000;biru muda;tampilkan_rekomendasi;sintetis
+NBQ0858;aku ada 80k buat ulang tahun, pilih yg mana?;ulang tahun;80000;;tanya_warna;sintetis
+NBQ0859;buat Valentine nanti, budget 95 ribu, warna krem. untuk titik lokasi tanpa patokan jelas apakah kurir bisa cari?;valentine;95000;krem;arahkan_ke_whatsapp;sintetis
+NBQ0860;Permisi, mau pesan buket pipe cleaner buat hadiah Hari Ibu. Kalau pengiriman antarkota ada jaminan kerusakan nggak?;hari ibu;;;arahkan_ke_whatsapp;sintetis
+NBQ0861;boleh lihat pilihan buat anniv?. Pengennya biru muda;anniversary;;biru muda;tanya_anggaran;sintetis
+NBQ0862;Min, Kalau perjalanan naik bus malam perlu bawa apa?;;;;di_luar_konteks;sintetis
+NBQ0863;buat mothers day, budget 300 ribu. bisa minta buket dirahasiakan dari penerima sampai waktu tertentu?;hari ibu;300000;;arahkan_ke_whatsapp;sintetis
+NBQ0864;kira2 buket buat wisuda yg bagus apa yg lavender ya;wisuda;;lavender;tanya_anggaran;sintetis
+NBQ0865;Valentine nanti 95 ribu pink pastel;valentine;95000;pink pastel;tampilkan_rekomendasi;sintetis
+NBQ0866;hari jadi kami minggu depan, aku ada 180rb untuk bunga?;anniversary;180000;;tanya_warna;sintetis
+NBQ0867;buat ultahnya nih, masih cari pilihan, warna merah;ulang tahun;;merah;tanya_anggaran;sintetis
+NBQ0868;anniv pernikahan nih. putih ya, dananya 130k;anniversary;130000;putih;tampilkan_rekomendasi;sintetis
+NBQ0869;Pengen bunga yang simpel buat aniv dong;anniversary;;;tanya_anggaran;sintetis
+NBQ0870;Perbedaan futsal dan sepak bola apa kak.;;;;di_luar_konteks;sintetis
+NBQ0871;hari kasih sayang nih. sage green ya, dananya 65rb;valentine;65000;sage green;tampilkan_rekomendasi;sintetis
+NBQ0872;"Permisi, terkait pesan buket pipe cleaner; Untuk pesanan khusus perlu DP berapa persen?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0873;mau order buket hadiah Hari Ibu sekitar 210rb;hari ibu;210000;;tanya_warna;sintetis
+NBQ0874;Boleh kasih saran hadiah bunga untuk kasih bunga tanpa alasan khusus ya kak;just because flowers;;;tanya_anggaran;sintetis
+NBQ0875;mau beliin orang bunga, belum tahu temanya.;;;;tanya_acara;sintetis
+NBQ0876;Rp150.000 buat mothers day, maunya rose pink;hari ibu;150000;rose pink;tampilkan_rekomendasi;sintetis
+NBQ0877;buat mothers day, warna pink. untuk pesanan khusus perlu DP berapa persen?;hari ibu;;pink;arahkan_ke_whatsapp;sintetis
+NBQ0878;buat hadiah tanpa acara khusus, max 225 ribu;just because flowers;225000;;tanya_warna;sintetis
+NBQ0879;boleh lihat pilihan buat hari jadi hubungan?. Pengennya rose pink;anniversary;;rose pink;tanya_anggaran;sintetis
+NBQ0880;mau order buket anniv sekitar 110 ribu;anniversary;110000;;tanya_warna;sintetis
+NBQ0881;aku butuh referensi bunga, belum tahu momennya. Dana 75rb aja;;75000;;tanya_acara;sintetis
+NBQ0882;mau beli bouquet untuk valentin. Pengennya ungu;valentine;;ungu;tanya_anggaran;sintetis
+NBQ0883;Cara merawat kucing supaya bulunya nggak kusut.;;;;di_luar_konteks;sintetis
+NBQ0884;Aku perlu rekomendasi buket buat hadiah spontan buat pasangan temanku;just because flowers;;;tanya_anggaran;sintetis
+NBQ0885;buat aniv. bisa bikin buket dengan bahan kiriman dari pelanggan sendiri?;anniversary;;;arahkan_ke_whatsapp;sintetis
+NBQ0886;aku ada 160k buat bday, pilih yg mana?;ulang tahun;160000;;tanya_warna;sintetis
+NBQ0887;Cara menghilangkan bau apek dari sepatu.;;;;di_luar_konteks;sintetis
+NBQ0888;kelulusan kuliah 95 ribu;wisuda;95000;;tanya_warna;sintetis
+NBQ0889;"pengen lihat pilihan buket dulu, budget 300 ribu, suka lilac; acaranya belum ditentukan";;300000;lilac;tanya_acara;sintetis
+NBQ0890;buat hadiah iseng tanpa acara khusus pls, 110rb, pilih putih;just because flowers;110000;putih;tampilkan_rekomendasi;sintetis
+NBQ0891;min, wisuda warna lilac budjet 130k;wisuda;130000;lilac;tampilkan_rekomendasi;sintetis
+NBQ0892;Mau custom buket sederhana untuk Hari Ibu buat mama dengan Rp 190.000 ya min;hari ibu;190000;;tanya_warna;sintetis
+NBQ0893;320rb cukup buat buket Valentine ga?;valentine;320000;;tanya_warna;sintetis
+NBQ0894;Untuk wisuda temen, aku siapin Rp 240.000;wisuda;240000;;tanya_warna;sintetis
+NBQ0895;Mau konfirmasi, mau pesan bouquet buat graduation day, budget 225 ribu. Stok buket yang kemarin diposting masih ready nggak?;wisuda;225000;;arahkan_ke_whatsapp;sintetis
+NBQ0896;mau beli bouquet untuk graduation, warna oranye pastel;wisuda;;oranye pastel;tanya_anggaran;sintetis
+NBQ0897;"Halo admin, mau pesan buket pas momen Hari Ibu, budget Rp175.000, warna salmon; Bisa kirim ke luar kota lewat ekspedisi khusus?";hari ibu;175000;salmon;arahkan_ke_whatsapp;sintetis
+NBQ0898;Gimana cara membuat folder bersama di Google Drive.;;;;di_luar_konteks;sintetis
+NBQ0899;Halo, Cara buat daftar isi otomatis di Word?;;;;di_luar_konteks;sintetis
+NBQ0900;Halo, Bagaimana cara mencuci jaket parasut;;;;di_luar_konteks;sintetis
+NBQ0901;aku ada 100 ribu buat hari ibu, pilih yg mana?;hari ibu;100000;;tanya_warna;sintetis
+NBQ0902;Kalau momen surprise kecil tanpa momen khusus, cocoknya buket seperti apa;just because flowers;;;tanya_anggaran;sintetis
+NBQ0903;Kenapa baterai ponsel cepat turun walau nggak dipakai;;;;di_luar_konteks;sintetis
+NBQ0904;kalau 220 ribu untuk hadiah iseng tanpa acara khusus bisa dapat apa?;just because flowers;220000;;tanya_warna;sintetis
+NBQ0905;buat kejutan tanpa acara khusus, max Rp165.000;just because flowers;165000;;tanya_warna;sintetis
+NBQ0906;buat mothers day. boleh ambil order di workshop setelah toko tutup?;hari ibu;;;arahkan_ke_whatsapp;sintetis
+NBQ0907;pengen lihat pilihan buket dulu yg biru muda ya;;;biru muda;tanya_acara;sintetis
+NBQ0908;Permisi, boleh konsultasi pilih buket bunga min?;;;;tanya_acara;sintetis
+NBQ0909;Kenapa adonan donatku nggak mengembang.;;;;di_luar_konteks;sintetis
+NBQ0910;Budget 140 ribu cukup buat nyari buket hari jadi hubungan.;anniversary;140000;;tanya_warna;sintetis
+NBQ0911;mau pesen salmon buat graduation harga sekitar 250 ribu;wisuda;250000;salmon;tampilkan_rekomendasi;sintetis
+NBQ0912;Buket buat Hari Ibu untuk bunda dong kak, aku masih cari konsep, aku suka kuning ya kak;hari ibu;;kuning;tanya_anggaran;sintetis
+NBQ0913;bday 135rb putih tulang;ulang tahun;135000;putih tulang;tampilkan_rekomendasi;sintetis
+NBQ0914;dana 85rb, cari bunga untuk ulang tahun;ulang tahun;85000;;tanya_warna;sintetis
+NBQ0915;ada saran bunga peach untuk self reward sekitar Rp320.000?;just because flowers;320000;peach;tampilkan_rekomendasi;sintetis
+NBQ0916;kak permisi, boleh konsultasi pilih buket bunga nih;;;;tanya_acara;sintetis
+NBQ0917;aku mau kasih bunga untuk birthday;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0918;Aku perlu rekomendasi buket buat graduation temanku?;wisuda;;;tanya_anggaran;sintetis
+NBQ0919;aku mau kasih bunga untuk aniv;anniversary;;;tanya_anggaran;sintetis
+NBQ0920;Min, untuk hari kasih sayang aku ingin desain yang elegan. Penginnya nuansa sage green?;valentine;;sage green;tanya_anggaran;sintetis
+NBQ0921;mau order bouquet, belum tentuin acaranya. Dana 130 ribu aja yg lavender ya;;130000;lavender;tanya_acara;sintetis
+NBQ0922;buat Valentine nanti anggarannya 240k dulu;valentine;240000;;tanya_warna;sintetis
+NBQ0923;Saya ingin mengetahui pilihan rangkaian bunga yang tersedia?;;;;tanya_acara;sintetis
+NBQ0924;Min bantu pilih bouquet untuk Hari Ibu dong;hari ibu;;;tanya_anggaran;sintetis
+NBQ0925;Halo, Kenapa harus minum air saat berolahraga please.;;;;di_luar_konteks;sintetis
+NBQ0926;buket yg lucu ada?. Warna pink;;;pink;tanya_acara;sintetis
+NBQ0927;mau beli bouquet untuk anniv pernikahan;anniversary;;;tanya_anggaran;sintetis
+NBQ0928;Mau konfirmasi, kalau order buket di sini, Bisa minta buket dirahasiakan dari penerima sampai waktu tertentu?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0929;"Mau konfirmasi, mau pesan bouquet untuk ulang tahun, budget 140rb; Bisa minta pengecekan stok komponen tertentu sebelum order?";ulang tahun;140000;;arahkan_ke_whatsapp;sintetis
+NBQ0930;Kalau baru pertama kali beli bouquet, sebaiknya mulai lihat yang mana plis.;;;;tanya_acara;sintetis
+NBQ0931;Kalau mau bikin omelet, telurnya dikocok berapa lama?;;;;di_luar_konteks;sintetis
+NBQ0932;Aku perlu rekomendasi buket buat valentin temanku, lebih suka salmon?;valentine;;salmon;tanya_anggaran;sintetis
+NBQ0933;Siapin 85rb nih buat buket ulang tahun kakak.;ulang tahun;85000;;tanya_warna;sintetis
+NBQ0934;Buket buat self reward tanpa momen tertentu dong kak, aku masih cari konsep. Pilihanku warna dusty pink ya kak;just because flowers;;dusty pink;tanya_anggaran;sintetis
+NBQ0935;Pengen rangkaian bunga buat ultah sahabat tapi cuma ada 75 ribu ya min;ulang tahun;75000;;tanya_warna;sintetis
+NBQ0936;boleh konsultasi soal pilihan bunga yg merah ya;;;merah;tanya_acara;sintetis
+NBQ0937;"Mau beliin orang bunga, belum tahu temanya, aku siapin Rp 50.000; nuansanya lilac nih";;50000;lilac;tanya_acara;sintetis
+NBQ0938;kalau mau tukar produk setelah dibuat ada ketentuannya?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0939;bday, budget 90k, prefer salmon;ulang tahun;90000;salmon;tampilkan_rekomendasi;sintetis
+NBQ0940;Untuk random kasih bunga, aku minta buket baby blue dengan anggaran 110k dong;just because flowers;110000;baby blue;tampilkan_rekomendasi;sintetis
+NBQ0941;aku ada 80k buat ultahnya, pilih yg mana?;ulang tahun;80000;;tanya_warna;sintetis
+NBQ0942;"buket yg lucu ada?. Dana 350k aja; acaranya belum ditentukan";;350000;;tanya_acara;sintetis
+NBQ0943;Min ada contoh buket ukuran kecil kalau bisa.;;;;tanya_acara;sintetis
+NBQ0944;Boleh tanya, mau pesan buket pipe cleaner buat bday, budget 125k, Ada minimal order untuk kerja sama acara kampus?;ulang tahun;125000;;arahkan_ke_whatsapp;sintetis
+NBQ0945;butuh buket buat hadiah iseng tanpa acara khusus, ada saran? yg merah marun ya;just because flowers;;merah marun;tanya_anggaran;sintetis
+NBQ0946;Permisi, boleh konsultasi pilih buket bunga dong;;;;tanya_acara;sintetis
+NBQ0947;Aku tertarik buket artificial buat Hari Ibu untuk bunda budget 140 ribu ya min;hari ibu;140000;;tanya_warna;sintetis
+NBQ0948;min, rekomendasi bunga buat mothers day dong;hari ibu;;;tanya_anggaran;sintetis
+NBQ0949;Apa makna majas personifikasi?;;;;di_luar_konteks;sintetis
+NBQ0950;buat ulang tahun, budget 90k, warna putih tulang. bisa buat bunga artificial dengan hiasan yang benar-benar custom?;ulang tahun;90000;putih tulang;arahkan_ke_whatsapp;sintetis
+NBQ0951;Pengin bouquet buat hari jadi kami, bisa cari yang sekitar 120rb.;anniversary;120000;;tanya_warna;sintetis
+NBQ0952;budget Rp65.000. berapa ongkir pasti kalau kirim ke Bogor malam ini?;;65000;;arahkan_ke_whatsapp;sintetis
+NBQ0953;Valentine nanti, budget Rp110.000, warna belum kepikiran;valentine;110000;;tanya_warna;sintetis
+NBQ0954;aniv, budget Rp230.000, prefer lavender;anniversary;230000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0955;buket buat self reward;just because flowers;;;tanya_anggaran;sintetis
+NBQ0956;minnn ada pilihan buket?, suka biru pastel;;;biru pastel;tanya_acara;sintetis
+NBQ0957;lagi cari hadiah bunga, momennya belum pasti yg hijau mint ya;;;hijau mint;tanya_acara;sintetis
+NBQ0958;Siapin buket buat Valentine untuk pasangan nih, warna yang kupilih oranye pastel dong;valentine;;oranye pastel;tanya_anggaran;sintetis
+NBQ0959;Aku nyari hadiah bunga untuk bday, modal 190k dong kak;ulang tahun;190000;;tanya_warna;sintetis
+NBQ0960;Pesan buket artificial buat hari ibu nanti, aku punya Rp 180.000, warnanya lavender dong;hari ibu;180000;lavender;tampilkan_rekomendasi;sintetis
+NBQ0961;buket ulang tahun kakak 120k dong kak;ulang tahun;120000;;tanya_warna;sintetis
+NBQ0962;Rencana pesan bunga pas wisuda temen, masih cari modelnya, aku suka krem ya kak;wisuda;;krem;tanya_anggaran;sintetis
+NBQ0963;Mau konfirmasi, kalau order rangkaian bunga di sini, Bisa warna wrapping khusus yang belum ditawarkan?;;;;arahkan_ke_whatsapp;sintetis
+NBQ0964;275rb untuk bunga aniv ya;anniversary;275000;;tanya_warna;sintetis
+NBQ0965;Aku tertarik buket artificial buat mother's day budget Rp 240.000 dong kak;hari ibu;240000;;tanya_warna;sintetis
+NBQ0966;Kak boleh dibantu cari buket lucu untuk hari Valentine. Pilihanku warna peach ya kak;valentine;;peach;tanya_anggaran;sintetis
+NBQ0967;butuh buket buat ulang tahun, ada saran?;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0968;135 ribu buat hadiah tanpa acara khusus, maunya baby blue;just because flowers;135000;baby blue;tampilkan_rekomendasi;sintetis
+NBQ0969;saya mencari rangkaian bunga untuk surprise spontan tanpa acara khusus;just because flowers;;;tanya_anggaran;sintetis
+NBQ0970;Gimana cara bikin puding cokelat nggak menggumpal;;;;di_luar_konteks;sintetis
+NBQ0971;boleh lihat pilihan buat hadiah Hari Ibu?;hari ibu;;;tanya_anggaran;sintetis
+NBQ0972;"Kak, rencana buat ulangtahun; budget di 90rb";ulang tahun;90000;;tanya_warna;sintetis
+NBQ0973;min, rekomendasi bunga buat graduation dong yg merah marun ya;wisuda;;merah marun;tanya_anggaran;sintetis
+NBQ0974;kalau 160 ribu buat Hari Ibu yg baby blue ada rekomendasi?;hari ibu;160000;baby blue;tampilkan_rekomendasi;sintetis
+NBQ0975;Halo admin, mau pesan buket, warna salmon. Bisa ganti komponen buket yang tidak ada di katalog resmi?;;;salmon;arahkan_ke_whatsapp;sintetis
+NBQ0976;hari jadi hubungan, budget Rp90.000, warna belum kepikiran;anniversary;90000;;tanya_warna;sintetis
+NBQ0977;"Permisi, kalau order rangkaian bunga di sini; Bisa bikin invoice atas nama perusahaan nggak?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0978;hari ibu 100k merah;hari ibu;100000;merah;tampilkan_rekomendasi;sintetis
+NBQ0979;kira2 buket buat hari ibu yg bagus apa yg pink pastel ya;hari ibu;;pink pastel;tanya_anggaran;sintetis
+NBQ0980;"mau pesan bouquet pas ulang tahun kakak, budget Rp165.000, warna pink pastel; Bisa cetak label nama brand untuk pesanan event kantor?";ulang tahun;165000;pink pastel;arahkan_ke_whatsapp;sintetis
+NBQ0981;hari ibu, budget Rp140.000, prefer rose pink;hari ibu;140000;rose pink;tampilkan_rekomendasi;sintetis
+NBQ0982;"Permisi, untuk pembelian buket pipe cleaner; Bisa ganti komponen buket yang tidak ada di katalog resmi?";;;;arahkan_ke_whatsapp;sintetis
+NBQ0983;Boleh tanya, mau pesan buket untuk ultah pasangan, budget 100rb, warna merah marun. Apakah stok bunga pipe cleaner tertentu tersedia untuk hari ini?;ulang tahun;100000;merah marun;arahkan_ke_whatsapp;sintetis
+NBQ0984;Sis, Bahasa Inggrisnya 'jalan pintas' apa.;;;;di_luar_konteks;sintetis
+NBQ0985;buat hadiah tanpa acara khusus. bisa minta foto hasil jadi sebelum buket dikirim?;just because flowers;;;arahkan_ke_whatsapp;sintetis
+NBQ0986;mau cari bunga buat seseorang, aku ada Rp70.000;;70000;;tanya_acara;sintetis
+NBQ0987;Kalau buket ulang tahun adik yang ukurannya medium ada referensi, warna yang kupilih pink?;ulang tahun;;pink;tanya_anggaran;sintetis
+NBQ0988;buket buat hadiah iseng tanpa acara khusus, danaku 225rb. suka pink pastel;just because flowers;225000;pink pastel;tampilkan_rekomendasi;sintetis
+NBQ0989;mau beli bouquet untuk birthday. Pengennya pink;ulang tahun;;pink;tanya_anggaran;sintetis
+NBQ0990;buat wisda, warna kuning. berapa ongkir pasti kalau kirim ke Bogor malam ini?;wisuda;;kuning;arahkan_ke_whatsapp;sintetis
+NBQ0991;min buket self reward budget 110k;just because flowers;110000;;tanya_warna;sintetis
+NBQ0992;Min ada contoh buket ukuran kecil nih.;;;;tanya_acara;sintetis
+NBQ0993;buat mothers day. ada minimal order untuk kerja sama acara kampus?;hari ibu;;;arahkan_ke_whatsapp;sintetis
+NBQ0994;ultah pasangan nanti pengin beli bunga, uangku Rp110.000?;ulang tahun;110000;;tanya_warna;sintetis
+NBQ0995;Kalau pertama kali naik pesawat harus masuk terminal berapa;;;;di_luar_konteks;sintetis
+NBQ0996;Punya Rp 70.000 buat anniversary sama pasangan, rekomendasi yang cocok apa;anniversary;70000;;tanya_warna;sintetis
+NBQ0997;Kak, saya mencari buket yang tidak terlalu besar untuk birthday teman?;ulang tahun;;;tanya_anggaran;sintetis
+NBQ0998;Aku tertarik buket artificial buat bday pacar budget 80 ribu?;ulang tahun;80000;;tanya_warna;sintetis
+NBQ0999;Bagaimana cara memperbaiki teknik servis voli;;;;di_luar_konteks;sintetis
+NBQ1000;Pesanan bunga buat hari ibu buat emak, aku pengen baby blue dan bujet 350 ribu?;hari ibu;350000;baby blue;tampilkan_rekomendasi;sintetis
