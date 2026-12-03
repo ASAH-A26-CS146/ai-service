@@ -1,0 +1,573 @@
+{
+  "info": {
+    "_postman_id": "bloomcraft-ai-collection-v2",
+    "name": "BloomCraft AI - Kembang Berseri API Tests",
+    "description": "Koleksi pengujian otomatis endpoint inferensi FastAPI BloomCraft AI (TC-01 sampai TC-11).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-01 - Health Check & Startup Lifespan",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Model, prompt, dan katalog produk termuat valid\", function () {",
+              "    pm.expect(body.model_loaded).to.eql(true);",
+              "    pm.expect(body.prompt_loaded).to.eql(true);",
+              "    pm.expect(body.catalog_count).to.be.above(0);",
+              "    pm.expect(body.unique_ids_valid).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-02 - Pesan Awal Umum (tanya_acara)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"nextAction adalah tanya_acara dan recommendedProductIds kosong\", function () {",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.data.nextAction).to.eql(\"tanya_acara\");",
+              "    pm.expect(body.data.recommendedProductIds).to.be.an(\"array\").that.is.empty;",
+              "});",
+              "",
+              "pm.test(\"Kedua CTA nonaktif dan suggestedFollowUps maksimal 3\", function () {",
+              "    pm.expect(body.data.cta.whatsapp.enabled).to.eql(false);",
+              "    pm.expect(body.data.cta.canvasBuilder.enabled).to.eql(false);",
+              "    pm.expect(body.data.suggestedFollowUps.length).to.be.at.most(3);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Halo kak, mau cari buket bunga dong\",\n  \"slots\": {}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-03 - Slot Acara Terisi (tanya_anggaran)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Slot acara wisuda tersimpan dan nextAction tanya_anggaran\", function () {",
+              "    pm.expect(body.data.slots.acara).to.eql(\"wisuda\");",
+              "    pm.expect(body.data.nextAction).to.eql(\"tanya_anggaran\");",
+              "    pm.expect(body.data.recommendedProductIds).to.be.an(\"array\").that.is.empty;",
+              "});",
+              "",
+              "pm.test(\"Kedua CTA masih nonaktif\", function () {",
+              "    pm.expect(body.data.cta.whatsapp.enabled).to.eql(false);",
+              "    pm.expect(body.data.cta.canvasBuilder.enabled).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Buat acara wisuda kak\",\n  \"slots\": {\n    \"acara\": \"wisuda\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-04 - Slot Acara & Anggaran Terisi (tanya_warna)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Slot anggaran 200000 tersimpan dan nextAction tanya_warna\", function () {",
+              "    pm.expect(body.data.slots.anggaran).to.eql(200000);",
+              "    pm.expect(body.data.nextAction).to.eql(\"tanya_warna\");",
+              "    pm.expect(body.data.recommendedProductIds).to.be.an(\"array\").that.is.empty;",
+              "});",
+              "",
+              "pm.test(\"Kedua CTA masih nonaktif\", function () {",
+              "    pm.expect(body.data.cta.whatsapp.enabled).to.eql(false);",
+              "    pm.expect(body.data.cta.canvasBuilder.enabled).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Budgetnya sekitar 200rb\",\n  \"slots\": {\n    \"acara\": \"wisuda\",\n    \"anggaran\": 200000\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-05 - Semua Slot Lengkap (Rekomendasi & CTA)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Struktur respons sukses sesuai kontrak\", function () {",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.data.nextAction).to.eql(\"tampilkan_rekomendasi\");",
+              "});",
+              "",
+              "pm.test(\"recommendedProductIds wajib terisi dan hanya berisi array string ID unik\", function () {",
+              "    const ids = body.data.recommendedProductIds;",
+              "    pm.expect(ids).to.be.an(\"array\").that.is.not.empty;",
+              "    ids.forEach((id) => pm.expect(id).to.be.a(\"string\"));",
+              "    const uniqueIds = new Set(ids);",
+              "    pm.expect(uniqueIds.size).to.eql(ids.length);",
+              "});",
+              "",
+              "pm.test(\"CTA WhatsApp aktif dan prefilledUrl ter-encode valid\", function () {",
+              "    const wa = body.data.cta.whatsapp;",
+              "    pm.expect(wa.enabled).to.eql(true);",
+              "    pm.expect(wa.prefilledUrl).to.include(\"https://wa.me/\");",
+              "    pm.expect(decodeURIComponent(wa.prefilledUrl).toLowerCase()).to.include(\"wisuda\");",
+              "});",
+              "",
+              "pm.test(\"CTA 2D Canvas Builder aktif dengan baseProductId valid\", function () {",
+              "    const canvas = body.data.cta.canvasBuilder;",
+              "    pm.expect(canvas.enabled).to.eql(true);",
+              "    pm.expect(canvas.actionRoute).to.eql(\"/builder\");",
+              "    pm.expect(canvas.initialConfig.baseProductId).to.eql(body.data.recommendedProductIds[0]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Yang warna pastel aja kak\",\n  \"slots\": {\n    \"acara\": \"wisuda\",\n    \"anggaran\": 200000,\n    \"warna\": \"pastel\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-06 - Multi-Turn Step 1 (Simpan session_slots)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Slots berhasil diekstrak dan disimpan ke session_slots\", function () {",
+              "    pm.expect(body.success).to.eql(true);",
+              "    pm.expect(body.data.slots.acara).to.eql(\"ulang tahun\");",
+              "    pm.environment.set(\"session_slots\", JSON.stringify(body.data.slots));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Mau cari buket untuk ulang tahun sahabat\",\n  \"slots\": {}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-07 - Multi-Turn Step 2 (Gabung State & Rekomendasi)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Slot acara dari Step 1 terjaga dan tergabung dengan anggaran & warna baru\", function () {",
+              "    pm.expect(body.data.slots.acara).to.eql(\"ulang tahun\");",
+              "    pm.expect(body.data.slots.anggaran).to.eql(250000);",
+              "    pm.expect(body.data.slots.warna).to.be.a(\"string\").and.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"nextAction tampilkan_rekomendasi dan recommendedProductIds terisi unik\", function () {",
+              "    pm.expect(body.data.nextAction).to.eql(\"tampilkan_rekomendasi\");",
+              "    const ids = body.data.recommendedProductIds;",
+              "    pm.expect(ids).to.be.an(\"array\").that.is.not.empty;",
+              "    ids.forEach((id) => pm.expect(id).to.be.a(\"string\"));",
+              "    pm.expect(new Set(ids).size).to.eql(ids.length);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Anggarannya maksimal 250 ribu, warna pink atau pastel\",\n  \"slots\": {{session_slots}}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-08 - Eskalasi Admin / Kustom Mendesak (WhatsApp)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"nextAction adalah arahkan_ke_whatsapp dan recommendedProductIds kosong\", function () {",
+              "    pm.expect(body.data.nextAction).to.eql(\"arahkan_ke_whatsapp\");",
+              "    pm.expect(body.data.recommendedProductIds).to.be.an(\"array\").that.is.empty;",
+              "});",
+              "",
+              "pm.test(\"CTA WhatsApp aktif dengan templateMessage & prefilledUrl valid\", function () {",
+              "    const wa = body.data.cta.whatsapp;",
+              "    pm.expect(wa.enabled).to.eql(true);",
+              "    pm.expect(wa.templateMessage).to.be.a(\"string\").and.not.be.empty;",
+              "    pm.expect(wa.prefilledUrl).to.include(\"https://wa.me/\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Bisa kirim hari ini dalam 2 jam dan bayar DP via transfer?\",\n  \"slots\": {}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-09 - Permintaan Kustomisasi Buket (Canvas Builder)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"CTA 2D Canvas Builder aktif dengan initialConfig occasion wisuda\", function () {",
+              "    const canvas = body.data.cta.canvasBuilder;",
+              "    pm.expect(canvas.enabled).to.eql(true);",
+              "    pm.expect(canvas.actionRoute).to.eql(\"/builder\");",
+              "    pm.expect(canvas.initialConfig.occasion).to.eql(\"wisuda\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Saya mau pilih sendiri warna kertas wrapping dan jenis bunganya\",\n  \"slots\": {\n    \"acara\": \"wisuda\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-10 - Pesan di Luar Konteks",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"nextAction adalah di_luar_konteks dan kedua CTA nonaktif\", function () {",
+              "    pm.expect(body.data.nextAction).to.eql(\"di_luar_konteks\");",
+              "    pm.expect(body.data.recommendedProductIds).to.be.an(\"array\").that.is.empty;",
+              "    pm.expect(body.data.cta.whatsapp.enabled).to.eql(false);",
+              "    pm.expect(body.data.cta.canvasBuilder.enabled).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Tolong buatkan kode Python untuk sorting array\",\n  \"slots\": {}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-11 - Validasi Input Kosong (422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code adalah 422 Unprocessable Entity\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "chat"
+          ]
+        }
+      }
+    }
+  ]
+}

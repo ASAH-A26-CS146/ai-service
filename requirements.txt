@@ -1,12 +1,15 @@
-joblib==1.6.0
-numpy==2.4.6
-pandas==2.2.3
-scikit-learn==1.6.1
-scipy==1.16.3
-tensorflow==2.21.0
+# Dependensi ringan khusus DEPLOYMENT FastAPI (Inference-Only)
+# Catatan: Dependensi training GPU (TensorFlow/CUDA, pandas, matplotlib)
+# diinstal terpisah di sel awal training/NBQ_Training_Pipeline.ipynb.
 
-# FastAPI - AE-2
 fastapi
 uvicorn
+pydantic
 python-dotenv
 google-genai
+
+# Versi scikit-learn dikunci agar kompatibel dengan nbq_tfidf_lr.joblib
+scikit-learn==1.6.1
+numpy==2.4.6
+scipy==1.16.3
+joblib==1.6.0
