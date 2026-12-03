@@ -1,0 +1,16 @@
+id,nama_buket,deskripsi,acara,warna,harga,stok,gambar
+1,Red Graduation,Buket mawar merah elegan,wisuda,merah,120000,10,red-graduation.jpg
+2,Red Rose,Buket mawar merah minimalis,wisuda,merah,150000,8,red-rose.jpg
+3,White Graduation,Buket bunga putih elegan,wisuda,putih,135000,12,white-graduation.jpg
+4,Pink Birthday,Buket bunga pink manis,ulang tahun,pink,100000,15,pink-birthday.jpg
+5,White Rose,Buket mawar putih premium,anniversary,putih,175000,5,white-rose.jpg
+6,Blue Graduation,Buket bunga biru elegan,wisuda,biru,145000,7,blue-graduation.jpg
+7,Pink Graduation,Buket pink untuk wisuda,wisuda,pink,125000,10,pink-graduation.jpg
+8,Red Anniversary,Buket mawar merah romantis,anniversary,merah,140000,6,red-anniversary.jpg
+9,Yellow Birthday,Buket bunga kuning ceria,ulang tahun,kuning,90000,20,yellow-birthday.jpg
+10,White Mothers Day,Buket putih untuk hari ibu,hari ibu,putih,150000,9,white-mothers-day.jpg
+11,Pastel Birthday,Buket kombinasi bunga pastel lembut,ulang tahun,pastel,160000,7,pastel-birthday.jpg
+12,Purple Anniversary,Buket bunga ungu bernuansa romantis,anniversary,ungu,185000,4,purple-anniversary.jpg
+13,Pink Mothers Day,Buket mawar pink untuk ibu,hari ibu,pink,130000,11,pink-mothers-day.jpg
+14,Sunflower Just Because,Buket bunga matahari untuk hadiah tanpa alasan khusus,just because flowers,kuning,110000,13,sunflower-just-because.jpg
+15,Red Valentine,Buket mawar merah untuk hari Valentine,valentine,merah,200000,6,red-valentine.jpg
