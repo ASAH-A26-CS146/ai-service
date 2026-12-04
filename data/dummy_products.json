@@ -1,0 +1,212 @@
+[
+  {
+    "id": "cat-001",
+    "name": "Sunny Cheer Graduation Bouquet",
+    "occasions": ["wisuda", "selamat", "umum"],
+    "price": 150000,
+    "color_palette": ["cerah", "kuning", "putih"],
+    "short_description": "Buket matahari dan daisy ceria dengan wrapping cerah, ramah di kantong mahasiswa.",
+    "is_available": true,
+    "tags": ["cerah", "hemat", "customizable"],
+    "builder_preset": {
+      "wrapping": "sunny_yellow",
+      "size": "small"
+    }
+  },
+  {
+    "id": "cat-002",
+    "name": "Sweet Pastel Graduation Bloom",
+    "occasions": ["wisuda", "ulang_tahun"],
+    "price": 195000,
+    "color_palette": ["pastel", "pink", "cream", "netral"],
+    "short_description": "Buket nuansa pastel lembut dengan bunga tahan lama untuk sesi foto wisuda.",
+    "is_available": true,
+    "tags": ["pastel", "best_seller", "customizable"],
+    "builder_preset": {
+      "wrapping": "pastel_blush",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "cat-003",
+    "name": "Soft Lilac & Blush Bouquet",
+    "occasions": ["wisuda", "anniversary", "ulang_tahun"],
+    "price": 200000,
+    "color_palette": ["pastel", "ungu", "pink"],
+    "short_description": "Perpaduan mawar pastel dan lilac elegan dengan pita satin lembut.",
+    "is_available": true,
+    "tags": ["pastel", "customizable"],
+    "builder_preset": {
+      "wrapping": "lilac_mist",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "cat-004",
+    "name": "Blush Rose Birthday Mini",
+    "occasions": ["ulang_tahun", "selamat", "just_because_flowers", "umum"],
+    "price": 125000,
+    "color_palette": ["pastel", "pink", "putih"],
+    "short_description": "Buket mawar pink lembut dan baby breath ukuran manis untuk kejutan ulang tahun.",
+    "is_available": true,
+    "tags": ["ready_stock", "hemat", "customizable"],
+    "builder_preset": {
+      "wrapping": "soft_pink",
+      "size": "small"
+    }
+  },
+  {
+    "id": "cat-005",
+    "name": "Crimson Velvet Anniversary",
+    "occasions": ["anniversary", "valentine"],
+    "price": 320000,
+    "color_palette": ["elegan", "merah"],
+    "short_description": "Rangkaian mawar merah beludru premium dengan wrapping hitam elegan untuk momen romantis.",
+    "is_available": true,
+    "tags": ["best_seller", "elegan", "customizable"],
+    "builder_preset": {
+      "wrapping": "midnight_black",
+      "size": "large"
+    }
+  },
+  {
+    "id": "cat-006",
+    "name": "Pure Ivory Grace Bouquet",
+    "occasions": ["wisuda", "hari_ibu", "anniversary", "umum"],
+    "price": 225000,
+    "color_palette": ["netral", "putih", "elegan"],
+    "short_description": "Buket lili dan mawar putih bersih berbalut kertas linen cream yang anggun.",
+    "is_available": true,
+    "tags": ["netral", "elegan", "ready_stock"],
+    "builder_preset": {
+      "wrapping": "kraft_cream",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "cat-007",
+    "name": "Golden Sunflower Pop",
+    "occasions": ["wisuda", "ulang_tahun", "selamat", "just_because_flowers"],
+    "price": 175000,
+    "color_palette": ["cerah", "kuning"],
+    "short_description": "Buket bunga matahari segar dengan aksen pompom kuning yang penuh energi positif.",
+    "is_available": true,
+    "tags": ["cerah", "best_seller", "customizable"],
+    "builder_preset": {
+      "wrapping": "warm_ochre",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "cat-008",
+    "name": "Ruby Heart Classic",
+    "occasions": ["valentine", "anniversary", "ulang_tahun"],
+    "price": 250000,
+    "color_palette": ["merah", "elegan", "pink"],
+    "short_description": "Kombinasi mawar merah klasik dan carnation pink untuk ungkapan kasih sayang.",
+    "is_available": true,
+    "tags": ["ready_stock", "customizable"],
+    "builder_preset": {
+      "wrapping": "burgundy_wrap",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "cat-009",
+    "name": "Cotton Candy Pipe Cleaner",
+    "occasions": ["ulang_tahun", "wisuda", "just_because_flowers", "umum"],
+    "price": 100000,
+    "color_palette": ["pastel", "pink", "kuning", "cerah"],
+    "short_description": "Buket bunga kawat bulu handmade warna pastel ceria yang awet selamanya.",
+    "is_available": true,
+    "tags": ["handmade", "hemat", "customizable"],
+    "builder_preset": {
+      "wrapping": "cloud_white",
+      "size": "small"
+    }
+  },
+  {
+    "id": "cat-010",
+    "name": "Warm Beige & Dried Meadow",
+    "occasions": ["selamat", "wisuda", "umum", "just_because_flowers"],
+    "price": 185000,
+    "color_palette": ["netral", "putih", "elegan"],
+    "short_description": "Perpaduan bunga kering dan artificial bernuansa earth-tone netral yang estetik.",
+    "is_available": true,
+    "tags": ["netral", "tahan_lama", "customizable"],
+    "builder_preset": {
+      "wrapping": "linen_beige",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "cat-011",
+    "name": "Royal Scarlet Grandeur",
+    "occasions": ["anniversary", "valentine", "hari_ibu"],
+    "price": 480000,
+    "color_palette": ["elegan", "merah", "putih"],
+    "short_description": "Buket mewah berisi 20 tangkai mawar merah ekuador dan eucalyptus berbalut satin.",
+    "is_available": true,
+    "tags": ["premium", "elegan", "best_seller"],
+    "builder_preset": {
+      "wrapping": "champagne_gold",
+      "size": "large"
+    }
+  },
+  {
+    "id": "cat-012",
+    "name": "Mom's Tender Peony Blush",
+    "occasions": ["hari_ibu", "ulang_tahun", "anniversary"],
+    "price": 350000,
+    "color_palette": ["pastel", "pink", "elegan"],
+    "short_description": "Rangkaian peony pink lembut dan lisianthus putih khusus untuk menghangatkan Hari Ibu.",
+    "is_available": true,
+    "tags": ["premium", "pastel", "customizable"],
+    "builder_preset": {
+      "wrapping": "dusty_rose",
+      "size": "large"
+    }
+  },
+  {
+    "id": "cat-013",
+    "name": "Sky Blue Academic Bloom",
+    "occasions": ["wisuda", "selamat"],
+    "price": 165000,
+    "color_palette": ["cerah", "pastel", "putih", "biru"],
+    "short_description": "Buket hydrangea biru muda dan mawar putih yang segar dan fotogenik di hari kelulusan.",
+    "is_available": true,
+    "tags": ["wisuda", "ready_stock", "customizable"],
+    "builder_preset": {
+      "wrapping": "misty_blue",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "cat-014",
+    "name": "Peach Sorbet Celebration",
+    "occasions": ["ulang_tahun", "selamat", "just_because_flowers", "umum"],
+    "price": 230000,
+    "color_palette": ["cerah", "pastel", "kuning", "pink"],
+    "short_description": "Buket gerbera peach, mawar kuning lembut, dan aster untuk perayaan penuh semangat.",
+    "is_available": true,
+    "tags": ["cerah", "customizable"],
+    "builder_preset": {
+      "wrapping": "apricot_silk",
+      "size": "medium"
+    }
+  },
+  {
+    "id": "cat-015",
+    "name": "Monochrome Pearl Elegance",
+    "occasions": ["anniversary", "wisuda", "hari_ibu", "selamat"],
+    "price": 420000,
+    "color_palette": ["netral", "elegan", "putih"],
+    "short_description": "Buket anggrek putih dan mawar ivory dengan aksen mutiara serta wrapping monokrom modern.",
+    "is_available": true,
+    "tags": ["elegan", "netral", "premium"],
+    "builder_preset": {
+      "wrapping": "pearl_white",
+      "size": "large"
+    }
+  }
+]

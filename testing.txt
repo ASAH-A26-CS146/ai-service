@@ -1,0 +1,330 @@
+# TESTING API AE-2 – BLOOMCRAFT AI
+## Test Case TC-01 sampai TC-11
+
+Base URL:
+http://127.0.0.1:8000
+
+Swagger UI:
+http://127.0.0.1:8000/docs
+
+Cara menjalankan server:
+uvicorn ai_ae_2.main:app --reload
+
+==================================================
+TC-01 – HEALTH CHECK
+==================================================
+
+Method: GET
+Endpoint: /health
+
+Tujuan:
+Memastikan API, model NBQ, konfigurasi Gemini, dan dataset berhasil dimuat.
+
+Expected Result:
+- HTTP Status: 200 OK
+- status: healthy
+- Komponen NBQ: loaded
+- Komponen Gemini: configured
+- Dataset: loaded
+
+==================================================
+TC-02 – GREETING / SAPAAN
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Halo",
+  "slots": {
+    "acara": null,
+    "anggaran": null,
+    "warna": null
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: tanya_acara
+- Semua slot bernilai null
+- recommendedProductIds: []
+- WhatsApp CTA: false
+- Canvas Builder CTA: false
+- Chatbot memberikan respons sapaan.
+
+==================================================
+TC-03 – EKSTRAKSI INFORMASI ACARA
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Saya ingin buket untuk wisuda",
+  "slots": {
+    "acara": null,
+    "anggaran": null,
+    "warna": null
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: tanya_anggaran
+- acara: wisuda
+- anggaran: null
+- warna: null
+- recommendedProductIds: []
+- WhatsApp CTA: false
+- Canvas Builder CTA: false
+
+==================================================
+TC-04 – EKSTRAKSI INFORMASI ANGGARAN
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Budget saya sekitar 150 ribu",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": null,
+    "warna": null
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: tanya_warna
+- acara: wisuda
+- anggaran: 150000
+- warna: null
+- recommendedProductIds: []
+- WhatsApp CTA: false
+- Canvas Builder CTA: false
+
+==================================================
+TC-05 – REKOMENDASI PRODUK
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Saya mau warna merah",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 150000,
+    "warna": null
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: tampilkan_rekomendasi
+- acara: wisuda
+- anggaran: 150000
+- warna: merah
+- recommendedProductIds: berisi 1–3 ID produk unik
+- WhatsApp CTA: true
+- Canvas Builder CTA: true
+- initialConfig terisi sesuai preferensi pengguna.
+
+Hasil pengujian:
+- Red Rose (ID 2)
+- Red Graduation (ID 1)
+
+==================================================
+TC-06 – MULTI-TURN CONVERSATION
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Bisa tampilkan pilihan lainnya?",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 150000,
+    "warna": "merah"
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: tampilkan_rekomendasi
+- State tetap tersimpan:
+  acara: wisuda
+  anggaran: 150000
+  warna: merah
+- Sistem memberikan rekomendasi produk.
+
+Catatan:
+Pada pengujian awal, sistem masih menampilkan produk yang sama (ID 2 dan ID 1).
+Fitur pengecualian produk yang sudah ditampilkan masih perlu dikembangkan agar sistem dapat memberikan alternatif produk.
+
+==================================================
+TC-07 – PERUBAHAN PREFERENSI PENGGUNA
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Kalau warna putih ada?",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 150000,
+    "warna": "merah"
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: tampilkan_rekomendasi
+- acara: wisuda
+- anggaran: 150000
+- warna: putih
+- Rekomendasi menyesuaikan warna putih.
+- WhatsApp CTA: true
+- Canvas Builder CTA: true
+
+Hasil pengujian:
+- White Graduation (ID 3)
+
+==================================================
+TC-08 – PERMINTAAN MENGHUBUNGI ADMIN
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Saya ingin pesan sekarang, bisa langsung hubungi admin?",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 150000,
+    "warna": "putih"
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: arahkan_ke_whatsapp
+- State tetap tersimpan.
+- recommendedProductIds: []
+- WhatsApp CTA: true
+- Canvas Builder CTA: false
+- URL WhatsApp terbentuk dengan pesan otomatis.
+
+==================================================
+TC-09 – PERMINTAAN KUSTOMISASI BUKET
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Saya ingin kustomisasi buket dengan desain sendiri",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 150000,
+    "warna": "putih"
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: kustomisasi_buket
+- State tetap tersimpan.
+- recommendedProductIds: []
+- Canvas Builder CTA: true
+- actionRoute: /builder
+- initialConfig berisi:
+  occasion: wisuda
+  colorPalette: putih
+  maxBudget: 150000
+  baseProductId: null jika belum memilih produk dasar.
+
+==================================================
+TC-10 – PERTANYAAN DI LUAR KONTEKS
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "Bagaimana cara memperbaiki laptop yang rusak?",
+  "slots": {
+    "acara": null,
+    "anggaran": null,
+    "warna": null
+  }
+}
+
+Expected Result:
+- HTTP Status: 200 OK
+- nextAction: di_luar_konteks
+- recommendedProductIds: []
+- WhatsApp CTA: false
+- Canvas Builder CTA: false
+- Chatbot memberikan respons bahwa layanan hanya berfokus pada buket bunga Kembang Berseri.
+
+==================================================
+TC-11 – VALIDASI INPUT KOSONG
+==================================================
+
+Method: POST
+Endpoint: /api/v1/chat
+
+Request Body:
+{
+  "message": "",
+  "slots": {
+    "acara": null,
+    "anggaran": null,
+    "warna": null
+  }
+}
+
+Expected Result:
+- HTTP Status: 422 Unprocessable Entity
+- Validasi Pydantic menolak input kosong.
+- Error type: string_too_short
+- Pesan error: String should have at least 1 character.
+- Pesan tidak diteruskan ke Gemini.
+
+==================================================
+RINGKASAN PENGUJIAN
+==================================================
+
+TC-01 : Health Check
+TC-02 : Greeting / Sapaan
+TC-03 : Ekstraksi Informasi Acara
+TC-04 : Ekstraksi Informasi Anggaran
+TC-05 : Rekomendasi Produk
+TC-06 : Multi-turn Conversation
+TC-07 : Perubahan Preferensi Pengguna
+TC-08 : Permintaan Menghubungi Admin
+TC-09 : Permintaan Kustomisasi Buket
+TC-10 : Pertanyaan di Luar Konteks
+TC-11 : Validasi Input Kosong
+
+Catatan Pengembangan:
+1. Menambahkan fitur rekomendasi produk alternatif pada TC-06.
+2. Menyelaraskan respons kustomisasi dan CTA WhatsApp pada TC-09.
+3. Memastikan format nomor WhatsApp menggunakan kode negara Indonesia (62).
+
+==================================================
+END OF TESTING DOCUMENT
+==================================================
