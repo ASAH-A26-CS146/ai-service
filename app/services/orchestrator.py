@@ -110,6 +110,16 @@ def apakah_minta_admin(teks: str) -> bool:
     return any(kata in lowered for kata in kata_kunci)
 
 
+def _pertanyaan_lanjutan_singkat(next_action: str) -> str:
+    """Pertanyaan lanjutan ringkas tanpa salam/awalan dobel untuk disambung setelah jawaban LLM."""
+    pertanyaan = {
+        "tanya_acara": "Buket bunganya ingin digunakan untuk acara atau momen apa ya kak?",
+        "tanya_anggaran": "Kisaran budget yang disiapkan sekitar berapa ya kak?",
+        "tanya_warna": "Nuansa atau warna buket seperti apa yang diinginkan?",
+    }
+    return pertanyaan.get(next_action, "")
+
+
 def buat_jawaban_cadangan(next_action: str) -> str:
     jawaban = {
         "tanya_acara": "Halo! Buket bunganya ingin digunakan untuk acara atau momen apa?",
@@ -423,8 +433,8 @@ def proses_chat(
         llm_reply = str(hasil_llm.get("jawaban") or "").strip()
         if llm_reply:
             if next_action in NBQ_SLOT_QUESTIONS and "?" not in llm_reply:
-                follow_up_q = buat_jawaban_cadangan(next_action)
-                reply_text = f"{llm_reply} {follow_up_q}"
+                follow_up_q = _pertanyaan_lanjutan_singkat(next_action)
+                reply_text = f"{llm_reply} {follow_up_q}".strip()
             else:
                 reply_text = llm_reply
         else:
@@ -576,7 +586,8 @@ def proses_selection(
         )
         if llm_reply:
             if next_action in NBQ_SLOT_QUESTIONS and "?" not in llm_reply:
-                reply_text = f"{llm_reply} {buat_jawaban_cadangan(next_action)}"
+                follow_up_q = _pertanyaan_lanjutan_singkat(next_action)
+                reply_text = f"{llm_reply} {follow_up_q}".strip()
             else:
                 reply_text = llm_reply
         else:
