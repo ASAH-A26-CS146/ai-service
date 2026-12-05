@@ -491,6 +491,39 @@ def test_chat_budget_only_does_not_prematurely_redirect_to_whatsapp(client):
     assert "?" in data["replyText"]
 
 
+def test_followup_operational_question_after_complete_slots_uses_llm_answer(client):
+    """9. Pertanyaan lanjutan seperti 'Berapa lama proses pembuatannya?' memakai jawaban asli Gemini."""
+    mock_llm_result = {
+        "intent": "tanya_operasional",
+        "acara": None,
+        "anggaran": None,
+        "warna": None,
+        "jawaban": "Proses pembuatan buket biasanya memakan waktu sekitar 1-2 jam tergantung tingkat kerumitan rangkaian.",
+    }
+
+    with (
+        patch("app.services.orchestrator.pahami_pesan", return_value=mock_llm_result),
+        patch(
+            "app.services.cta_builder.httpx.get",
+            return_value=_make_mock_httpx_response(200, MOCK_SETTINGS_PAYLOAD),
+        ),
+    ):
+        response = client.post(
+            "/api/v1/chat",
+            json={
+                "message": "Berapa lama proses pembuatannya?",
+                "slots": {"acara": "valentine", "anggaran": 200000, "warna": "bebas"},
+            },
+        )
+
+    assert response.status_code == 200
+    data = response.json()["data"]
+    assert data["nextAction"] == "arahkan_ke_whatsapp"
+    assert "1-2 jam" in data["replyText"]
+    assert data["recommendedProductIds"] == []
+    assert data["cta"]["whatsapp"]["enabled"] is True
+
+
 def test_dynamic_catalog_fallback_on_cold_start_and_stale_cache_on_refresh_error(
     client, monkeypatch
 ):

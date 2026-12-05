@@ -200,6 +200,16 @@ def _apakah_tanya_operasional(teks: str) -> bool:
         "cod",
         "pesan sekarang",
         "order",
+        "berapa lama",
+        "proses pembuatan",
+        "pembuatannya",
+        "kartu ucapan",
+        "tahan berapa lama",
+        "ready stock",
+        "preorder",
+        "pre-order",
+        "same day",
+        "sameday",
     )
     lowered = teks.lower()
     return any(kata in lowered for kata in kata_kunci)
@@ -219,6 +229,15 @@ def tentukan_next_action(
 
     if intent == "di_luar_konteks":
         return "di_luar_konteks", 1.0
+
+    # Pertanyaan FAQ/operasional (proses pembuatan, kartu ucapan, ongkir, dll.)
+    # selalu dijawab langsung oleh Gemini + tombol WhatsApp, tidak ditimpa rekomendasi ulang
+    if (
+        _apakah_tanya_operasional(teks)
+        or apakah_minta_admin(teks)
+        or intent in {"tanya_operasional", "tanya_info", "tanya_layanan", "arahkan_ke_whatsapp"}
+    ):
+        return "arahkan_ke_whatsapp", 1.0
 
     hasil_nbq = prediksi_nbq(
         teks,
@@ -427,10 +446,17 @@ def proses_chat(
     product_name = rekomendasi[0]["name"] if rekomendasi else None
 
     # 5. Penyusunan replyText
+    llm_reply = str(hasil_llm.get("jawaban") or "").strip()
+    slots_unchanged_and_complete = slot_lengkap(normalized_old) and slots_baru == normalized_old
+
     if next_action == "tampilkan_rekomendasi":
-        reply_text = _susun_reply_rekomendasi(slots_baru, rekomendasi)
+        # Jika 3 slot sudah lengkap sebelumnya dan user mengajukan pertanyaan baru (tanpa ubah slot),
+        # utamakan jawaban asli Gemini agar tidak mengulang kalimat rekomendasi yang sama
+        if slots_unchanged_and_complete and "?" in message and llm_reply:
+            reply_text = llm_reply
+        else:
+            reply_text = _susun_reply_rekomendasi(slots_baru, rekomendasi)
     else:
-        llm_reply = str(hasil_llm.get("jawaban") or "").strip()
         if llm_reply:
             if next_action in NBQ_SLOT_QUESTIONS and "?" not in llm_reply:
                 follow_up_q = _pertanyaan_lanjutan_singkat(next_action)
