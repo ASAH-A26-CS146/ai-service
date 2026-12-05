@@ -56,6 +56,18 @@ class Settings:
         os.getenv("STORE_SETTINGS_CACHE_TTL_SECONDS", "300")
     )
 
+    # Integrasi Katalog Produk Dinamis (Single Source of Truth dari Backend Express)
+    CATALOG_API_URL: str = os.getenv(
+        "CATALOG_API_URL",
+        "https://apibloom.perdfolio.space/api/v1/catalog",
+    ).strip()
+    CATALOG_API_TIMEOUT_SECONDS: float = float(
+        os.getenv("CATALOG_API_TIMEOUT_SECONDS", "3.0")
+    )
+    CATALOG_CACHE_TTL_SECONDS: int = int(
+        os.getenv("CATALOG_CACHE_TTL_SECONDS", "300")
+    )
+
     # WhatsApp CTA (fallback opsional & greeting default)
     WHATSAPP_FALLBACK_NUMBER: str = os.getenv("WHATSAPP_FALLBACK_NUMBER", "").strip()
     WHATSAPP_DEFAULT_GREETING: str = os.getenv(

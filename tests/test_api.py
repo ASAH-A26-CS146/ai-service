@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 
 from app.core.config import settings
 from app.main import app
-from app.services import cta_builder, rate_limiter
+from app.services import catalog_service, cta_builder, rate_limiter
 
 
 MOCK_SETTINGS_PAYLOAD = {
@@ -52,8 +52,13 @@ def reset_runtime_caches():
 
 @pytest.fixture(scope="module")
 def client():
-    with TestClient(app) as test_client:
-        yield test_client
+    with patch(
+        "app.services.catalog_service.httpx.get",
+        side_effect=httpx.ConnectError("Offline unit test default"),
+    ):
+        catalog_service.clear_catalog_cache()
+        with TestClient(app) as test_client:
+            yield test_client
 
 
 def test_health_check(client):
@@ -360,4 +365,124 @@ def test_chat_rate_limit_returns_429_with_retry_after(client):
     body = blocked.json()
     assert body["success"] is False
     assert "whatsapp" in body["message"].lower()
+
+
+MOCK_BACKEND_CATALOG_PAYLOAD = {
+    "success": True,
+    "message": "Daftar produk katalog berhasil dimuat",
+    "data": [
+        {
+            "id": "cat-live-901",
+            "name": "Pastel Dream Graduation Custom",
+            "slug": "pastel-dream-graduation-custom",
+            "shortDescription": "Buket wisuda pastel langsung dari database Express.",
+            "description": "Rangkaian bunga segar pastel untuk wisuda.",
+            "price": 220000,
+            "discountPrice": 195000,
+            "currency": "IDR",
+            "category": "Wisuda",
+            "occasion": ["Wisuda", "Ulang Tahun"],
+            "tags": ["Pastel", "Best Seller"],
+            "wrappingColor": "Soft Pink",
+            "size": "Medium (45 cm)",
+            "isActive": True,
+        },
+        {
+            "id": "cat-live-902",
+            "name": "Crimson Anniversary Deluxe",
+            "slug": "crimson-anniversary-deluxe",
+            "shortDescription": "Buket mawar merah romantis untuk anniversary.",
+            "description": "Rangkaian mawar merah elegan.",
+            "price": 320000,
+            "discountPrice": None,
+            "currency": "IDR",
+            "category": "Romantis",
+            "occasion": ["Anniversary", "Valentine"],
+            "tags": ["Merah", "Elegan"],
+            "wrappingColor": "Hitam Matte",
+            "size": "Large",
+            "isActive": True,
+        },
+    ],
+}
+
+
+def test_dynamic_catalog_fetches_from_backend_and_caches_within_ttl(client):
+    """7a. Katalog dimuat dinamis dari GET CATALOG_API_URL, dipetakan valid, dan di-cache selama TTL."""
+    catalog_service.clear_catalog_cache()
+
+    with patch(
+        "app.services.catalog_service.httpx.get",
+        return_value=_make_mock_httpx_response(200, MOCK_BACKEND_CATALOG_PAYLOAD),
+    ) as mock_get:
+        first = catalog_service.load_products()
+        second = catalog_service.load_products()
+
+        assert mock_get.call_count == 1
+        assert len(first) == 2
+        assert first == second
+        assert first[0]["id"] == "cat-live-901"
+        assert first[0]["price"] == 195000  # memakai discountPrice efektif
+        assert "wisuda" in first[0]["occasions"]
+        assert "pastel" in first[0]["color_palette"]
+
+        health_resp = client.get("/health")
+        assert health_resp.status_code == 200
+        health_body = health_resp.json()
+        assert health_body["catalog_source"] == "backend_api"
+        assert health_body["catalog_count"] == 2
+
+        # Rekomendasi harus mengembalikan ID asli dari katalog backend Express
+        with patch(
+            "app.services.cta_builder.httpx.get",
+            return_value=_make_mock_httpx_response(200, MOCK_SETTINGS_PAYLOAD),
+        ):
+            sel_resp = client.post(
+                "/api/v1/selection",
+                json={
+                    "field": "warna",
+                    "value": "pastel",
+                    "slots": {"acara": "wisuda", "anggaran": 200000},
+                },
+            )
+        assert sel_resp.status_code == 200
+        assert sel_resp.json()["data"]["recommendedProductIds"][0] == "cat-live-901"
+
+
+def test_dynamic_catalog_fallback_on_cold_start_and_stale_cache_on_refresh_error(
+    client, monkeypatch
+):
+    """7b. Fallback ke dummy_products.json saat cold start gagal, dan pertahankan stale cache saat refresh gagal."""
+    # 1. Cold start backend down -> fallback ke dummy_products.json
+    catalog_service.clear_catalog_cache()
+    with patch(
+        "app.services.catalog_service.httpx.get",
+        side_effect=httpx.TimeoutException("Backend timeout"),
+    ):
+        fallback_items = catalog_service.load_products()
+        meta = catalog_service.get_catalog_status()
+        assert len(fallback_items) >= 1
+        assert meta["catalog_source"] == "fallback_local"
+
+    # 2. Berhasil load dari backend -> TTL expired -> refresh gagal -> tetap pertahankan stale cache backend
+    catalog_service.clear_catalog_cache()
+    monkeypatch.setattr(settings, "CATALOG_CACHE_TTL_SECONDS", 0)
+    with patch(
+        "app.services.catalog_service.httpx.get",
+        return_value=_make_mock_httpx_response(200, MOCK_BACKEND_CATALOG_PAYLOAD),
+    ):
+        loaded = catalog_service.load_products()
+        assert loaded[0]["id"] == "cat-live-901"
+
+    with patch(
+        "app.services.catalog_service.httpx.get",
+        side_effect=httpx.ConnectError("Backend sementara mati"),
+    ):
+        stale = catalog_service.load_products()
+        assert stale[0]["id"] == "cat-live-901"
+        assert catalog_service.get_catalog_status()["catalog_source"] == "backend_api"
+
+    # Kembalikan cache bersih agar tidak memengaruhi test lain
+    catalog_service.clear_catalog_cache()
+    catalog_service.load_products(settings.DUMMY_PRODUCTS_PATH, force_reload=True)
 

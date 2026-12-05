@@ -104,3 +104,4 @@ class HealthResponse(BaseModel):
     prompt_loaded: bool
     catalog_count: int
     unique_ids_valid: bool
+    catalog_source: str = "fallback_local"

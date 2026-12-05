@@ -1,11 +1,18 @@
-"""Layanan katalog produk buket berbasis dummy_products.json dengan tiered matching anti-kosong."""
+"""Layanan katalog produk buket dinamis (Single Source of Truth dari GET /api/v1/catalog + cache TTL + fallback lokal)."""
 
 import json
+import logging
 import re
+import threading
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+import httpx
+
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 REQUIRED_FIELDS = (
@@ -89,11 +96,27 @@ COLOR_SYNONYMS: Dict[str, Set[str]] = {
 
 ANY_COLOR_TOKENS = {"bebas", "apa saja", "terserah", "semua", "random", "any"}
 
+_catalog_lock = threading.Lock()
 _products_cache: Optional[List[Dict[str, Any]]] = None
+_catalog_fetched_at: float = 0.0
 _catalog_meta: Dict[str, Any] = {
     "catalog_count": 0,
     "unique_ids_valid": False,
+    "catalog_source": "fallback_local",
 }
+
+
+def clear_catalog_cache() -> None:
+    """Mengosongkan cache katalog produk di memori (berguna untuk pengujian otomatis)."""
+    global _products_cache, _catalog_fetched_at, _catalog_meta
+    with _catalog_lock:
+        _products_cache = None
+        _catalog_fetched_at = 0.0
+        _catalog_meta = {
+            "catalog_count": 0,
+            "unique_ids_valid": False,
+            "catalog_source": "fallback_local",
+        }
 
 
 def normalize_occasion(acara: Optional[str]) -> Optional[str]:
@@ -209,26 +232,226 @@ def _validate_products(items: Any) -> List[Dict[str, Any]]:
     return validated
 
 
+def _map_backend_product(item: Any) -> Optional[Dict[str, Any]]:
+    """Memetakan objek CatalogProduct dari GET /api/v1/catalog Express ke format internal ai-service."""
+    if not isinstance(item, dict):
+        return None
+
+    pid = str(item.get("id") or "").strip()
+    name = str(item.get("name") or "").strip()
+    if not pid or not name:
+        return None
+
+    raw_discount = item.get("discountPrice")
+    raw_price = item.get("price")
+    effective_price = 0
+    for candidate in (raw_discount, raw_price):
+        if isinstance(candidate, (int, float)) and not isinstance(candidate, bool) and int(candidate) > 0:
+            effective_price = int(candidate)
+            break
+    if effective_price <= 0:
+        return None
+
+    raw_occasions: List[str] = []
+    if isinstance(item.get("occasion"), list):
+        raw_occasions.extend(str(o) for o in item["occasion"] if o)
+    elif isinstance(item.get("occasions"), list):
+        raw_occasions.extend(str(o) for o in item["occasions"] if o)
+    if item.get("category"):
+        raw_occasions.append(str(item["category"]))
+
+    occasions: List[str] = []
+    for raw_occ in raw_occasions:
+        norm = normalize_occasion(raw_occ)
+        if norm and norm not in occasions:
+            occasions.append(norm)
+    if not occasions:
+        occasions = ["umum"]
+
+    raw_tags = item.get("tags") if isinstance(item.get("tags"), list) else []
+    tags = [str(t).strip().lower() for t in raw_tags if str(t).strip()]
+
+    color_sources: List[str] = []
+    if isinstance(item.get("color_palette"), list):
+        color_sources.extend(str(c) for c in item["color_palette"] if c)
+    if item.get("wrappingColor"):
+        color_sources.append(str(item["wrappingColor"]))
+    color_sources.extend(tags)
+    color_sources.append(name)
+
+    color_set: Set[str] = set()
+    for src in color_sources:
+        exact, expanded, _ = normalize_colors(src)
+        color_set.update(exact)
+        color_set.update(expanded)
+    color_palette = sorted(color_set) if color_set else ["netral"]
+
+    short_desc = str(
+        item.get("shortDescription")
+        or item.get("short_description")
+        or item.get("description")
+        or name
+    ).strip()
+
+    is_available = (
+        bool(item["isActive"])
+        if "isActive" in item
+        else bool(item.get("is_available", True))
+    )
+
+    wrapping_raw = str(item.get("wrappingColor") or "").strip().lower()
+    wrapping_slug = re.sub(r"[^a-z0-9]+", "_", wrapping_raw).strip("_") or "default"
+    size_raw = str(item.get("size") or "medium").strip().lower()
+    size_val = (
+        "small"
+        if "small" in size_raw or "kecil" in size_raw
+        else "large"
+        if "large" in size_raw or "besar" in size_raw
+        else "medium"
+    )
+
+    return {
+        "id": pid,
+        "name": name,
+        "occasions": occasions,
+        "price": effective_price,
+        "color_palette": color_palette,
+        "short_description": short_desc,
+        "is_available": is_available,
+        "tags": tags,
+        "builder_preset": {
+            "wrapping": wrapping_slug,
+            "size": size_val,
+        },
+    }
+
+
+def _fetch_products_from_backend() -> Optional[List[Dict[str, Any]]]:
+    """Mengambil katalog produk aktif dari GET CATALOG_API_URL milik backend Express."""
+    url = settings.CATALOG_API_URL
+    if not url:
+        return None
+
+    try:
+        response = httpx.get(
+            url,
+            headers={"Accept": "application/json"},
+            timeout=settings.CATALOG_API_TIMEOUT_SECONDS,
+        )
+        if response.status_code != 200:
+            logger.warning(
+                "Endpoint katalog backend (%s) mengembalikan status non-200: %s",
+                url,
+                response.status_code,
+            )
+            return None
+
+        payload = response.json()
+        raw_items = payload.get("data") if isinstance(payload, dict) else payload
+        if not isinstance(raw_items, list) or len(raw_items) == 0:
+            logger.warning(
+                "Endpoint katalog backend (%s) mengembalikan daftar produk kosong atau tidak valid",
+                url,
+            )
+            return None
+
+        mapped: List[Dict[str, Any]] = []
+        for raw in raw_items:
+            converted = _map_backend_product(raw)
+            if converted is not None:
+                mapped.append(converted)
+
+        if not mapped:
+            logger.warning("Tidak ada item katalog valid yang dapat dipetakan dari %s", url)
+            return None
+
+        return _validate_products(mapped)
+    except Exception as exc:
+        logger.warning(
+            "Gagal mengambil katalog produk dari %s (%s: %s)",
+            url,
+            type(exc).__name__,
+            str(exc)[:150],
+        )
+        return None
+
+
+def _load_fallback_local_products(products_path: Optional[Path] = None) -> List[Dict[str, Any]]:
+    target_path = Path(products_path or settings.DUMMY_PRODUCTS_PATH)
+    with target_path.open("r", encoding="utf-8") as f:
+        raw_data = json.load(f)
+    return _validate_products(raw_data)
+
+
 def load_products(
     products_path: Optional[Path] = None,
     force_reload: bool = False,
 ) -> List[Dict[str, Any]]:
-    """Memuat dan memvalidasi dummy_products.json sekali ke memori."""
-    global _products_cache, _catalog_meta
-    if _products_cache is not None and not force_reload:
+    """Memuat katalog produk dengan prioritas backend API (cache TTL) dan graceful fallback lokal.
+
+    Urutan resolusi:
+    1. Jika `products_path` diberikan eksplisit -> baca file lokal tersebut langsung.
+    2. Jika cache memori masih valid dalam jendela `CATALOG_CACHE_TTL_SECONDS` -> kembalikan cache.
+    3. Fetch dinamis dari `GET CATALOG_API_URL` (Single Source of Truth backend Express).
+    4. Jika fetch gagal dan cache sebelumnya tersedia -> pertahankan stale cache di memori.
+    5. Jika gagal pada cold start (belum ada cache) -> fallback ke `data/dummy_products.json`.
+    """
+    global _products_cache, _catalog_fetched_at, _catalog_meta
+
+    if products_path is not None:
+        validated = _load_fallback_local_products(products_path)
+        with _catalog_lock:
+            _products_cache = validated
+            _catalog_fetched_at = time.monotonic()
+            _catalog_meta = {
+                "catalog_count": len(validated),
+                "unique_ids_valid": True,
+                "catalog_source": "fallback_local",
+            }
+            return _products_cache
+
+    now = time.monotonic()
+    ttl = max(0, int(settings.CATALOG_CACHE_TTL_SECONDS))
+
+    with _catalog_lock:
+        if _products_cache is not None and not force_reload and (now - _catalog_fetched_at) < ttl:
+            return _products_cache
+
+    fetched = _fetch_products_from_backend()
+    if fetched:
+        with _catalog_lock:
+            _products_cache = fetched
+            _catalog_fetched_at = time.monotonic()
+            _catalog_meta = {
+                "catalog_count": len(fetched),
+                "unique_ids_valid": True,
+                "catalog_source": "backend_api",
+            }
+            return _products_cache
+
+    with _catalog_lock:
+        if _products_cache is not None:
+            logger.warning(
+                "Refresh katalog dari backend gagal; mempertahankan cache terakhir (%d produk)",
+                len(_products_cache),
+            )
+            _catalog_fetched_at = time.monotonic()
+            return _products_cache
+
+    logger.warning(
+        "Katalog backend tidak dapat dijangkau saat startup; menggunakan fallback lokal %s",
+        settings.DUMMY_PRODUCTS_PATH,
+    )
+    fallback = _load_fallback_local_products()
+    with _catalog_lock:
+        _products_cache = fallback
+        _catalog_fetched_at = time.monotonic()
+        _catalog_meta = {
+            "catalog_count": len(fallback),
+            "unique_ids_valid": True,
+            "catalog_source": "fallback_local",
+        }
         return _products_cache
-
-    target_path = Path(products_path or settings.DUMMY_PRODUCTS_PATH)
-    with target_path.open("r", encoding="utf-8") as f:
-        raw_data = json.load(f)
-
-    validated = _validate_products(raw_data)
-    _products_cache = validated
-    _catalog_meta = {
-        "catalog_count": len(validated),
-        "unique_ids_valid": True,
-    }
-    return _products_cache
 
 
 def get_catalog_status() -> Dict[str, Any]:

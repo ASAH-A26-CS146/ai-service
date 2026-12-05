@@ -45,13 +45,14 @@ async def lifespan(app: FastAPI):
         app.state.prompt_loaded = bool(app.state.prompt_text.strip())
         logger.info("System prompt berhasil dimuat dari %s", settings.LLM_PROMPT_PATH)
 
-        app.state.catalog_products = load_products(settings.DUMMY_PRODUCTS_PATH, force_reload=True)
+        app.state.catalog_products = load_products(force_reload=True)
         catalog_meta = get_catalog_status()
         app.state.catalog_count = catalog_meta["catalog_count"]
         app.state.unique_ids_valid = catalog_meta["unique_ids_valid"]
         logger.info(
-            "Dummy dataset produk dimuat: %s item (unique_ids_valid=%s)",
+            "Katalog produk dimuat: %s item (source=%s, unique_ids_valid=%s)",
             app.state.catalog_count,
+            catalog_meta.get("catalog_source", "fallback_local"),
             app.state.unique_ids_valid,
         )
     except Exception:
@@ -142,8 +143,10 @@ def home():
 def health(request: Request):
     model_loaded = bool(getattr(request.app.state, "model_loaded", False))
     prompt_loaded = bool(getattr(request.app.state, "prompt_loaded", False))
-    catalog_count = int(getattr(request.app.state, "catalog_count", 0))
-    unique_ids_valid = bool(getattr(request.app.state, "unique_ids_valid", False))
+    catalog_meta = get_catalog_status()
+    catalog_count = int(catalog_meta.get("catalog_count", 0))
+    unique_ids_valid = bool(catalog_meta.get("unique_ids_valid", False))
+    catalog_source = str(catalog_meta.get("catalog_source", "fallback_local"))
 
     is_healthy = model_loaded and prompt_loaded and catalog_count > 0 and unique_ids_valid
     return HealthResponse(
@@ -154,14 +157,17 @@ def health(request: Request):
         prompt_loaded=prompt_loaded,
         catalog_count=catalog_count,
         unique_ids_valid=unique_ids_valid,
+        catalog_source=catalog_source,
     )
 
 
 @app.get("/dataset")
 def list_dataset(request: Request):
-    products = getattr(request.app.state, "catalog_products", None) or load_products()
+    products = load_products()
+    catalog_meta = get_catalog_status()
     return {
         "success": True,
+        "catalog_source": catalog_meta.get("catalog_source", "fallback_local"),
         "total_produk": len(products),
         "produk": products,
     }
