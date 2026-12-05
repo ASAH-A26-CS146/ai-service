@@ -54,7 +54,7 @@ def reset_runtime_caches():
 def client():
     with patch(
         "app.services.catalog_service.httpx.get",
-        side_effect=httpx.ConnectError("Offline unit test default"),
+        return_value=_make_mock_httpx_response(200, MOCK_BACKEND_CATALOG_PAYLOAD),
     ):
         catalog_service.clear_catalog_cache()
         with TestClient(app) as test_client:
@@ -452,17 +452,18 @@ def test_dynamic_catalog_fetches_from_backend_and_caches_within_ttl(client):
 def test_dynamic_catalog_fallback_on_cold_start_and_stale_cache_on_refresh_error(
     client, monkeypatch
 ):
-    """7b. Fallback ke dummy_products.json saat cold start gagal, dan pertahankan stale cache saat refresh gagal."""
-    # 1. Cold start backend down -> fallback ke dummy_products.json
+    """7b. Saat cold start gagal kembalikan [] tanpa crash, dan pertahankan stale cache saat refresh gagal."""
+    # 1. Cold start backend down -> mengembalikan [] aman tanpa crash (tidak ada dummy JSON lokal)
     catalog_service.clear_catalog_cache()
     with patch(
         "app.services.catalog_service.httpx.get",
         side_effect=httpx.TimeoutException("Backend timeout"),
     ):
-        fallback_items = catalog_service.load_products()
+        empty_items = catalog_service.load_products()
         meta = catalog_service.get_catalog_status()
-        assert len(fallback_items) >= 1
-        assert meta["catalog_source"] == "fallback_local"
+        assert empty_items == []
+        assert meta["catalog_source"] == "unavailable"
+        assert meta["catalog_count"] == 0
 
     # 2. Berhasil load dari backend -> TTL expired -> refresh gagal -> tetap pertahankan stale cache backend
     catalog_service.clear_catalog_cache()
@@ -482,7 +483,11 @@ def test_dynamic_catalog_fallback_on_cold_start_and_stale_cache_on_refresh_error
         assert stale[0]["id"] == "cat-live-901"
         assert catalog_service.get_catalog_status()["catalog_source"] == "backend_api"
 
-    # Kembalikan cache bersih agar tidak memengaruhi test lain
+    # Kembalikan cache bersih ke katalog mock backend
     catalog_service.clear_catalog_cache()
-    catalog_service.load_products(settings.DUMMY_PRODUCTS_PATH, force_reload=True)
+    with patch(
+        "app.services.catalog_service.httpx.get",
+        return_value=_make_mock_httpx_response(200, MOCK_BACKEND_CATALOG_PAYLOAD),
+    ):
+        catalog_service.load_products(force_reload=True)
 

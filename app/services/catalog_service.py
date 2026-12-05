@@ -1,4 +1,4 @@
-"""Layanan katalog produk buket dinamis (Single Source of Truth dari GET /api/v1/catalog + cache TTL + fallback lokal)."""
+"""Layanan katalog produk buket dinamis (100% Single Source of Truth dari GET /api/v1/catalog + cache TTL)."""
 
 import json
 import logging
@@ -102,7 +102,7 @@ _catalog_fetched_at: float = 0.0
 _catalog_meta: Dict[str, Any] = {
     "catalog_count": 0,
     "unique_ids_valid": False,
-    "catalog_source": "fallback_local",
+    "catalog_source": "unavailable",
 }
 
 
@@ -115,7 +115,7 @@ def clear_catalog_cache() -> None:
         _catalog_meta = {
             "catalog_count": 0,
             "unique_ids_valid": False,
-            "catalog_source": "fallback_local",
+            "catalog_source": "unavailable",
         }
 
 
@@ -197,7 +197,7 @@ def normalize_colors(warna: Optional[str]) -> Tuple[Set[str], Set[str], bool]:
 
 def _validate_products(items: Any) -> List[Dict[str, Any]]:
     if not isinstance(items, list):
-        raise ValueError("Format dummy_products.json harus berupa array JSON.")
+        raise ValueError("Format katalog produk harus berupa array JSON.")
 
     seen_ids: Set[str] = set()
     validated: List[Dict[str, Any]] = []
@@ -376,37 +376,32 @@ def _fetch_products_from_backend() -> Optional[List[Dict[str, Any]]]:
         return None
 
 
-def _load_fallback_local_products(products_path: Optional[Path] = None) -> List[Dict[str, Any]]:
-    target_path = Path(products_path or settings.DUMMY_PRODUCTS_PATH)
-    with target_path.open("r", encoding="utf-8") as f:
-        raw_data = json.load(f)
-    return _validate_products(raw_data)
-
-
 def load_products(
     products_path: Optional[Path] = None,
     force_reload: bool = False,
 ) -> List[Dict[str, Any]]:
-    """Memuat katalog produk dengan prioritas backend API (cache TTL) dan graceful fallback lokal.
+    """Memuat katalog produk dinamis dari GET CATALOG_API_URL (Single Source of Truth) dengan cache TTL.
 
     Urutan resolusi:
-    1. Jika `products_path` diberikan eksplisit -> baca file lokal tersebut langsung.
+    1. Jika `products_path` diberikan eksplisit -> baca file lokal tersebut langsung (khusus uji).
     2. Jika cache memori masih valid dalam jendela `CATALOG_CACHE_TTL_SECONDS` -> kembalikan cache.
-    3. Fetch dinamis dari `GET CATALOG_API_URL` (Single Source of Truth backend Express).
+    3. Fetch dinamis dari `GET CATALOG_API_URL` milik backend Express.
     4. Jika fetch gagal dan cache sebelumnya tersedia -> pertahankan stale cache di memori.
-    5. Jika gagal pada cold start (belum ada cache) -> fallback ke `data/dummy_products.json`.
+    5. Jika gagal pada cold start (belum ada cache) -> kembalikan list kosong [] tanpa crash
+       (dan akan mencoba fetch ulang pada request berikutnya).
     """
     global _products_cache, _catalog_fetched_at, _catalog_meta
 
     if products_path is not None:
-        validated = _load_fallback_local_products(products_path)
+        with Path(products_path).open("r", encoding="utf-8") as f:
+            validated = _validate_products(json.load(f))
         with _catalog_lock:
             _products_cache = validated
             _catalog_fetched_at = time.monotonic()
             _catalog_meta = {
                 "catalog_count": len(validated),
                 "unique_ids_valid": True,
-                "catalog_source": "fallback_local",
+                "catalog_source": "custom_file",
             }
             return _products_cache
 
@@ -438,20 +433,17 @@ def load_products(
             _catalog_fetched_at = time.monotonic()
             return _products_cache
 
-    logger.warning(
-        "Katalog backend tidak dapat dijangkau saat startup; menggunakan fallback lokal %s",
-        settings.DUMMY_PRODUCTS_PATH,
-    )
-    fallback = _load_fallback_local_products()
-    with _catalog_lock:
-        _products_cache = fallback
-        _catalog_fetched_at = time.monotonic()
         _catalog_meta = {
-            "catalog_count": len(fallback),
+            "catalog_count": 0,
             "unique_ids_valid": True,
-            "catalog_source": "fallback_local",
+            "catalog_source": "unavailable",
         }
-        return _products_cache
+
+    logger.warning(
+        "Katalog backend (%s) tidak dapat dijangkau saat cold start; mengembalikan katalog kosong []",
+        settings.CATALOG_API_URL,
+    )
+    return []
 
 
 def get_catalog_status() -> Dict[str, Any]:

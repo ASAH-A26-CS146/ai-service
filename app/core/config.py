@@ -86,15 +86,12 @@ class Settings:
         "http://localhost:3000,http://127.0.0.1:3000",
     ).strip()
 
-    # Path artefak produksi & katalog produk
+    # Path artefak produksi
     NBQ_MODEL_PATH: Path = _resolve_path(
         "NBQ_MODEL_PATH", "app/ml/models/nbq_tfidf_lr.joblib"
     )
     LLM_PROMPT_PATH: Path = _resolve_path(
         "LLM_PROMPT_PATH", "app/ml/prompts/prompt_final.txt"
-    )
-    DUMMY_PRODUCTS_PATH: Path = _resolve_path(
-        "DUMMY_PRODUCTS_PATH", "data/dummy_products.json"
     )
 
     # Pengaturan rekomendasi & 2D Bouquet Builder
