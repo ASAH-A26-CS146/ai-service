@@ -240,12 +240,20 @@ def test_chat_settings_failure_without_any_fallback_returns_200_safely(client, m
 
 
 def test_selection_endpoint_updates_slot_and_triggers_recommendation(client):
-    """5. POST /api/v1/selection memperbarui slot langsung tanpa LLM dengan respons konsisten."""
+    """5. POST /api/v1/selection memperbarui slot melalui LLM (dengan fallback aman) dengan respons konsisten."""
+    mock_selection_llm = {
+        "intent": "pilih_buket",
+        "acara": "wisuda",
+        "anggaran": 200000,
+        "warna": None,
+        "jawaban": "Oke kak, budget Rp 200.000 untuk wisuda sudah dicatat! Warna apa yang disukai?",
+    }
     # Step 1: pilih anggaran (belum lengkap)
-    resp_budget = client.post(
-        "/api/v1/selection",
-        json={"field": "anggaran", "value": "200rb", "slots": {"acara": "wisuda"}},
-    )
+    with patch("app.services.orchestrator.pahami_pesan", return_value=mock_selection_llm):
+        resp_budget = client.post(
+            "/api/v1/selection",
+            json={"field": "anggaran", "value": "200rb", "slots": {"acara": "wisuda"}},
+        )
     assert resp_budget.status_code == 200
     data_budget = resp_budget.json()["data"]
     assert data_budget["slots"] == {"acara": "wisuda", "anggaran": 200000, "warna": None}
@@ -255,9 +263,12 @@ def test_selection_endpoint_updates_slot_and_triggers_recommendation(client):
     assert "warna" in data_budget["replyText"].lower()
 
     # Step 2: pilih warna (slot lengkap -> rekomendasi + CTA aktif)
-    with patch(
-        "app.services.cta_builder.httpx.get",
-        return_value=_make_mock_httpx_response(200, MOCK_SETTINGS_PAYLOAD),
+    with (
+        patch("app.services.orchestrator.pahami_pesan", return_value=mock_selection_llm),
+        patch(
+            "app.services.cta_builder.httpx.get",
+            return_value=_make_mock_httpx_response(200, MOCK_SETTINGS_PAYLOAD),
+        ),
     ):
         resp_color = client.post(
             "/api/v1/selection",
@@ -435,9 +446,15 @@ def test_dynamic_catalog_fetches_from_backend_and_caches_within_ttl(client):
         assert health_body["catalog_count"] == 2
 
         # Rekomendasi harus mengembalikan ID asli dari katalog backend Express
-        with patch(
-            "app.services.cta_builder.httpx.get",
-            return_value=_make_mock_httpx_response(200, MOCK_SETTINGS_PAYLOAD),
+        with (
+            patch(
+                "app.services.orchestrator.pahami_pesan",
+                return_value={"intent": "pilih_buket", "jawaban": "Siap kak!"},
+            ),
+            patch(
+                "app.services.cta_builder.httpx.get",
+                return_value=_make_mock_httpx_response(200, MOCK_SETTINGS_PAYLOAD),
+            ),
         ):
             sel_resp = client.post(
                 "/api/v1/selection",
@@ -449,6 +466,29 @@ def test_dynamic_catalog_fetches_from_backend_and_caches_within_ttl(client):
             )
         assert sel_resp.status_code == 200
         assert sel_resp.json()["data"]["recommendedProductIds"][0] == "cat-live-901"
+
+
+def test_chat_budget_only_does_not_prematurely_redirect_to_whatsapp(client):
+    """8. Pesan hanya berisi budget tidak langsung dialihkan ke WhatsApp, melainkan lanjut tanya acara."""
+    mock_llm_result = {
+        "intent": "pilih_buket",
+        "acara": None,
+        "anggaran": 200000,
+        "warna": None,
+        "jawaban": "Baik, saya catat anggaran di bawah 200 ribu rupiah untuk buketnya.",
+    }
+
+    with patch("app.services.orchestrator.pahami_pesan", return_value=mock_llm_result):
+        response = client.post(
+            "/api/v1/chat",
+            json={"message": "Buket dengan budget di bawah Rp200.000", "slots": {}},
+        )
+
+    assert response.status_code == 200
+    data = response.json()["data"]
+    assert data["nextAction"] == "tanya_acara"
+    assert data["cta"]["whatsapp"]["enabled"] is False
+    assert "?" in data["replyText"]
 
 
 def test_dynamic_catalog_fallback_on_cold_start_and_stale_cache_on_refresh_error(

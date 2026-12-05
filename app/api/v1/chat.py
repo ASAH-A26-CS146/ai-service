@@ -94,6 +94,7 @@ def selection_endpoint(payload: SelectionRequest, request: Request):
         value = value.strip().lower()
 
     nbq_model = getattr(request.app.state, "nbq_model", None)
+    prompt_text = getattr(request.app.state, "prompt_text", None)
     catalog_products = load_products()
 
     waktu_mulai = time.perf_counter()
@@ -110,6 +111,7 @@ def selection_endpoint(payload: SelectionRequest, request: Request):
             value=value,
             slots_lama=slots,
             nbq_model=nbq_model,
+            prompt_text=prompt_text,
             catalog_products=catalog_products,
         )
 

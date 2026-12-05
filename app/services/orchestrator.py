@@ -166,6 +166,35 @@ def buat_suggested_followups(next_action: str) -> List[str]:
     return followups.get(next_action, [])[:3]
 
 
+def _next_missing_slot_action(slots: Dict[str, Any]) -> Optional[str]:
+    if slots.get("acara") is None:
+        return "tanya_acara"
+    if slots.get("anggaran") is None:
+        return "tanya_anggaran"
+    if slots.get("warna") is None:
+        return "tanya_warna"
+    return None
+
+
+def _apakah_tanya_operasional(teks: str) -> bool:
+    kata_kunci = (
+        "ongkir",
+        "pengiriman",
+        "kirim",
+        "alamat",
+        "lokasi",
+        "jam buka",
+        "operasional",
+        "bayar",
+        "transfer",
+        "cod",
+        "pesan sekarang",
+        "order",
+    )
+    lowered = teks.lower()
+    return any(kata in lowered for kata in kata_kunci)
+
+
 def tentukan_next_action(
     teks: str,
     hasil_llm: Dict[str, Any],
@@ -173,10 +202,12 @@ def tentukan_next_action(
     nbq_model: Any = None,
 ) -> Tuple[str, float]:
     """Menentukan nextAction menggunakan model NBQ dengan guard sapaan/di_luar_konteks dan slot override."""
-    if hasil_llm.get("intent") == "sapaan":
+    intent = str(hasil_llm.get("intent") or "").strip().lower()
+
+    if intent == "sapaan":
         return "tanya_acara", 1.0
 
-    if hasil_llm.get("intent") == "di_luar_konteks":
+    if intent == "di_luar_konteks":
         return "di_luar_konteks", 1.0
 
     hasil_nbq = prediksi_nbq(
@@ -193,6 +224,27 @@ def tentukan_next_action(
     # Override ke tampilkan_rekomendasi jika ketiga slot sudah terisi lengkap
     if slot_lengkap(slots) and next_action in NBQ_SLOT_QUESTIONS:
         next_action = "tampilkan_rekomendasi"
+
+    # Guard anti-false-positive arahkan_ke_whatsapp:
+    # Jangan alihkan ke WhatsApp jika user tidak minta admin/operasional dan slot masih belum lengkap
+    if (
+        next_action == "arahkan_ke_whatsapp"
+        and not slot_lengkap(slots)
+        and not apakah_minta_admin(teks)
+        and not _apakah_tanya_operasional(teks)
+        and (intent == "pilih_buket" or confidence < 0.5)
+    ):
+        missing_action = _next_missing_slot_action(slots)
+        if missing_action:
+            next_action = missing_action
+
+    # Pastikan tidak menanyakan ulang slot yang sudah terisi
+    if next_action == "tanya_acara" and slots.get("acara") is not None:
+        next_action = _next_missing_slot_action(slots) or "tampilkan_rekomendasi"
+    elif next_action == "tanya_anggaran" and slots.get("anggaran") is not None:
+        next_action = _next_missing_slot_action(slots) or "tampilkan_rekomendasi"
+    elif next_action == "tanya_warna" and slots.get("warna") is not None:
+        next_action = _next_missing_slot_action(slots) or "tampilkan_rekomendasi"
 
     return next_action, confidence
 
@@ -369,7 +421,14 @@ def proses_chat(
         reply_text = _susun_reply_rekomendasi(slots_baru, rekomendasi)
     else:
         llm_reply = str(hasil_llm.get("jawaban") or "").strip()
-        reply_text = llm_reply if llm_reply else buat_jawaban_cadangan(next_action)
+        if llm_reply:
+            if next_action in NBQ_SLOT_QUESTIONS and "?" not in llm_reply:
+                follow_up_q = buat_jawaban_cadangan(next_action)
+                reply_text = f"{llm_reply} {follow_up_q}"
+            else:
+                reply_text = llm_reply
+        else:
+            reply_text = buat_jawaban_cadangan(next_action)
 
     # 6. Pembuatan CTA WhatsApp & 2D Canvas Builder
     customization_requested = apakah_minta_kustomisasi(message)
@@ -457,32 +516,41 @@ def proses_selection(
     value: Any,
     slots_lama: Optional[Dict[str, Any]] = None,
     nbq_model: Any = None,
+    prompt_text: Optional[str] = None,
     catalog_products: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    """Memperbarui satu slot langsung dari pilihan UI tanpa memanggil LLM."""
+    """Memperbarui satu slot dari pilihan UI lalu menyusun respons natural melalui LLM (dengan fallback aman)."""
     if field not in ("acara", "anggaran", "warna"):
         raise ValueError("Field harus acara, anggaran, atau warna")
 
     slots = _normalize_session_slots(slots_lama)
     slots[field] = normalize_budget(value) if field == "anggaran" else str(value).strip().lower()
 
+    acara_label = _format_label_acara(slots.get("acara"))
+    anggaran_label = _format_rp(slots.get("anggaran"))
     teks_pilihan = {
-        "acara": f"Saya memilih acara {slots['acara']}",
-        "anggaran": f"Anggaran saya {slots['anggaran']}",
-        "warna": f"Saya memilih warna {slots['warna']}",
+        "acara": f"Saya memilih buket untuk acara {acara_label}",
+        "anggaran": f"Anggaran saya sekitar {anggaran_label}",
+        "warna": f"Saya memilih nuansa warna {slots['warna']}",
     }[field]
 
-    hasil_nbq = prediksi_nbq(
-        teks_pilihan,
-        acara_terisi=slots["acara"] is not None,
-        anggaran_terisi=slots["anggaran"] is not None,
-        warna_terisi=slots["warna"] is not None,
-        model=nbq_model,
-    )
-    next_action = hasil_nbq["next_action"]
+    # Panggil LLM agar balasan tetap natural & kontekstual; fallback aman jika LLM gagal
+    hasil_llm: Dict[str, Any] = {"intent": "pilih_buket", "jawaban": ""}
+    try:
+        hasil_llm = pahami_pesan(
+            teks_pilihan,
+            slots,
+            prompt_text=prompt_text,
+        )
+    except Exception as exc:
+        logger.warning("LLM fallback aktif pada /selection (%s)", type(exc).__name__)
 
-    if slot_lengkap(slots) and next_action in NBQ_SLOT_QUESTIONS:
-        next_action = "tampilkan_rekomendasi"
+    next_action, _confidence = tentukan_next_action(
+        teks_pilihan,
+        {"intent": "pilih_buket"},
+        slots,
+        nbq_model=nbq_model,
+    )
 
     rekomendasi: List[Dict[str, Any]] = []
     recommended_product_ids: List[str] = []
@@ -498,11 +566,21 @@ def proses_selection(
     base_product_id = recommended_product_ids[0] if recommended_product_ids else None
     product_name = rekomendasi[0]["name"] if rekomendasi else None
 
-    reply_text = (
-        _susun_reply_rekomendasi(slots, rekomendasi)
-        if next_action == "tampilkan_rekomendasi"
-        else _susun_reply_selection(field, slots, next_action)
-    )
+    if next_action == "tampilkan_rekomendasi":
+        reply_text = _susun_reply_rekomendasi(slots, rekomendasi)
+    else:
+        llm_reply = (
+            ""
+            if hasil_llm.get("error")
+            else str(hasil_llm.get("jawaban") or "").strip()
+        )
+        if llm_reply:
+            if next_action in NBQ_SLOT_QUESTIONS and "?" not in llm_reply:
+                reply_text = f"{llm_reply} {buat_jawaban_cadangan(next_action)}"
+            else:
+                reply_text = llm_reply
+        else:
+            reply_text = _susun_reply_selection(field, slots, next_action)
 
     cta = build_cta(
         slots=slots,
