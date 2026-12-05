@@ -402,6 +402,56 @@ def proses_chat(
     }
 
 
+def _format_label_acara(acara: Optional[str]) -> str:
+    if not acara:
+        return ""
+    mapping = {
+        "wisuda": "wisuda",
+        "ulang_tahun": "ulang tahun",
+        "anniversary": "anniversary",
+        "valentine": "Valentine",
+        "hari_ibu": "Hari Ibu",
+        "selamat": "ucapan selamat",
+        "just_because_flowers": "kejutan spesial",
+        "umum": "momen spesial",
+    }
+    key = str(acara).strip().lower()
+    return mapping.get(key, key.replace("_", " "))
+
+
+def _susun_reply_selection(
+    field: str,
+    slots: Dict[str, Any],
+    next_action: str,
+) -> str:
+    """Menyusun balasan konfirmasi + pertanyaan follow-up kontekstual untuk /api/v1/selection."""
+    acara_label = _format_label_acara(slots.get("acara"))
+    anggaran = slots.get("anggaran")
+    anggaran_label = f"Rp {int(anggaran):,}".replace(",", ".") if anggaran else ""
+    warna = str(slots.get("warna") or "").strip()
+
+    if field == "acara" and acara_label:
+        pembuka = f"Siap kak, untuk momen {acara_label} ya!"
+    elif field == "anggaran" and anggaran_label:
+        konteks_acara = f" untuk acara {acara_label}" if acara_label else ""
+        pembuka = f"Oke, budget sekitar {anggaran_label}{konteks_acara} sudah kami catat!"
+    elif field == "warna" and warna:
+        pembuka = f"Pilihan nuansa warna {warna} cantik banget kak!"
+    else:
+        pembuka = "Pilihan kamu sudah kami catat ya kak!"
+
+    pertanyaan_lanjut = {
+        "tanya_acara": "Buket bunganya nanti ingin diberikan untuk acara atau momen apa?",
+        "tanya_anggaran": "Biar rekomendasinya makin pas, kisaran budget yang disiapkan sekitar berapa?",
+        "tanya_warna": "Nuansa atau warna buket seperti apa yang paling disukai (misalnya pastel, cerah, merah, atau bebas)?",
+    }
+
+    if next_action in pertanyaan_lanjut:
+        return f"{pembuka} {pertanyaan_lanjut[next_action]}"
+
+    return buat_jawaban_cadangan(next_action)
+
+
 def proses_selection(
     field: str,
     value: Any,
@@ -451,7 +501,7 @@ def proses_selection(
     reply_text = (
         _susun_reply_rekomendasi(slots, rekomendasi)
         if next_action == "tampilkan_rekomendasi"
-        else buat_jawaban_cadangan(next_action)
+        else _susun_reply_selection(field, slots, next_action)
     )
 
     cta = build_cta(

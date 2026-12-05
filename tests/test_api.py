@@ -251,6 +251,8 @@ def test_selection_endpoint_updates_slot_and_triggers_recommendation(client):
     assert data_budget["slots"] == {"acara": "wisuda", "anggaran": 200000, "warna": None}
     assert data_budget["nextAction"] == "tanya_warna"
     assert data_budget["recommendedProductIds"] == []
+    assert "Rp 200.000" in data_budget["replyText"]
+    assert "warna" in data_budget["replyText"].lower()
 
     # Step 2: pilih warna (slot lengkap -> rekomendasi + CTA aktif)
     with patch(
