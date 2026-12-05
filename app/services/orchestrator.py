@@ -289,7 +289,7 @@ def _susun_reply_rekomendasi(
     rekomendasi: List[Dict[str, Any]],
 ) -> str:
     if not rekomendasi:
-        return "Maaf, saat ini belum ada buket yang tersedia di katalog."
+        return "Maaf kak, saat ini belum ada buket yang cocok di katalog. Boleh langsung chat admin via WhatsApp untuk request custom ya."
 
     nama_produk = [p["name"] for p in rekomendasi]
     if len(nama_produk) == 1:
@@ -301,21 +301,26 @@ def _susun_reply_rekomendasi(
 
     konteks = []
     if slots.get("acara"):
-        konteks.append(f"momen {slots['acara']}")
+        konteks.append(f"acara {_format_label_acara(slots.get('acara'))}")
     if slots.get("warna"):
-        konteks.append(f"nuansa {slots['warna']}")
+        warna_val = str(slots["warna"]).strip()
+        if warna_val.lower() not in {"bebas", "apa saja", "terserah"}:
+            konteks.append(f"nuansa {warna_val}")
     if slots.get("anggaran"):
-        konteks.append(f"budget sekitar {_format_rp(slots['anggaran'])}")
+        konteks.append(f"kisaran {_format_rp(slots['anggaran'])}")
 
-    if len(konteks) == 1:
-        prefix = f"Untuk {konteks[0]}, "
-    elif len(konteks) > 1:
-        prefix = f"Untuk {', '.join(konteks[:-1])}, dan {konteks[-1]}, "
-    else:
-        prefix = ""
-    deskripsi_utama = rekomendasi[0].get("short_description", "").rstrip(".")
-    detail_tambahan = f" — {deskripsi_utama}." if deskripsi_utama else "."
-    return f"{prefix}saya merekomendasikan {daftar_nama}{detail_tambahan}"
+    info_konteks = f" buat {' '.join(konteks)}" if konteks else ""
+
+    if len(nama_produk) == 1:
+        return (
+            f"Ini pilihan buket yang pas{info_konteks}: {daftar_nama}. "
+            "Silakan cek detailnya di bawah ya kak, kalau mau custom atau langsung pesan bisa klik tombolnya."
+        )
+
+    return (
+        f"Ini beberapa pilihan buket yang cocok{info_konteks}: {daftar_nama}. "
+        "Bisa langsung cek detailnya di bawah ya kak, kalau mau custom atau pesan tinggal klik tombolnya."
+    )
 
 
 def buat_respons_batas_giliran(slots: Dict[str, Any]) -> Dict[str, Any]:
