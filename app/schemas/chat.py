@@ -1,7 +1,9 @@
-"""Skema Pydantic untuk request, response, CTA, dan health check BloomCraft AI."""
+"""Skema Pydantic v2 untuk request, response, CTA, dan health check BloomCraft AI."""
 
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field, field_validator
+
+from app.core.config import settings
 
 
 class SlotsRequest(BaseModel):
@@ -13,12 +15,27 @@ class SlotsRequest(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, description="Pesan dari pengguna")
     slots: SlotsRequest = Field(default_factory=SlotsRequest)
+    sessionId: Optional[str] = Field(
+        default=None,
+        description="ID sesi opsional untuk pelacakan batas giliran percakapan",
+    )
+    turnCount: Optional[int] = Field(
+        default=None,
+        ge=0,
+        description="Jumlah giliran percakapan sebelumnya (opsional)",
+    )
 
     @field_validator("message")
     @classmethod
-    def message_must_not_be_blank(cls, value: str) -> str:
-        if not value.strip():
+    def validate_message(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
             raise ValueError("Pesan tidak boleh kosong")
+        max_len = settings.MAX_MESSAGE_LENGTH
+        if len(stripped) > max_len:
+            raise ValueError(
+                f"Pesan terlalu panjang (maksimal {max_len} karakter)."
+            )
         return value
 
 
@@ -26,6 +43,7 @@ class SelectionRequest(BaseModel):
     field: str
     value: Any
     slots: SlotsRequest = Field(default_factory=SlotsRequest)
+    sessionId: Optional[str] = None
 
 
 class SlotsResponse(BaseModel):
@@ -54,12 +72,22 @@ class CtaSchema(BaseModel):
 
 
 class ChatDataResponse(BaseModel):
-    nextAction: str
-    slots: SlotsResponse
+    """Payload data utama untuk endpoint /api/v1/chat dan /api/v1/selection.
+
+    Catatan desain kompatibilitas:
+    - Field inti respons UI ditempatkan di awal (`replyText`, `suggestedFollowUps`,
+      `recommendedProductIds`, `cta`) sesuai kontrak tampilan frontend.
+    - Field `nextAction` dan `slots` tetap dipertahankan secara eksplisit agar
+      alur percakapan multi-giliran (stateless client state) dan koleksi uji
+      Postman (`TC-01` s.d. `TC-11`) tetap kompatibel.
+    """
+
     replyText: str
     suggestedFollowUps: List[str] = Field(default_factory=list)
     recommendedProductIds: List[str] = Field(default_factory=list)
     cta: CtaSchema
+    nextAction: str
+    slots: SlotsResponse
 
 
 class ChatResponse(BaseModel):

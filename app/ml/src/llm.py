@@ -1,14 +1,12 @@
 import json
-import os
 import re
 import time
 
-# ---- Pengaturan (terpusat dari environment variable / .env) ----
-NAMA_MODEL = os.environ.get("GEMINI_MODEL_NAME", "gemini-3.5-flash-lite")
-SUHU = float(os.environ.get("GEMINI_TEMPERATURE", "0.1"))
+from app.core.config import settings
+
+# ---- Pengaturan terpusat melalui app.core.config.settings ----
 JEDA_DETIK = 5
 PERCOBAAN = 2
-TIMEOUT_MS = int(os.environ.get("GEMINI_TIMEOUT_MS", "15000"))
 
 ACARA_RESMI = [
     "anniversary",
@@ -35,33 +33,30 @@ SINONIM_ACARA = {
     "tanpa alasan": "just because flowers",
 }
 
-FOLDER_INI = os.path.dirname(os.path.abspath(__file__))
-PROMPT_FINAL = os.path.join(FOLDER_INI, "..", "prompts", "prompt_final.txt")
-
 _client = None
 _prompt_cache = {}
 
 
 def _ambil_client():
-    """Membuat koneksi ke Gemini sekali saja, memakai key dari environment variable."""
+    """Membuat koneksi ke Gemini sekali saja, memakai konfigurasi terpusat dari settings."""
     global _client
     if _client is None:
         from google import genai
         from google.genai import types
 
-        kunci = os.environ.get("GEMINI_API_KEY")
+        kunci = settings.GEMINI_API_KEY
         if not kunci:
             raise RuntimeError("GEMINI_API_KEY belum diisi")
         _client = genai.Client(
             api_key=kunci,
-            http_options=types.HttpOptions(timeout=TIMEOUT_MS),
+            http_options=types.HttpOptions(timeout=settings.GEMINI_TIMEOUT_MS),
         )
     return _client
 
 
 def load_prompt(prompt_path=None, force_reload=False):
     """Memuat dan meng-cache isi system prompt agar tidak membaca disk di tiap request."""
-    resolved = str(prompt_path or os.environ.get("LLM_PROMPT_PATH") or PROMPT_FINAL)
+    resolved = str(prompt_path or settings.LLM_PROMPT_PATH)
     if force_reload or resolved not in _prompt_cache:
         with open(resolved, encoding="utf-8") as f:
             _prompt_cache[resolved] = f.read()
@@ -72,8 +67,8 @@ def panggil_llm(prompt_sistem, teks, state):
     """Satu kali panggilan ke Gemini. Mengembalikan teks mentah (diharapkan berisi JSON)."""
     from google.genai import types
 
-    model_name = os.environ.get("GEMINI_MODEL_NAME", NAMA_MODEL)
-    temperature = float(os.environ.get("GEMINI_TEMPERATURE", str(SUHU)))
+    model_name = settings.GEMINI_MODEL
+    temperature = settings.GEMINI_TEMPERATURE
     isi = (
         "Data yang sudah diketahui: "
         + json.dumps(state, ensure_ascii=False)

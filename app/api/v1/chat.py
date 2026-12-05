@@ -43,6 +43,8 @@ def chat_endpoint(payload: ChatRequest, request: Request):
             nbq_model=nbq_model,
             prompt_text=prompt_text,
             catalog_products=catalog_products,
+            session_id=payload.sessionId,
+            turn_count=payload.turnCount,
         )
 
         durasi = time.perf_counter() - waktu_mulai

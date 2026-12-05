@@ -5,6 +5,7 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 import app.ml.src.llm as llm
+from app.core.config import settings
 from app.ml.src.llm import gabung_state, pahami_pesan
 from app.ml.src.predict import prediksi_nbq
 from app.services.catalog_service import (
@@ -13,6 +14,7 @@ from app.services.catalog_service import (
     recommend_products,
 )
 from app.services.cta_builder import build_cta
+from app.services.rate_limiter import check_and_increment_session_turn
 
 # Nonaktifkan jeda rate-limit notebook pada server inferensi FastAPI
 llm.JEDA_DETIK = 0
@@ -235,15 +237,82 @@ def _susun_reply_rekomendasi(
     return f"{prefix}saya merekomendasikan {daftar_nama}{detail_tambahan}"
 
 
+def buat_respons_batas_giliran(slots: Dict[str, Any]) -> Dict[str, Any]:
+    """Menyusun respons graceful 200 OK saat sesi mencapai MAX_CHAT_TURNS_PER_SESSION tanpa memanggil LLM."""
+    max_turns = settings.MAX_CHAT_TURNS_PER_SESSION
+    ringkasan = []
+    if slots.get("acara"):
+        ringkasan.append(f"acara {slots['acara']}")
+    if slots.get("anggaran"):
+        ringkasan.append(f"anggaran sekitar {_format_rp(slots['anggaran'])}")
+    if slots.get("warna"):
+        ringkasan.append(f"nuansa warna {slots['warna']}")
+
+    has_any_slot = bool(ringkasan)
+    if has_any_slot:
+        info_slot = f" Preferensi yang sudah tercatat: {', '.join(ringkasan)}."
+        ajakan = (
+            " Silakan lanjutkan pemesanan atau konsultasi bersama admin kami melalui WhatsApp, "
+            "atau langsung kustomisasi buketmu di 2D Bouquet Builder."
+        )
+    else:
+        info_slot = ""
+        ajakan = (
+            " Silakan lanjutkan konsultasi atau pemesanan langsung bersama admin kami melalui WhatsApp."
+        )
+
+    reply_text = (
+        f"Sesi konsultasi AI telah mencapai batas {max_turns} giliran percakapan."
+        f"{info_slot}{ajakan}"
+    )
+
+    cta = build_cta(
+        slots=slots,
+        next_action="arahkan_ke_whatsapp",
+        base_product_id=None,
+        product_name=None,
+        customization_requested=has_any_slot,
+        explicit_admin_request=True,
+    )
+
+    return {
+        "success": True,
+        "message": "Respons AI berhasil dibuat",
+        "data": {
+            "replyText": reply_text,
+            "suggestedFollowUps": [],
+            "recommendedProductIds": [],
+            "cta": cta,
+            "nextAction": "arahkan_ke_whatsapp",
+            "slots": slots,
+        },
+    }
+
+
 def proses_chat(
     message: str,
     slots_lama: Optional[Dict[str, Any]] = None,
     nbq_model: Any = None,
     prompt_text: Optional[str] = None,
     catalog_products: Optional[List[Dict[str, Any]]] = None,
+    session_id: Optional[str] = None,
+    turn_count: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Menjalankan alur inferensi chat end-to-end sesuai kontrak API BloomCraft AI."""
     normalized_old = _normalize_session_slots(slots_lama)
+
+    # 0. Pemeriksaan batas giliran percakapan per sesi (tanpa memanggil LLM bila tercapai)
+    allowed, _current_turn = check_and_increment_session_turn(
+        session_id=session_id,
+        client_turn_count=turn_count,
+    )
+    if not allowed:
+        logger.info(
+            "Batas giliran percakapan tercapai (session_id=%s, max=%d)",
+            session_id or "-",
+            settings.MAX_CHAT_TURNS_PER_SESSION,
+        )
+        return buat_respons_batas_giliran(normalized_old)
 
     # 1. Pemahaman pesan dengan Gemini (pahami_pesan)
     if apakah_sapaan_saja(message):
@@ -315,16 +384,20 @@ def proses_chat(
         explicit_admin_request=explicit_admin_request,
     )
 
+    # Catatan desain kompatibilitas:
+    # `nextAction` dan `slots` tetap disertakan bersama field inti UI (`replyText`,
+    # `suggestedFollowUps`, `recommendedProductIds`, `cta`) agar klien stateless
+    # dapat mempertahankan state multi-giliran dan tetap kompatibel dengan Postman TC-01..TC-11.
     return {
         "success": True,
         "message": "Respons AI berhasil dibuat",
         "data": {
-            "nextAction": next_action,
-            "slots": slots_baru,
             "replyText": reply_text,
             "suggestedFollowUps": buat_suggested_followups(next_action),
             "recommendedProductIds": recommended_product_ids,
             "cta": cta,
+            "nextAction": next_action,
+            "slots": slots_baru,
         },
     }
 
@@ -365,7 +438,12 @@ def proses_selection(
     recommended_product_ids: List[str] = []
     if next_action == "tampilkan_rekomendasi":
         rekomendasi = recommend_products(slots, products=catalog_products)
-        recommended_product_ids = [str(p["id"]) for p in rekomendasi]
+        seen = set()
+        for produk in rekomendasi:
+            pid = str(produk["id"])
+            if pid not in seen and get_product_by_id(pid, products=catalog_products) is not None:
+                seen.add(pid)
+                recommended_product_ids.append(pid)
 
     base_product_id = recommended_product_ids[0] if recommended_product_ids else None
     product_name = rekomendasi[0]["name"] if rekomendasi else None
@@ -387,11 +465,11 @@ def proses_selection(
         "success": True,
         "message": "Respons AI berhasil dibuat",
         "data": {
-            "nextAction": next_action,
-            "slots": slots,
             "replyText": reply_text,
             "suggestedFollowUps": buat_suggested_followups(next_action),
             "recommendedProductIds": recommended_product_ids,
             "cta": cta,
+            "nextAction": next_action,
+            "slots": slots,
         },
     }

@@ -1,9 +1,135 @@
-"""Pembangun CTA WhatsApp dan 2D Canvas Builder sesuai kontrak BloomCraft AI."""
+"""Pembangun CTA WhatsApp (integrasi dinamis /api/v1/settings + cache TTL) dan 2D Bouquet Builder."""
 
+import logging
+import re
+import threading
+import time
 from typing import Any, Dict, Optional
 from urllib.parse import quote
 
+import httpx
+
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
+
+_cache_lock = threading.Lock()
+_whatsapp_cache: Dict[str, Any] = {
+    "number": None,
+    "fetched_at": 0.0,
+}
+
+
+def clear_store_settings_cache() -> None:
+    """Mengosongkan cache nomor WhatsApp toko (berguna untuk pengujian otomatis)."""
+    with _cache_lock:
+        _whatsapp_cache["number"] = None
+        _whatsapp_cache["fetched_at"] = 0.0
+
+
+def normalize_whatsapp_number(raw_number: Optional[Any]) -> Optional[str]:
+    """Membersihkan karakter non-digit dan mengonversi awalan '0' menjadi kode negara '62'."""
+    if not raw_number or not isinstance(raw_number, (str, int)):
+        return None
+    digits = re.sub(r"\D", "", str(raw_number))
+    if not digits:
+        return None
+    if digits.startswith("0"):
+        digits = "62" + digits[1:]
+    # Pastikan minimal panjang nomor telepon valid (menghindari placeholder seperti '628XXXXXXXXXX')
+    if len(digits) < 8:
+        return None
+    return digits
+
+
+def _extract_whatsapp_from_payload(payload: Any) -> Optional[str]:
+    """Mengekstrak data.storeProfile.whatsappNumber secara aman dari payload JSON settings."""
+    if not isinstance(payload, dict):
+        return None
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        return None
+    store_profile = data.get("storeProfile")
+    if not isinstance(store_profile, dict):
+        return None
+    return normalize_whatsapp_number(store_profile.get("whatsappNumber"))
+
+
+def _fetch_store_whatsapp_number() -> Optional[str]:
+    """Mengambil nomor WhatsApp toko dari endpoint STORE_SETTINGS_URL dengan timeout singkat."""
+    url = settings.STORE_SETTINGS_URL
+    if not url:
+        return None
+
+    try:
+        response = httpx.get(
+            url,
+            headers={"Accept": "application/json"},
+            timeout=settings.STORE_SETTINGS_TIMEOUT_SECONDS,
+        )
+        if response.status_code != 200:
+            logger.warning(
+                "Endpoint settings mengembalikan status non-200: %s",
+                response.status_code,
+            )
+            return None
+
+        payload = response.json()
+        number = _extract_whatsapp_from_payload(payload)
+        if not number:
+            logger.warning(
+                "Field data.storeProfile.whatsappNumber kosong atau tidak valid pada respons settings"
+            )
+            return None
+        return number
+    except Exception as exc:
+        logger.warning(
+            "Gagal mengambil nomor WhatsApp dari %s (%s: %s)",
+            url,
+            type(exc).__name__,
+            str(exc)[:150],
+        )
+        return None
+
+
+def get_store_whatsapp_number() -> Optional[str]:
+    """Mengembalikan nomor WhatsApp toko dengan cache ber-TTL dan fallback berlapis.
+
+    Urutan resolusi:
+    1. Cache memori yang masih dalam masa TTL.
+    2. Fetch langsung ke GET STORE_SETTINGS_URL.
+    3. Cache terakhir (stale cache) jika fetch baru gagal.
+    4. Fallback WHATSAPP_FALLBACK_NUMBER dari konfigurasi .env / Settings.
+    5. None jika seluruh sumber kosong atau tidak valid.
+    """
+    now = time.monotonic()
+    ttl = max(0, int(settings.STORE_SETTINGS_CACHE_TTL_SECONDS))
+
+    with _cache_lock:
+        cached_number = _whatsapp_cache["number"]
+        fetched_at = _whatsapp_cache["fetched_at"]
+        if cached_number and (now - fetched_at) < ttl:
+            return cached_number
+
+    fetched_number = _fetch_store_whatsapp_number()
+    if fetched_number:
+        with _cache_lock:
+            _whatsapp_cache["number"] = fetched_number
+            _whatsapp_cache["fetched_at"] = time.monotonic()
+        return fetched_number
+
+    with _cache_lock:
+        stale_number = _whatsapp_cache["number"]
+    if stale_number:
+        logger.info("Menggunakan cache terakhir nomor WhatsApp toko sebagai fallback")
+        return stale_number
+
+    env_fallback = normalize_whatsapp_number(settings.WHATSAPP_FALLBACK_NUMBER)
+    if env_fallback:
+        logger.info("Menggunakan WHATSAPP_FALLBACK_NUMBER dari konfigurasi sebagai fallback")
+        return env_fallback
+
+    return None
 
 
 def _format_rupiah(amount: Optional[int]) -> str:
@@ -18,13 +144,11 @@ def build_whatsapp_cta(
     product_name: Optional[str] = None,
     explicit_admin_request: bool = False,
 ) -> Dict[str, Any]:
-    """Menyusun CTA WhatsApp dengan URL-encoding aman pada templateMessage."""
+    """Menyusun CTA WhatsApp dengan nomor dinamis dari settings dan URL-encoding aman."""
     eligible_actions = {"arahkan_ke_whatsapp", "tampilkan_rekomendasi"}
-    phone_number = "".join(c for c in settings.WHATSAPP_BUSINESS_NUMBER if c.isdigit())
-
-    enabled = (
-        (next_action in eligible_actions or (explicit_admin_request and next_action != "di_luar_konteks"))
-        and bool(phone_number)
+    should_enable = (
+        next_action in eligible_actions
+        or (explicit_admin_request and next_action != "di_luar_konteks")
     )
 
     acara = slots.get("acara")
@@ -59,9 +183,11 @@ def build_whatsapp_cta(
             "Saya ingin berkonsultasi mengenai pemesanan atau layanan pengiriman."
         )
 
+    phone_number = get_store_whatsapp_number() if should_enable else None
+    enabled = should_enable and bool(phone_number)
     prefilled_url = (
-        f"https://wa.me/{phone_number}?text={quote(template_message)}"
-        if enabled
+        f"https://wa.me/{phone_number}?text={quote(template_message, safe='')}"
+        if enabled and phone_number
         else None
     )
 
@@ -79,7 +205,7 @@ def build_canvas_builder_cta(
     base_product_id: Optional[str] = None,
     customization_requested: bool = False,
 ) -> Dict[str, Any]:
-    """Menyusun CTA 2D Canvas Builder dengan aturan pemicuan dan initialConfig."""
+    """Menyusun CTA 2D Bouquet Builder dengan aturan pemicuan dan initialConfig."""
     has_context = any(
         slots.get(k) is not None for k in ("acara", "anggaran", "warna")
     ) or base_product_id is not None
@@ -101,7 +227,7 @@ def build_canvas_builder_cta(
 
     return {
         "enabled": enabled,
-        "label": "Kustomisasi di 2D Canvas Builder",
+        "label": "Kustomisasi di 2D Bouquet Builder",
         "actionRoute": settings.CANVAS_BUILDER_ROUTE if enabled else None,
         "initialConfig": initial_config,
     }

@@ -238,9 +238,10 @@
               "    pm.expect(decodeURIComponent(wa.prefilledUrl).toLowerCase()).to.include(\"wisuda\");",
               "});",
               "",
-              "pm.test(\"CTA 2D Canvas Builder aktif dengan baseProductId valid\", function () {",
+              "pm.test(\"CTA 2D Bouquet Builder aktif dengan baseProductId valid\", function () {",
               "    const canvas = body.data.cta.canvasBuilder;",
               "    pm.expect(canvas.enabled).to.eql(true);",
+              "    pm.expect(canvas.label).to.eql(\"Kustomisasi di 2D Bouquet Builder\");",
               "    pm.expect(canvas.actionRoute).to.eql(\"/builder\");",
               "    pm.expect(canvas.initialConfig.baseProductId).to.eql(body.data.recommendedProductIds[0]);",
               "});"
@@ -445,9 +446,10 @@
               "",
               "const body = pm.response.json();",
               "",
-              "pm.test(\"CTA 2D Canvas Builder aktif dengan initialConfig occasion wisuda\", function () {",
+              "pm.test(\"CTA 2D Bouquet Builder aktif dengan initialConfig occasion wisuda\", function () {",
               "    const canvas = body.data.cta.canvasBuilder;",
               "    pm.expect(canvas.enabled).to.eql(true);",
+              "    pm.expect(canvas.label).to.eql(\"Kustomisasi di 2D Bouquet Builder\");",
               "    pm.expect(canvas.actionRoute).to.eql(\"/builder\");",
               "    pm.expect(canvas.initialConfig.occasion).to.eql(\"wisuda\");",
               "});"

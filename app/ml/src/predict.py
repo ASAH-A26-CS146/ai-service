@@ -1,14 +1,10 @@
-import os
+"""Inferensi model NBQ (TF-IDF + Logistic Regression) dengan konfigurasi terpusat."""
+
 import joblib
 
-try:
-    from app.ml.src.preprocess import build_input
-except ImportError:
-    from src.preprocess import build_input
+from app.core.config import settings
+from app.ml.src.preprocess import build_input
 
-_DEFAULT_MODEL_PATH = os.path.join(
-    os.path.dirname(__file__), "..", "models", "nbq_tfidf_lr.joblib"
-)
 _model = None
 _loaded_model_path = None
 
@@ -16,9 +12,7 @@ _loaded_model_path = None
 def load_nbq_model(model_path=None):
     """Memuat model NBQ pre-trained sekali ke memori dan mengembalikannya."""
     global _model, _loaded_model_path
-    resolved = str(
-        model_path or os.environ.get("NBQ_MODEL_PATH") or _DEFAULT_MODEL_PATH
-    )
+    resolved = str(model_path or settings.NBQ_MODEL_PATH)
     if _model is None or _loaded_model_path != resolved:
         _model = joblib.load(resolved)
         _loaded_model_path = resolved
