@@ -80,10 +80,16 @@ def validasi(data):
 
     anggaran = data.get('anggaran')
     try:
+        if isinstance(anggaran, bool):
+            raise ValueError
         if isinstance(anggaran, str):
-            anggaran = re.sub(r'\D', '', anggaran)          # buang titik, koma, 'Rp'
+            s = anggaran.strip()
+            if s.startswith('-'):
+                raise ValueError                          # negatif ditolak
+            s = re.sub(r'[.,]\d{1,2}$', '', s)            # buang desimal: 150000,50 atau 150000.5
+            anggaran = re.sub(r'\D', '', s)               # buang titik ribuan, 'Rp', dll.
         anggaran = int(anggaran)
-        if anggaran < 1000:                                   # angka sekecil ini pasti salah tafsir
+        if anggaran < 1000:                               # nol, negatif, atau terlalu kecil
             anggaran = None
     except (TypeError, ValueError):
         anggaran = None
