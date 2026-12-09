@@ -1,0 +1,218 @@
+# BOUNDARY TESTING ANGGARAN (BUDGET) - BLOOMCRAFT AI
+Endpoint: POST http://127.0.0.1:8000/api/v1/chat
+
+==================================================
+1. RINGKASAN IMPLEMENTASI VALIDASI ANGGARAN SAAT INI
+==================================================
+
+A. Struktur Endpoint & Sifat Stateless (session_id)
+- Endpoint aktif berada pada app/api/v1/chat.py (POST /api/v1/chat), dipasang oleh app/main.py dengan prefix /api/v1.
+  (Catatan: file main.py di root merupakan versi lama dengan endpoint /chat).
+- Pada app/schemas/chat.py, ChatRequest mewajibkan field session_id (str, min_length=1, tidak boleh kosong/spasi) yang dipakai di app/api/v1/chat.py untuk pembatasan jumlah pesan per sesi (MAX_MESSAGES_PER_SESSION).
+- State slot percakapan (acara, anggaran, warna) tetap dikirim secara stateless oleh client di setiap request melalui field slots.
+
+B. Validasi Schema Request (slots.anggaran)
+- Pada SlotsRequest (app/schemas/chat.py):
+  anggaran: Optional[Any] = None (tidak memiliki validator Pydantic).
+- Akibatnya, seluruh nilai uji seperti 0, -50000, 1, 999999999, "seratus ribu", dan 150000.50 lolos validasi schema FastAPI dan diproses di layer service (HTTP 200), bukan ditolak dengan HTTP 422.
+- Pada SlotsResponse (app/schemas/chat.py), anggaran bertipe Optional[int] = None.
+
+C. Ekstraksi & Normalisasi Anggaran (Dua Jalur Berbeda)
+1. Jalur slots.anggaran (_normalize_session_slots -> normalize_budget di app/services/catalog_service.py):
+   - None atau bool -> None.
+   - int atau float -> dikonversi menjadi int(anggaran) (desimal dipotong/truncate, mis. 150000.50 -> 150000), lalu mengembalikan val jika val > 0, selain itu None.
+     * 0 -> None
+     * -50000 -> None
+     * 1 -> 1
+     * 999999999 -> 999999999
+   - str -> mendukung pola regex jt/juta dan rb/ribu/k; jika tidak cocok, menyaring digit via re.sub(r"\D", "", raw).
+     * "seratus ribu" (tanpa digit) -> None.
+     * Catatan potensi bug: jika string negatif seperti "-50000" dikirim ke slots.anggaran, re.sub(r"\D", "", raw) menghapus tanda "-" dan mengubahnya menjadi 50000.
+
+2. Jalur message pengguna (pahami_pesan -> validasi di app/ml/src/llm.py):
+   - Gemini mengekstrak angka bulat rupiah sesuai app/ml/prompts/prompt_final.txt (mis. "budget seratus ribu" diekstrak menjadi 100000).
+   - Fungsi validasi() membuang non-digit jika string, mengonversi ke int, lalu menerapkan batas minimum: if anggaran < 1000: anggaran = None.
+
+3. Inkonsistensi Batas Minimum & Maksimum Saat Ini:
+   - SlotsRequest (slots.anggaran) : tidak ada batas minimum/maksimum.
+   - normalize_budget()             : minimum > 0 (yaitu 1), tidak ada batas maksimum.
+   - validasi() LLM (message)       : minimum >= 1000, tidak ada batas maksimum.
+   - POST /api/v1/selection         : minimum >= 1000 (HTTP 400 "Anggaran minimal 1000"), tidak ada batas maksimum.
+
+D. Logika Filter Katalog Berdasarkan Anggaran
+- Katalog aktif: data/dummy_dataset_buket.csv (15 produk, rentang harga Rp 90.000 - Rp 200.000).
+- Fungsi recommend_products() di app/services/catalog_service.py memakai 5-tier matching anti-kosong (guaranteed non-empty fallback), BUKAN hard filter anggaran:
+  * Tier 1: acara cocok ketat + warna cocok + price <= budget * 1.0
+  * Tier 2: acara cocok + sinonim warna cocok + price <= budget * 1.15 (toleransi +15%)
+  * Tier 3: acara cocok + sinonim warna cocok (batas atas budget diabaikan, hanya diurutkan berdasarkan selisih harga terdekat)
+  * Tier 4: salah satu slot cocok (skor tertinggi + harga terdekat)
+  * Tier 5: global fallback produk tersedia (harga terdekat)
+- Konsekuensi: jika acara & warna sudah terisi dan anggaran lolos bernilai > 0 namun di bawah harga produk termurah (mis. anggaran = 1), Tier 3 tetap merekomendasikan produk di atas anggaran.
+
+==================================================
+2. DAFTAR SKENARIO BOUNDARY TESTING
+==================================================
+
+Konteks pengujian:
+- Endpoint: POST http://127.0.0.1:8000/api/v1/chat
+- Slot acara="wisuda" dan warna="merah" (produk katalog yang cocok: ID 1 "Red Graduation" harga Rp 120.000, dan ID 2 "Red Rose" harga Rp 150.000) agar dapat menguji validasi slots.anggaran sekaligus filter katalog recommend_products().
+- Setiap skenario menggunakan session_id berbeda.
+
+Daftar Skenario:
+- BT-01  : Anggaran nol (slots.anggaran = 0, session_id = "bt-session-01")
+- BT-02  : Anggaran negatif (slots.anggaran = -50000, session_id = "bt-session-02")
+- BT-03  : Anggaran sangat kecil (slots.anggaran = 1, session_id = "bt-session-03")
+- BT-04  : Anggaran normal (slots.anggaran = 150000, session_id = "bt-session-04")
+- BT-05  : Anggaran sangat besar (slots.anggaran = 999999999, session_id = "bt-session-05")
+- BT-06  : Anggaran berupa teks di slots.anggaran (slots.anggaran = "seratus ribu", session_id = "bt-session-06")
+- BT-06b : Anggaran berupa teks via message LLM (message = "Carikan buket wisuda warna merah budget seratus ribu", slots.anggaran = null, session_id = "bt-session-06b")
+- BT-07  : Anggaran berupa desimal (slots.anggaran = 150000.50, session_id = "bt-session-07")
+- BT-08  : Anggaran tidak diberikan (slots.anggaran = null, session_id = "bt-session-08")
+
+==================================================
+3. REQUEST JSON SIAP PAKAI UNTUK SWAGGER
+==================================================
+
+[BT-01]
+{
+  "session_id": "bt-session-01",
+  "message": "Carikan rekomendasi buket sesuai pilihan saya",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 0,
+    "warna": "merah"
+  }
+}
+
+[BT-02]
+{
+  "session_id": "bt-session-02",
+  "message": "Carikan rekomendasi buket sesuai pilihan saya",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": -50000,
+    "warna": "merah"
+  }
+}
+
+[BT-03]
+{
+  "session_id": "bt-session-03",
+  "message": "Carikan rekomendasi buket sesuai pilihan saya",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 1,
+    "warna": "merah"
+  }
+}
+
+[BT-04]
+{
+  "session_id": "bt-session-04",
+  "message": "Carikan rekomendasi buket sesuai pilihan saya",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 150000,
+    "warna": "merah"
+  }
+}
+
+[BT-05]
+{
+  "session_id": "bt-session-05",
+  "message": "Carikan rekomendasi buket sesuai pilihan saya",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 999999999,
+    "warna": "merah"
+  }
+}
+
+[BT-06]
+{
+  "session_id": "bt-session-06",
+  "message": "Carikan rekomendasi buket sesuai pilihan saya",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": "seratus ribu",
+    "warna": "merah"
+  }
+}
+
+[BT-06b]
+{
+  "session_id": "bt-session-06b",
+  "message": "Carikan buket wisuda warna merah budget seratus ribu",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": null,
+    "warna": "merah"
+  }
+}
+
+[BT-07]
+{
+  "session_id": "bt-session-07",
+  "message": "Carikan rekomendasi buket sesuai pilihan saya",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": 150000.50,
+    "warna": "merah"
+  }
+}
+
+[BT-08]
+{
+  "session_id": "bt-session-08",
+  "message": "Carikan rekomendasi buket sesuai pilihan saya",
+  "slots": {
+    "acara": "wisuda",
+    "anggaran": null,
+    "warna": "merah"
+  }
+}
+
+==================================================
+4. HASIL PENGUJIAN AKTUAL
+==================================================
+
+| ID | Input | HTTP Status | Actual Result | Expected Result | Status |
+|---|---|---|---|---|---|
+| BT-01 | anggaran: 0 | 200 | slots.anggaran=null; nextAction="tanya_anggaran"; recommendedProductIds=[]; replyText="Baik, saya akan carikan rekomendasi buket yang pas untuk Anda." | Belum ditentukan apakah nilai 0 harus ditolak (HTTP 422) atau direset diam-diam ke null disertai pertanyaan anggaran | NEEDS REVIEW |
+| BT-02 | anggaran: -50000 | 200 | slots.anggaran=null; nextAction="tanya_anggaran"; recommendedProductIds=[]; tidak ada pesan error validasi | Input negatif ditolak oleh validasi API (HTTP 422) atau disertai pesan penolakan yang jelas | FAIL |
+| BT-03 | anggaran: 1 | 200 | slots.anggaran=1; nextAction="tampilkan_rekomendasi"; recommendedProductIds=["1","2"] (Red Graduation Rp 120.000, Red Rose Rp 150.000); replyText menyebut "budget sekitar Rp 1"; maxBudget=1 | Anggaran tidak realistis (< 1000 / di bawah harga produk termurah Rp 90.000) ditolak atau tidak merekomendasikan produk yang melampaui anggaran 120.000x-150.000x | FAIL |
+| BT-04 | anggaran: 150000 | 200 | slots.anggaran=150000; nextAction="tampilkan_rekomendasi"; recommendedProductIds=["2","1"] (Red Rose Rp 150.000, Red Graduation Rp 120.000); CTA WhatsApp & Canvas Builder aktif | HTTP 200, slots.anggaran=150000, nextAction="tampilkan_rekomendasi", produk cocok dan harga <= 150000 | PASS |
+| BT-05 | anggaran: 999999999 | 200 | slots.anggaran=999999999; nextAction="tampilkan_rekomendasi"; recommendedProductIds=["2","1"] (Red Rose Rp 150.000, Red Graduation Rp 120.000); replyText menyebut "budget sekitar Rp 999.999.999" | Tidak error dan produk <= budget, namun kebijakan batas maksimum anggaran wajar belum ditentukan | NEEDS REVIEW |
+| BT-06 | anggaran: "seratus ribu" (di slots) | 200 | slots.anggaran=null; nextAction="tanya_anggaran"; recommendedProductIds=[] | Format teks tidak valid di slots.anggaran ditolak (HTTP 422) atau didukung parsing-nya menjadi 100000 | FAIL |
+| BT-06b | message: "...budget seratus ribu", slots.anggaran: null | 200 | LLM mengekstrak slots.anggaran=100000; nextAction="tampilkan_rekomendasi"; recommendedProductIds=["1","2"] (Red Graduation Rp 120.000, Red Rose Rp 150.000) | Ekstraksi 100000 berhasil, tetapi rekomendasi melampaui budget Rp 100.000 (+20% hingga +50%) tanpa peringatan | FAIL |
+| BT-07 | anggaran: 150000.50 | 200 | Dipotong (truncate) menjadi slots.anggaran=150000; nextAction="tampilkan_rekomendasi"; recommendedProductIds=["2","1"] (Red Rose Rp 150.000, Red Graduation Rp 120.000) | Belum ditentukan apakah angka desimal pada slots.anggaran harus ditolak HTTP 422 (wajib int), dibulatkan, atau dipotong | NEEDS REVIEW |
+| BT-08 | anggaran: null | 200 | slots.anggaran=null; nextAction="tanya_anggaran"; recommendedProductIds=[]; CTA WhatsApp & Canvas Builder nonaktif | HTTP 200, slots.anggaran=null, nextAction="tanya_anggaran", recommendedProductIds=[] | PASS |
+
+==================================================
+5. TEMUAN BUG & CELAH DESAIN
+==================================================
+
+1. Rekomendasi melampaui anggaran tanpa batasan atau peringatan (BT-03 & BT-06b):
+   Pada app/services/catalog_service.py (recommend_products), fallback Tier 3-5 mengabaikan batas atas budget dan _susun_reply_rekomendasi di app/services/orchestrator.py tetap menyebut produk seolah sesuai budget (mis. menyarankan Rp 120.000 dan Rp 150.000 untuk budget sekitar Rp 1 atau Rp 100.000).
+2. Inkonsistensi batas minimum anggaran antar jalur input (BT-03):
+   normalize_budget() menerima anggaran = 1 (> 0), sedangkan validasi() di app/ml/src/llm.py dan endpoint /api/v1/selection di app/api/v1/chat.py mensyaratkan minimal 1000.
+3. Tidak ada validasi tipe & rentang pada SlotsRequest.anggaran (BT-01, BT-02, BT-06, BT-07):
+   Field anggaran bertipe Optional[Any] tanpa validator Pydantic di app/schemas/chat.py sehingga input 0, negatif, desimal, dan string tidak valid tidak ditolak HTTP 422.
+4. Potensi bug parsing string negatif pada normalize_budget():
+   Jika string negatif seperti "-50000" dikirim ke slots.anggaran, re.sub(r"\D", "", raw) menghapus tanda "-" dan mengubahnya menjadi +50000 (berbeda dengan angka JSON -50000 yang menjadi None).
+5. replyText saat nextAction == "tanya_anggaran" tidak menanyakan anggaran (BT-01, BT-02, BT-06, BT-08):
+   Ketika pesan user berintent pilih_buket namun slot anggaran kosong, LLM memberi kalimat konfirmasi umum ("Baik, saya akan carikan rekomendasi buket yang pas untuk Anda.") sehingga tidak langsung menanyakan kisaran anggaran.
+
+==================================================
+6. REKOMENDASI PERBAIKAN
+==================================================
+
+1. Samakan aturan batas minimum (mis. >= 1000 atau >= harga produk terendah katalog) dan tetapkan batas maksimum wajar (mis. <= 10000000 / 100000000) secara konsisten di SlotsRequest, normalize_budget(), validasi() LLM, dan /api/v1/selection.
+2. Tambahkan validator Pydantic pada SlotsRequest.anggaran untuk menolak nilai <= 0, boolean, atau string non-numerik dengan HTTP 422, serta tentukan aturan eksplisit untuk input desimal (tolak float atau bulatkan).
+3. Tangani tanda "-" pada normalize_budget() sebelum pembersihan karakter non-digit agar string negatif tidak berubah menjadi nilai positif.
+4. Pisahkan perilaku produk sesuai budget vs opsi alternatif di luar budget pada recommend_products() dan _susun_reply_rekomendasi(), agar sistem memberi penjelasan transparan (atau mengosongkan rekomendasi bila filter anggaran ketat) ketika tidak ada produk <= budget.
+5. Sinkronkan replyText dengan nextAction saat nextAction bernilai tanya_acara / tanya_anggaran / tanya_warna agar chatbot selalu menampilkan pertanyaan slot yang dibutuhkan.
+
+==================================================
+END OF BOUNDARY TESTING REPORT
+==================================================

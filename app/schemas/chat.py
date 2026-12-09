@@ -11,8 +11,24 @@ class SlotsRequest(BaseModel):
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(..., min_length=1, description="Pesan dari pengguna")
+    session_id: str = Field(
+        ...,
+        min_length=1,
+        description="ID unik sesi percakapan"
+    )
+    message: str = Field(
+        ...,
+        min_length=1,
+        description="Pesan dari pengguna"
+    )
     slots: SlotsRequest = Field(default_factory=SlotsRequest)
+
+    @field_validator("session_id")
+    @classmethod
+    def session_id_must_not_be_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Session ID tidak boleh kosong")
+        return value.strip()
 
     @field_validator("message")
     @classmethod
@@ -20,7 +36,6 @@ class ChatRequest(BaseModel):
         if not value.strip():
             raise ValueError("Pesan tidak boleh kosong")
         return value
-
 
 class SelectionRequest(BaseModel):
     field: str

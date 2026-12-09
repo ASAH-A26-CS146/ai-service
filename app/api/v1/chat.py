@@ -7,6 +7,7 @@ import app.ml.src.llm as llm
 from app.schemas.chat import ChatRequest, ChatResponse, SelectionRequest
 from app.services.catalog_service import normalize_budget
 from app.services.orchestrator import proses_chat, proses_selection
+from app.core.config import settings
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -18,10 +19,30 @@ logger = logging.getLogger(__name__)
     response_model=ChatResponse,
     summary="Memproses percakapan pelanggan",
 )
+
 def chat_endpoint(payload: ChatRequest, request: Request):
     message = payload.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Pesan tidak boleh kosong")
+
+    # Rate limit: maksimal 20 pesan per sesi
+    session_id = payload.session_id
+    session_counts = request.app.state.session_message_counts
+    current_count = session_counts.get(session_id, 0)
+
+    if current_count >= settings.MAX_MESSAGES_PER_SESSION:
+        raise HTTPException(
+            status_code=429,
+            detail={
+                "success": False,
+                "message": "Batas pertanyaan per sesi telah tercapai.",
+                "session_id": session_id,
+                "max_messages": settings.MAX_MESSAGES_PER_SESSION,
+                "messages_used": current_count,
+            },
+        )
+
+    session_counts[session_id] = current_count + 1
 
     slots = payload.slots.model_dump()
     nbq_model = getattr(request.app.state, "nbq_model", None)
@@ -31,9 +52,10 @@ def chat_endpoint(payload: ChatRequest, request: Request):
     waktu_mulai = time.perf_counter()
 
     logger.info(
-        "Request chat diterima (panjang_pesan=%d, slot_terisi=%s)",
+        "Request chat diterima (session_id=%s, pesan_ke=%d, panjang_pesan=%d)",
+        session_id,
+        current_count + 1,
         len(message),
-        [key for key, value in slots.items() if value is not None],
     )
 
     try:

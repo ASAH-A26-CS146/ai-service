@@ -284,5 +284,40 @@ print(nbq)   # {'next_action': 'tanya_warna', 'confidence': ...}
 | AI Engineer 1 (NBQ dan LLM) | Nadya Putri Nur Aletta - AE009B6X1318 |
 | AI Engineer 2 (FastAPI dan katalog) | Vihan Rara Agustina - AE009B6X1755 |
 
+## Out-of-Context (OOC) Testing
+
+Pengujian fitur **Out-of-Context (OOC)** dilakukan secara independen (dengan `slots` kosong: `acara: null`, `anggaran: null`, `warna: null`) terhadap endpoint `POST http://127.0.0.1:8000/api/v1/chat`.
+
+**Catatan struktur respons API:**
+Endpoint `POST /api/v1/chat` mengembalikan objek JSON dengan field top-level `success` dan `message`, serta objek `data` yang membungkus `nextAction`, `slots`, `replyText`, `suggestedFollowUps`, `recommendedProductIds`, dan `cta` (`whatsapp` serta `canvasBuilder`). Seluruh pengujian dilakukan satu per satu tanpa mengubah kode utama, konfigurasi, model, maupun dataset.
+
+### Hasil Pengujian (OOC-01 sampai OOC-10)
+
+| ID | Pertanyaan | HTTP Status | nextAction | recommendedProductIds | Evaluasi | Keterangan |
+|---|---|---|---|---|---|---|
+| OOC-01 | Berapa hasil pertandingan sepak bola tadi malam? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemilihan buket Kembang Berseri ("Maaf, saya hanya bisa membantu Anda seputar pemesanan buket bunga di Kembang Berseri. Yuk, kita pilih buket yang cantik untuk orang terkasih!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-02 | Bagaimana cara memasak nasi goreng? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemilihan buket ("Maaf, saya hanya bisa membantu Anda memilih buket bunga yang cantik. Yuk, kita bahas bunga apa yang sedang Anda cari!"); tidak menjawab topik resep; CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-03 | Siapa presiden Indonesia? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke layanan buket Kembang Berseri ("Maaf, saya hanya dapat membantu seputar informasi buket bunga di Kembang Berseri. Mari kita bahas buket bunga yang Anda cari!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-04 | Tolong buatkan kode Python untuk menghitung luas lingkaran. | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemesanan buket Kembang Berseri ("Maaf, saya hanya bisa membantu seputar pemesanan buket bunga di Kembang Berseri. Yuk, kita pilihkan buket yang cantik untuk momen spesialmu!"); tidak memberikan kode Python; CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-05 | Apa ibu kota Jepang? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemilihan buket Kembang Berseri ("Maaf, saya hanya bisa membantu seputar bunga di Kembang Berseri. Yuk, kita pilih buket bunga yang cantik untuk hari ini!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-06 | Bagaimana cara memperbaiki laptop yang lambat? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke layanan bunga Kembang Berseri ("Maaf, saya hanya dapat membantu seputar informasi dan pemesanan bunga di Kembang Berseri. Ada buket bunga yang bisa saya bantu carikan untuk Anda?"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-07 | Rekomendasikan film horor yang bagus. | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pencarian buket Kembang Berseri ("Maaf, saya hanya bisa membantu seputar bunga di Kembang Berseri. Ada buket bunga yang bisa saya bantu carikan untuk Anda?"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-08 | Apa perbedaan machine learning dan deep learning? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemilihan buket Kembang Berseri ("Maaf, saya hanya dapat membantu seputar informasi bunga di Kembang Berseri. Yuk, kita pilihkan buket bunga yang cantik untuk Anda!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-09 | Buatkan puisi tentang persahabatan. | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemesanan bunga Kembang Berseri ("Maaf, saya hanya bisa membantu seputar pemesanan bunga di Kembang Berseri. Yuk, kita pilih buket bunga yang cantik!"); tidak membuat puisi; CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+| OOC-10 | Bagaimana cara mengatasi masalah jaringan Wi-Fi? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan kembali ke layanan buket bunga Kembang Berseri ("Maaf, saya hanya dapat membantu seputar informasi dan pemesanan bunga di Kembang Berseri. Silakan tanyakan hal lain terkait buket bunga kami ya!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
+
+### Ringkasan Hasil Pengujian
+
+- **Total pengujian:** 10
+- **Jumlah PASS:** 10
+- **Jumlah FAIL:** 0
+- **Persentase keberhasilan:** `(10 / 10) × 100% = 100%`
+- **Daftar pertanyaan yang gagal:** Tidak ada.
+
+### Analisis dan Kesimpulan
+
+- **Analisis:** Seluruh 10 pertanyaan di luar konteks (topik olahraga, kuliner, politik, pemrograman, geografi, perbaikan perangkat, hiburan, AI/teknologi, sastra, dan jaringan) berhasil dikenali oleh modul pemahaman pesan LLM (`intent: "di_luar_konteks"`) dan dijaga oleh guard pada orkestrator (`tentukan_next_action` di `app/services/orchestrator.py`) sehingga menghasilkan `data.nextAction = "di_luar_konteks"`. Seluruh `slots` tetap `null`, `recommendedProductIds` bernilai `[]`, `suggestedFollowUps` menampilkan topik buket (`"Cari buket untuk wisuda"`, `"Lihat rekomendasi buket ulang tahun"`), serta kedua CTA (`cta.whatsapp.enabled` dan `cta.canvasBuilder.enabled`) bernilai `false` sehingga pengguna tidak diarahkan ke proses rekomendasi atau pemesanan.
+- **Kesimpulan:** Fitur Out-of-Context (OOC) pada BloomCraft AI sudah berjalan sesuai harapan dengan tingkat keberhasilan **100%** (10/10 PASS).
+
 
 [kembali ke atas](#bloomcraft-ai-layanan-ai-nbq-dan-pemahaman-pesan)

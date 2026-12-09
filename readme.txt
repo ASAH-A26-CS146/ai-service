@@ -57,3 +57,10 @@ CATATAN
 - Pastikan seluruh dependencies sudah berhasil di-install.
 - Pastikan API Key Gemini valid dan koneksi internet tersedia.
 - Jangan membagikan file .env yang berisi API Key pribadi.
+
+Catatan sebelum deployment
+Implementasi sekarang masih menggunakan penyimpanan in-memory (app.state.session_message_counts). Untuk deployment, perlu dipertimbangkan:
+- Redis agar penghitung tidak hilang ketika server restart.
+- Atomic counter agar aman ketika beberapa request masuk bersamaan.
+- Masa kedaluwarsa sesi agar data penghitung tidak terus menumpuk.
+Untuk saat ini, fitur 20 pesan per sesi sudah berhasil diuji pada lingkungan lokal.

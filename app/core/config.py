@@ -38,11 +38,14 @@ class Settings:
     APP_HOST: str = os.getenv("APP_HOST", "0.0.0.0").strip()
     APP_PORT: int = int(os.getenv("APP_PORT", "8000"))
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO").strip().upper()
+    MAX_MESSAGES_PER_SESSION: int = int(
+        os.getenv("MAX_MESSAGES_PER_SESSION", "20")
+    )
 
     # Path artefak produksi & dummy dataset
     NBQ_MODEL_PATH: Path = _resolve_path("NBQ_MODEL_PATH", "ai-ae-1/models/nbq_tfidf_lr.joblib")
     LLM_PROMPT_PATH: Path = _resolve_path("LLM_PROMPT_PATH", "ai-ae-1/prompts/prompt_final.txt")
-    DUMMY_PRODUCTS_PATH: Path = _resolve_path("DUMMY_PRODUCTS_PATH", "ai-ae-1/data/dummy_products.json")
+    DUMMY_PRODUCTS_PATH: Path = _resolve_path("DUMMY_PRODUCTS_PATH","ai-ae-1/data/dummy_dataset_buket.csv")
 
     # Pengaturan rekomendasi & 2D Canvas Builder
     MAX_RECOMMENDED_PRODUCTS: int = int(os.getenv("MAX_RECOMMENDED_PRODUCTS", "3"))

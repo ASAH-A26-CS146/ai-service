@@ -1,5 +1,6 @@
-"""Layanan katalog produk buket berbasis dummy_products.json dengan tiered matching anti-kosong."""
+"""Layanan katalog produk buket berbasis CSV dengan tiered matching anti-kosong."""
 
+import csv
 import json
 import re
 from pathlib import Path
@@ -209,24 +210,97 @@ def _validate_products(items: Any) -> List[Dict[str, Any]]:
     return validated
 
 
+def _validate_csv_products(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Mengubah baris CSV dummy_dataset_buket.csv ke format internal katalog."""
+    required_columns = {
+        "id", "nama_buket", "deskripsi", "acara",
+        "warna", "harga", "stok", "gambar",
+    }
+    if not rows:
+        raise ValueError("Dataset CSV kosong atau tidak memiliki baris produk.")
+
+    missing = required_columns - set(rows[0].keys())
+    if missing:
+        raise ValueError(f"Kolom wajib CSV tidak ditemukan: {sorted(missing)}")
+
+    products: List[Dict[str, Any]] = []
+    seen_ids: Set[str] = set()
+
+    for idx, row in enumerate(rows, start=2):
+        pid = str(row.get("id", "")).strip()
+        if not pid or " " in pid:
+            raise ValueError(f"ID produk tidak valid pada baris CSV {idx}: {pid!r}")
+        if pid in seen_ids:
+            raise ValueError(f"Ditemukan ID produk duplikat di CSV: {pid!r}")
+        seen_ids.add(pid)
+
+        try:
+            price = int(float(str(row.get("harga", "")).strip()))
+            stock = int(float(str(row.get("stok", "")).strip()))
+        except (TypeError, ValueError):
+            raise ValueError(f"Harga atau stok tidak valid pada baris CSV {idx}.")
+
+        if price <= 0:
+            raise ValueError(f"Harga produk {pid} harus lebih dari 0.")
+        if stock < 0:
+            raise ValueError(f"Stok produk {pid} tidak boleh negatif.")
+
+        occasion_values = [
+            normalize_occasion(value.strip())
+            for value in re.split(r"[,;|]", str(row.get("acara", "")))
+            if value.strip()
+        ]
+        color_values = [
+            value.strip().lower()
+            for value in re.split(r"[,;|]", str(row.get("warna", "")))
+            if value.strip()
+        ]
+
+        products.append({
+            "id": pid,
+            "name": str(row.get("nama_buket", "")).strip(),
+            "occasions": occasion_values,
+            "price": price,
+            "color_palette": color_values,
+            "short_description": str(row.get("deskripsi", "")).strip(),
+            "is_available": stock > 0,
+            "stock": stock,
+            "image": str(row.get("gambar", "")).strip(),
+        })
+
+    return _validate_products(products)
+
+
 def load_products(
     products_path: Optional[Path] = None,
     force_reload: bool = False,
 ) -> List[Dict[str, Any]]:
-    """Memuat dan memvalidasi dummy_products.json sekali ke memori."""
+    """Memuat katalog CSV (atau JSON lama) sekali ke memori."""
     global _products_cache, _catalog_meta
     if _products_cache is not None and not force_reload:
         return _products_cache
 
     target_path = Path(products_path or settings.DUMMY_PRODUCTS_PATH)
-    with target_path.open("r", encoding="utf-8") as f:
-        raw_data = json.load(f)
+    suffix = target_path.suffix.lower()
 
-    validated = _validate_products(raw_data)
+    if suffix == ".csv":
+        with target_path.open("r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            validated = _validate_csv_products(list(reader))
+    elif suffix == ".json":
+        with target_path.open("r", encoding="utf-8") as f:
+            raw_data = json.load(f)
+        validated = _validate_products(raw_data)
+    else:
+        raise ValueError(
+            f"Format katalog tidak didukung: {suffix}. Gunakan file .csv atau .json."
+        )
+
     _products_cache = validated
     _catalog_meta = {
         "catalog_count": len(validated),
         "unique_ids_valid": True,
+        "source_file": target_path.name,
     }
     return _products_cache
 

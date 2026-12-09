@@ -28,6 +28,7 @@ async def lifespan(app: FastAPI):
     app.state.prompt_loaded = False
     app.state.catalog_count = 0
     app.state.unique_ids_valid = False
+    app.state.session_message_counts = {}
 
     try:
         app.state.nbq_model = load_nbq_model(settings.NBQ_MODEL_PATH)
