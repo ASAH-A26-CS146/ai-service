@@ -1,0 +1,23 @@
+[Unit]
+Description=BloomCraft AI FastAPI Inference Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/bloomcraft/ai-service
+EnvironmentFile=/opt/bloomcraft/ai-service/.env
+ExecStart=/opt/bloomcraft/ai-service/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Hardening dasar
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

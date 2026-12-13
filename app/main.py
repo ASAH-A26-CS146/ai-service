@@ -4,6 +4,8 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.v1.chat import router as chat_router
 from app.core.config import settings
@@ -11,6 +13,11 @@ from app.ml.src.llm import load_prompt
 from app.ml.src.predict import load_nbq_model
 from app.schemas.chat import HealthResponse
 from app.services.catalog_service import get_catalog_status, load_products
+from app.services.rate_limiter import (
+    check_chat_rate_limit,
+    check_selection_rate_limit,
+    extract_client_ip,
+)
 
 from app.core.logging_config import setup_logging
 
@@ -28,7 +35,6 @@ async def lifespan(app: FastAPI):
     app.state.prompt_loaded = False
     app.state.catalog_count = 0
     app.state.unique_ids_valid = False
-    app.state.session_message_counts = {}
 
     try:
         app.state.nbq_model = load_nbq_model(settings.NBQ_MODEL_PATH)
@@ -39,13 +45,14 @@ async def lifespan(app: FastAPI):
         app.state.prompt_loaded = bool(app.state.prompt_text.strip())
         logger.info("System prompt berhasil dimuat dari %s", settings.LLM_PROMPT_PATH)
 
-        app.state.catalog_products = load_products(settings.DUMMY_PRODUCTS_PATH, force_reload=True)
+        app.state.catalog_products = load_products(force_reload=True)
         catalog_meta = get_catalog_status()
         app.state.catalog_count = catalog_meta["catalog_count"]
         app.state.unique_ids_valid = catalog_meta["unique_ids_valid"]
         logger.info(
-            "Dummy dataset produk dimuat: %s item (unique_ids_valid=%s)",
+            "Katalog produk dimuat: %s item (source=%s, unique_ids_valid=%s)",
             app.state.catalog_count,
+            catalog_meta.get("catalog_source", "fallback_local"),
             app.state.unique_ids_valid,
         )
     except Exception:
@@ -64,6 +71,63 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+cors_origins = settings.cors_origins_list
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_credentials="*" not in cors_origins,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Accept", "Authorization", "Content-Type"],
+)
+
+
+@app.middleware("http")
+async def rate_limit_middleware(request: Request, call_next):
+    """Membatasi frekuensi request per IP pada endpoint publik /api/v1/chat dan /api/v1/selection."""
+    if request.method == "POST":
+        path = request.url.path.rstrip("/")
+        client_host = request.client.host if request.client else None
+        client_ip = extract_client_ip(request.headers, fallback_host=client_host)
+
+        if path == "/api/v1/chat":
+            allowed, retry_after = check_chat_rate_limit(client_ip)
+            if not allowed:
+                logger.warning(
+                    "Rate limit /api/v1/chat terlampaui (ip=%s, retry_after=%ds)",
+                    client_ip,
+                    retry_after,
+                )
+                pesan = (
+                    "Permintaan terlalu banyak dalam waktu singkat. "
+                    f"Silakan tunggu sekitar {retry_after} detik lalu coba lagi, "
+                    "atau langsung hubungi admin Kembang Berseri melalui WhatsApp."
+                )
+                return JSONResponse(
+                    status_code=429,
+                    headers={"Retry-After": str(retry_after)},
+                    content={"success": False, "message": pesan, "detail": pesan},
+                )
+        elif path == "/api/v1/selection":
+            allowed, retry_after = check_selection_rate_limit(client_ip)
+            if not allowed:
+                logger.warning(
+                    "Rate limit /api/v1/selection terlampaui (ip=%s, retry_after=%ds)",
+                    client_ip,
+                    retry_after,
+                )
+                pesan = (
+                    "Terlalu banyak pilihan dikirim dalam waktu singkat. "
+                    f"Silakan tunggu sekitar {retry_after} detik sebelum mencoba kembali."
+                )
+                return JSONResponse(
+                    status_code=429,
+                    headers={"Retry-After": str(retry_after)},
+                    content={"success": False, "message": pesan, "detail": pesan},
+                )
+
+    return await call_next(request)
+
+
 app.include_router(chat_router, prefix="/api/v1", tags=["Chat"])
 
 
@@ -79,8 +143,10 @@ def home():
 def health(request: Request):
     model_loaded = bool(getattr(request.app.state, "model_loaded", False))
     prompt_loaded = bool(getattr(request.app.state, "prompt_loaded", False))
-    catalog_count = int(getattr(request.app.state, "catalog_count", 0))
-    unique_ids_valid = bool(getattr(request.app.state, "unique_ids_valid", False))
+    catalog_meta = get_catalog_status()
+    catalog_count = int(catalog_meta.get("catalog_count", 0))
+    unique_ids_valid = bool(catalog_meta.get("unique_ids_valid", False))
+    catalog_source = str(catalog_meta.get("catalog_source", "fallback_local"))
 
     is_healthy = model_loaded and prompt_loaded and catalog_count > 0 and unique_ids_valid
     return HealthResponse(
@@ -91,14 +157,17 @@ def health(request: Request):
         prompt_loaded=prompt_loaded,
         catalog_count=catalog_count,
         unique_ids_valid=unique_ids_valid,
+        catalog_source=catalog_source,
     )
 
 
 @app.get("/dataset")
 def list_dataset(request: Request):
-    products = getattr(request.app.state, "catalog_products", None) or load_products()
+    products = load_products()
+    catalog_meta = get_catalog_status()
     return {
         "success": True,
+        "catalog_source": catalog_meta.get("catalog_source", "fallback_local"),
         "total_produk": len(products),
         "produk": products,
     }
