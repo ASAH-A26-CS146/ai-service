@@ -114,8 +114,14 @@ def validasi(data):
 
     anggaran = data.get("anggaran")
     try:
+        if isinstance(anggaran, bool):
+            raise ValueError
         if isinstance(anggaran, str):
-            anggaran = re.sub(r"\D", "", anggaran)
+            s = anggaran.strip()
+            if s.startswith("-"):
+                raise ValueError
+            s = re.sub(r"[.,]\d{1,2}$", "", s)
+            anggaran = re.sub(r"\D", "", s)
         anggaran = int(anggaran)
         if anggaran < 1000:
             anggaran = None
