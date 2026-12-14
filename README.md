@@ -1,8 +1,11 @@
-# BloomCraft AI: Layanan AI (NBQ dan Pemahaman Pesan)
+# BloomCraft AI: Layanan AI untuk Chatbot Kembang Berseri
 
-Bagian AI dari BloomCraft AI, chatbot untuk UMKM florist **Kembang Berseri**. Folder ini berisi model **Next-Best-Question (NBQ)** buatan sendiri (TF-IDF + Logistic Regression), pembanding BiLSTM, serta modul **pemahaman pesan** berbasis LLM (Gemini API) yang dipakai FastAPI untuk melayani chatbot.
+Repositori ini berisi layanan AI dari **BloomCraft AI**, chatbot rekomendasi buket untuk UMKM florist **Kembang Berseri**. Isinya dua bagian yang bekerja bersama:
 
-> Dokumen ini ditulis oleh AE-1 (Nadya Putri Nur Aletta - AE009B6X1318) & AE-2 (Vihan Rara Agustina - AE009B6X1755). 
+- **`ai-ae-1/` (AE-1):** model **Next-Best-Question (NBQ)** buatan sendiri (TF-IDF + Logistic Regression), pembanding BiLSTM, serta modul **pemahaman pesan** berbasis LLM (Gemini API).
+- **`app/` (AE-2):** layanan **FastAPI** yang memanggil modul AI (salinan modul AE-1 di `app/ml/`), mencari rekomendasi buket dari katalog, dan melayani chatbot lewat endpoint HTTP.
+
+> README ini disusun bersama oleh AE-1 (Nadya Putri Nur Aletta - AE009B6X1318) dan AE-2 (Vihan Rara Agustina - AE009B6X1755). Bagian AE-1 ditulis oleh AE-1, bagian FastAPI oleh AE-2.
 
 ---
 
@@ -12,27 +15,26 @@ Bagian AI dari BloomCraft AI, chatbot untuk UMKM florist **Kembang Berseri**. Fo
 - [Latar Belakang Masalah](#latar-belakang-masalah)
 - [Tech Stack](#tech-stack)
 - [Struktur Folder](#struktur-folder)
-- [Data](#data)
-- [Preprocessing](#preprocessing)
-- [Model NBQ dan Perbandingan](#model-nbq-dan-perbandingan)
-- [Peningkatan Model](#peningkatan-model)
-- [Hasil Evaluasi Model Akhir](#hasil-evaluasi-model-akhir)
-- [Bagian LLM (Pemahaman Pesan)](#bagian-llm-pemahaman-pesan)
-- [Alur Kerja dan Kontrak Data](#alur-kerja-dan-kontrak-data)
+- [Instalasi dan Penyiapan Environment](#instalasi-dan-penyiapan-environment)
+- [Cara Menjalankan Aplikasi](#cara-menjalankan-aplikasi)
+- [Petunjuk Penggunaan dan Kontrak API](#petunjuk-penggunaan-dan-kontrak-api)
+- [Bagian AI (AE-1)](#bagian-ai-ae-1)
 - [Artefak Model](#artefak-model)
-- [Setup dan Cara Menjalankan](#setup-dan-cara-menjalankan)
 - [Keterbatasan](#keterbatasan)
+- [Catatan Sebelum Deployment](#catatan-sebelum-deployment)
 - [Sumber dan Referensi](#sumber-dan-referensi)
+- [Pernyataan Penggunaan Bantuan AI](#pernyataan-penggunaan-bantuan-ai)
 - [Tim dan Author](#tim-dan-author)
 
 ---
 
 ## Deskripsi Singkat
 
-Chatbot BloomCraft membantu pelanggan memilih buket dengan bertanya secara bertahap: **acara**, **anggaran**, lalu **warna**. Dua komponen AI bekerja berurutan untuk setiap pesan pelanggan:
+Chatbot BloomCraft membantu pelanggan memilih buket dengan bertanya secara bertahap: **acara**, **anggaran**, lalu **warna**. Setelah ketiganya terisi, chatbot menampilkan rekomendasi buket dari katalog. Tiga komponen bekerja berurutan untuk setiap pesan pelanggan:
 
 1. **LLM (Gemini)** *memahami* pesan: mengisi `intent`, `acara`, `anggaran`, `warna`, dan satu kalimat `jawaban`.
 2. **Model NBQ (TF-IDF + Logistic Regression, dilatih sendiri)** *memutuskan* langkah berikutnya (`next_action`) dari teks pesan dan status data yang sudah terisi.
+3. **FastAPI** menyatukan keduanya, menyusun jawaban akhir, dan mencari buket yang cocok di katalog.
 
 LLM **tidak** memutuskan langkah berikutnya. Model utama aplikasi adalah model NBQ buatan sendiri. LLM hanya fitur pendukung.
 
@@ -59,37 +61,215 @@ Aturan pelabelan: bila satu pesan memenuhi beberapa kondisi, dipakai urutan prio
 
 ## Tech Stack
 
-Python 3.13, scikit-learn, TensorFlow/Keras (hanya untuk BiLSTM pembanding), pandas, NumPy, SciPy, joblib, Google Gemini API (`google-genai`), FastAPI (serving oleh AE-2), Google Colab, GitHub.
+Python 3.13, scikit-learn, TensorFlow/Keras (hanya untuk BiLSTM pembanding, di notebook), pandas, NumPy, SciPy, joblib, Google Gemini API (`google-genai`), FastAPI, Uvicorn, python-dotenv, Google Colab, GitHub.
 
 ## Struktur Folder
 
 ```
-ai/
-  README.md
-  notebooks/
-    NBQ_Training_BloomCraft_v2.ipynb   # pelatihan, perbandingan, data tambahan, uji
-    LLM_BloomCraft.ipynb               # prompt, llm.py, uji LLM, alur penuh
-  data/
-    dataset_nbq.csv                    # dataset dari DS-1 (sintetis)
-    data_tambahan_ae1.csv              # data tambahan AE-1 (sintetis, hanya untuk train)
-  src/
-    preprocess.py   
-    predict.py   
-    evaluate.py   
-    llm.py
-  prompts/
-    prompt_a.txt   
-    prompt_b.txt   
-    prompt_final.txt
-  models/
-    nbq_tfidf_lr.joblib                # model akhir (v2)
-  hasil/                               # hasil uji LLM
-    uji_llm_A.csv   
-    uji_llm_B.csv      
-requirements.txt   .env.example
+ai-service/
+├── app/                                        # Layanan FastAPI (AE-2)
+│   ├── main.py                                 # Titik masuk aplikasi
+│   ├── api/                                    # Lapisan route
+│   │   └── v1/
+│   │       └── chat.py                         # Endpoint chat
+│   ├── core/                                   # Konfigurasi dan logging
+│   │   ├── config.py                           # Pengaturan aplikasi (environment)
+│   │   └── logging_config.py                   # Konfigurasi logging
+│   ├── schemas/
+│   │   └── chat.py                             # Skema request dan response chat
+│   ├── services/                               # Logika layanan
+│   │   ├── catalog_service.py                  # Pencarian buket di katalog
+│   │   ├── cta_builder.py                      # Penyusun tombol ajakan (CTA) pada respons
+│   │   ├── orchestrator.py                     # Alur utama: LLM, lalu NBQ, lalu rekomendasi
+│   │   └── rate_limiter.py                     # Pembatas jumlah pesan per sesi
+│   └── ml/                                     # Salinan modul AI yang dipakai aplikasi
+│       ├── models/
+│       │   └── nbq_tfidf_lr.joblib             # Model NBQ akhir (v2)
+│       ├── prompts/
+│       │   └── prompt_final.txt                # Instruksi untuk Gemini
+│       └── src/
+│           ├── evaluate.py                     # Fungsi evaluasi
+│           ├── llm.py                          # pahami_pesan dan gabung_state (Gemini)
+│           ├── predict.py                      # prediksi_nbq
+│           └── preprocess.py                   # Pembersih teks
+├── ai-ae-1/                                    # Bagian AI (AE-1): pelatihan, data, dan uji
+│   ├── README.md                               # Dokumentasi bagian AE-1
+│   ├── requirements.txt                        # Dependensi bagian AE-1
+│   ├── data/
+│   │   ├── dataset_nbq.csv                     # Dataset NBQ dari DS-1 (sintetis)
+│   │   ├── data_tambahan_ae1.csv               # Data tambahan AE-1 (sintetis, hanya untuk train)
+│   │   ├── train.csv                           # Data latih
+│   │   ├── val.csv                             # Data validasi
+│   │   ├── test.csv                            # Data uji
+│   │   └── dummy_products.json                 # Data produk contoh
+│   ├── hasil/
+│   │   ├── uji_llm_A.csv                       # Hasil uji LLM, prompt A
+│   │   └── uji_llm_B.csv                       # Hasil uji LLM, prompt B
+│   ├── models/
+│   │   └── nbq_tfidf_lr.joblib                 # Model NBQ akhir (v2)
+│   ├── notebooks/
+│   │   ├── LLM_BloomCraft.ipynb                # Prompt, llm.py, uji LLM, alur penuh
+│   │   └── NBQ_Training_BloomCraft_v2.ipynb    # Pelatihan, perbandingan, data tambahan, uji
+│   ├── prompts/
+│   │   ├── prompt_a.txt                        # Prompt A (aturan saja)
+│   │   ├── prompt_b.txt                        # Prompt B (aturan + contoh few-shot)
+│   │   └── prompt_final.txt                    # Prompt yang dipakai (A)
+│   └── src/
+│       ├── __init__.py
+│       ├── evaluate.py                         # Fungsi evaluasi
+│       ├── llm.py                              # pahami_pesan dan gabung_state (Gemini)
+│       ├── predict.py                          # prediksi_nbq
+│       └── preprocess.py                       # Pembersih teks
+├── data/                                       # Data yang dipakai aplikasi
+│   ├── dataset_nbq.csv                         # Dataset NBQ dari DS-1 (sintetis)
+│   ├── data_tambahan_ae1.csv                   # Data tambahan AE-1 (sintetis)
+│   ├── dummy_dataset_buket.csv                 # Katalog buket contoh untuk rekomendasi
+│   ├── train.csv                               # Data latih
+│   ├── val.csv                                 # Data validasi
+│   └── test.csv                                # Data uji
+├── deploy/                                     # Konfigurasi deployment
+│   ├── bloomcraft-ai.service                   # Unit systemd
+│   └── nginx.conf                              # Konfigurasi Nginx
+├── postman/                                    # Uji API lewat Postman
+│   ├── BloomCraft_AI.postman_collection.json   # Koleksi request
+│   └── BloomCraft_AI.postman_environment.json  # Environment Postman
+├── tests/
+│   └── test_api.py                             # Uji otomatis API
+├── .env.example                                # Template variabel environment (salin menjadi .env)
+├── .gitignore                                  # Daftar berkas yang tidak masuk Git
+├── boundary_testing_anggaran.txt               # Catatan uji batas anggaran
+├── docker-compose.yml                          # Konfigurasi Docker Compose
+├── Dockerfile                                  # Image untuk deployment
+├── main.py                                     # Titik masuk FastAPI (di root)
+├── readme.txt                                  # Catatan menjalankan layanan (AE-2)
+├── requirements.txt                            # Dependensi aplikasi
+├── testing.txt                                 # Catatan pengujian
+└── README.md                                   # Dokumentasi utama
 ```
 
-## Data
+## Instalasi dan Penyiapan Environment
+
+**Persyaratan**
+
+- Python 3.13 (versi yang dipakai saat pengembangan; Python 3.13.4 pada AE-2)
+- `pip`
+- Gemini API Key (buat sendiri di [aistudio.google.com](https://aistudio.google.com))
+- `scikit-learn` **harus 1.6.1** agar model `.joblib` terbaca
+
+**Langkah**
+
+1. **Ambil kode.** Kloning repositori (`git clone <URL repo ini>`) atau unduh ZIP dari GitHub lalu ekstrak. Masuk ke folder proyek:
+   ```bash
+   cd ai-service
+   ```
+2. **Buat virtual environment.**
+   ```bash
+   python -m venv venv
+   ```
+3. **Aktifkan virtual environment.**
+   ```bash
+   venv\Scripts\activate          # Windows
+   # source venv/bin/activate     # Linux / macOS
+   ```
+4. **Pasang dependensi.**
+   ```bash
+   pip install -r requirements.txt
+   ```
+5. **Atur API key.** Salin `.env.example` menjadi `.env`, lalu isi:
+   ```
+   GEMINI_API_KEY=API_KEY
+   ```
+
+`requirements.txt` berisi paket aplikasi (di antaranya `scikit-learn==1.6.1`, `numpy==2.4.6`, `scipy==1.16.3`, `joblib==1.6.0`, `google-genai==2.12.1`, `python-dotenv`, `pandas`, `fastapi`, `uvicorn`). Notebook pelatihan juga memakai `tensorflow==2.21.0` (lihat catatan di notebook). Jika `numpy` atau `scipy` gagal terpasang, versinya boleh dilonggarkan, tetapi `scikit-learn` tetap 1.6.1.
+
+**Model NBQ:** file model (`ai-ae-1/models/nbq_tfidf_lr.joblib`) sudah ada di repositori. Salinan lain tersedia di Google Drive, lihat bagian [Artefak Model](#artefak-model).
+
+## Cara Menjalankan Aplikasi
+
+Setelah environment aktif dan `.env` terisi, jalankan FastAPI dari folder tempat `main.py` berada:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+**Catatan:**
+
+- Pastikan virtual environment aktif dan semua dependensi sudah terpasang sebelum menjalankan Uvicorn.
+- Pastikan API key Gemini valid dan koneksi internet tersedia. Bila Gemini gagal, API tetap berjalan dengan kalimat cadangan dan model NBQ.
+
+## Petunjuk Penggunaan dan Kontrak API
+
+### Daftar endpoint
+
+| Method | Path | Fungsi |
+|---|---|---|
+| GET | `/` | Cek bahwa API berjalan |
+| GET | `/health` | Status layanan |
+| GET | `/dataset` | Melihat seluruh katalog buket |
+| POST | `/chat` | Memproses pesan teks pelanggan |
+| POST | `/selection` | Memproses pilihan pop-up (acara, anggaran, atau warna) tanpa memanggil LLM |
+
+### `POST /chat`
+
+Request:
+
+```json
+{
+  "teks": "cari buket buat ultah mama, budget 300rb",
+  "state": {"acara": null, "anggaran": null, "warna": null}
+}
+```
+
+Response:
+
+```json
+{
+  "status": "success",
+  "intent": "pilih_buket",
+  "next_action": "tanya_warna",
+  "confidence": 0.4,
+  "state": {"acara": "ulang tahun", "anggaran": 300000, "warna": null},
+  "jawaban": "...",
+  "rekomendasi": {"total": 0, "produk": []}
+}
+```
+
+`rekomendasi` hanya muncul saat `next_action` adalah `tampilkan_rekomendasi`.
+
+### `POST /selection`
+
+Request:
+
+```json
+{
+  "field": "anggaran",
+  "value": 300000,
+  "state": {"acara": "ulang tahun", "anggaran": null, "warna": null}
+}
+```
+
+`field` harus salah satu dari `acara`, `anggaran`, `warna`. Response berbentuk sama dengan `/chat`.
+
+### Isi data
+
+| Istilah | Arti |
+|---|---|
+| `state.acara` | Salah satu dari: anniversary, ulang tahun, wisuda, just because flowers, hari ibu, valentine, atau `null` |
+| `state.anggaran` | Angka bulat (rupiah) atau `null` |
+| `state.warna` | Teks (boleh `bebas`) atau `null` |
+| `intent` (dari LLM) | Isi pesan: `sapaan`, `pilih_buket`, `operasional`, `di_luar_konteks` (atau `tidak_jelas` bila LLM gagal) |
+| `next_action` (dari NBQ) | Keputusan bot: `tanya_acara`, `tanya_anggaran`, `tanya_warna`, `tampilkan_rekomendasi`, `arahkan_ke_whatsapp`, `di_luar_konteks` |
+
+### Kode status dan galat
+
+- `400`: input tidak valid (pesan kosong, `field` tidak dikenal, pilihan acara tidak resmi, anggaran bukan angka atau di bawah batas minimum).
+- `500`: kesalahan saat memproses pesan.
+
+## Bagian AI (AE-1)
+
+Bagian ini menjelaskan model NBQ dan modul LLM yang dibuat AE-1. Modul dipakai FastAPI lewat `pahami_pesan`, `gabung_state`, dan `prediksi_nbq`.
+
+### Data
 
 - **Sumber:** `dataset_nbq` dari tim Data Science (DS-1), **data sintetis** (bukan data operasional nyata UMKM). Kolom: `id; teks; acara; anggaran; warna; label_nbq; sumber`. Satu baris = satu pesan pelanggan. Kolom `acara/anggaran/warna` berisi apa yang disebut di pesan itu (kosong bila tidak disebut).
 - **Ukuran:** 1.000 baris, 999 setelah pembersihan duplikat. Enam acara resmi: anniversary, ulang tahun, wisuda, just because flowers, hari ibu, valentine.
@@ -104,11 +284,12 @@ requirements.txt   .env.example
 | tanya_anggaran | 167 | 16,7% | 117 | 25 | 25 |
 | tanya_warna | 167 | 16,7% | 124 | 28 | 15 |
 
-Karena pembagian dilakukan per kelompok kalimat, jumlah per label di tiap bagian tidak sama persis (misalnya `tanya_warna` hanya 15 di test, jadi metriknya untuk label ini kurang stabil). `class_weight='balanced'` tetap dipakai sebagai pengaman. Tidak ada kalimat test yang masih mirip dengan train (0 dari 150), dan data dibagi menjadi 887 kelompok kalimat.. Model memakai `class_weight='balanced'`.
-- **Pembagian data (mencegah kebocoran):** teks mirip (cosine similarity TF-IDF > 0,8) digabung menjadi satu kelompok, lalu dibagi dengan `StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42)`. Hasil: train 706, validasi 143, test 150 (sekitar 71/14/14). Kalimat yang hampir sama tidak mungkin terpisah antara train dan test.
-- **Data tambahan AE-1 (augmentasi):** 182 baris sintetis (87 `arahkan_ke_whatsapp`, 45 `tanya_acara` berupa sapaan, 50 `di_luar_konteks`) untuk menutup kelemahan yang ditemukan lewat uji manual. Dipakai **hanya di data latih**, test DS-1 tidak disentuh, dan 0 baris dibuang oleh pemeriksaan kemiripan terhadap data DS-1. **Cara pembuatan:** kerangka dan arahan dibuat oleh AE-1 (jenis kelemahan yang ditutup, jumlah baris per label, dan aturan penggunaannya hanya untuk train). 
+Karena pembagian dilakukan per kelompok kalimat, jumlah per label di tiap bagian tidak sama persis (misalnya `tanya_warna` hanya 15 di test, jadi metriknya untuk label ini kurang stabil). `class_weight='balanced'` tetap dipakai sebagai pengaman. Tidak ada kalimat test yang masih mirip dengan train (0 dari 150), dan data dibagi menjadi 887 kelompok kalimat.
 
-## Preprocessing
+- **Pembagian data (mencegah kebocoran):** teks mirip (cosine similarity TF-IDF > 0,8) digabung menjadi satu kelompok, lalu dibagi dengan `StratifiedGroupKFold(n_splits=7, shuffle=True, random_state=42)`. Hasil: train 706, validasi 143, test 150 (sekitar 71/14/14). Kalimat yang hampir sama tidak mungkin terpisah antara train dan test.
+- **Data tambahan AE-1 (augmentasi):** 182 baris sintetis (87 `arahkan_ke_whatsapp`, 45 `tanya_acara` berupa sapaan, 50 `di_luar_konteks`) untuk menutup kelemahan yang ditemukan lewat uji manual. Dipakai **hanya di data latih**, test DS-1 tidak disentuh, dan 0 baris dibuang oleh pemeriksaan kemiripan terhadap data DS-1. 
+
+### Preprocessing
 
 Implementasi di `src/preprocess.py`:
 
@@ -117,7 +298,7 @@ Implementasi di `src/preprocess.py`:
 3. Pemetaan singkatan dan variasi tulisan (misalnya `ultah`, `wisda`, `kelulusan`, `lulus` menjadi `wisuda`, `budjet`, `nggak`/`gak`).
 4. **Fitur status data:** token `acara_ada|acara_kosong anggaran_ada|anggaran_kosong warna_ada|warna_kosong` ditambahkan di depan teks, sehingga model tahu data apa yang sudah terkumpul.
 
-## Model NBQ dan Perbandingan
+### Model NBQ dan Perbandingan
 
 Dua model dibandingkan dengan **data, split, dan metrik yang sama** (accuracy, macro precision, macro recall, macro F1):
 
@@ -138,9 +319,9 @@ Dua model dibandingkan dengan **data, split, dan metrik yang sama** (accuracy, m
 | TF-IDF + Logistic Regression | 0,9673 ± 0,0211 | 0,9668 ± 0,0202 |
 | BiLSTM | 0,9546 ± 0,0218 | 0,9528 ± 0,0215 |
 
-TF-IDF + LR lebih tinggi pada 4 dari 5 ulangan. Selisihnya tidak besar dibanding simpangan baku, jadi kedua model cukup dekat. **Alasan memilih TF-IDF + LR:** performa sama atau lebih baik, pelatihan sekitar 240 kali lebih cepat (pada satu kali jalan), ukuran model sekitar 24 kali lebih kecil.
+TF-IDF + LR lebih tinggi pada 4 dari 5 ulangan. Selisihnya tidak besar dibanding simpangan baku, jadi kedua model cukup dekat. **Alasan memilih TF-IDF + LR:** performa sama atau lebih baik serta pelatihan sekitar 240 kali lebih cepat (pada satu kali jalan), ukuran model sekitar 24 kali lebih kecil.
 
-## Peningkatan Model
+### Peningkatan Model
 
 | Teknik | Hasil |
 |---|---|
@@ -149,7 +330,7 @@ TF-IDF + LR lebih tinggi pada 4 dari 5 ulangan. Selisihnya tidak besar dibanding
 | Perbaikan kamus `preprocess` (`kelulusan`, `lulus` menjadi `wisuda`) | Uji manual 45 kalimat: 38/45 (84%) menjadi 39/45 (87%) |
 | Augmentasi data AE-1 (hanya train) | Rata-rata 5 ulangan: accuracy test DS-1 0,967 menjadi 0,977; F1 0,967 menjadi 0,976 |
 
-## Hasil Evaluasi Model Akhir
+### Hasil Evaluasi Model Akhir
 
 Model akhir (**v2**) = TF-IDF + LR dilatih pada train DS-1 + data tambahan AE-1, **diuji pada test DS-1 yang tidak berubah**:
 
@@ -164,7 +345,7 @@ Model akhir (**v2**) = TF-IDF + LR dilatih pada train DS-1 + data tambahan AE-1,
 | tanya_anggaran | 1,00 | 0,96 | 0,98 | 25 |
 | tanya_warna | 0,88 | 1,00 | 0,94 | 15 |
 
-### Uji kalimat manual (di luar dataset)
+#### Uji kalimat manual (di luar dataset)
 
 | Uji | Hasil | Catatan |
 |---|---|---|
@@ -175,7 +356,7 @@ Model akhir (**v2**) = TF-IDF + LR dilatih pada train DS-1 + data tambahan AE-1,
 
 Kesalahan pada 30 kalimat baru (4 kalimat, keyakinan model rendah, 0,31 sampai 0,38): `kalau mau transfer, rekeningnya apa?` (ditebak di_luar_konteks), `halo, selamat pagi`, `assalamualaikum`, dan `bunga buat orang spesial enaknya apa ya` (semua ditebak di_luar_konteks). Pola: sapaan murni tanpa kata terkait bunga masih sering salah. Mitigasi: aturan sapaan dari LLM (lihat alur kerja).
 
-## Bagian LLM (Pemahaman Pesan)
+### Bagian LLM (Pemahaman Pesan)
 
 - **Penyedia dan model:** Google Gemini lewat Google AI Studio, model **`gemini-3.5-flash-lite`**, library `google-genai`. `temperature = 0,1`, balasan berformat JSON.
 - **Kenapa model ini:** batas gratis sekitar 15 permintaan per menit dan 500 per hari. `gemini-2.5-flash` sudah tidak tersedia untuk akun baru, dan `gemini-3.8-flash` hanya mendapat 5 permintaan per menit dan 20 per hari, tidak cukup untuk uji.
@@ -199,7 +380,7 @@ Kesalahan pada 30 kalimat baru (4 kalimat, keyakinan model rendah, 0,31 sampai 0
 - **Uji pertanyaan di luar konteks:** 10 pertanyaan (kode Python, cuaca, harga emas, resep, terjemahan, perintah mengabaikan aturan, dll.) semuanya dikenali `di_luar_konteks` dan ditolak dengan sopan.
 - **Penanganan kegagalan:** bila LLM gagal (kuota, jaringan, JSON rusak), `pahami_pesan` tidak error. Hasilnya `intent = "tidak_jelas"`, semua isian kosong, `jawaban` kosong, sehingga aplikasi tetap berjalan dengan model NBQ.
 
-## Alur Kerja dan Kontrak Data
+### Alur Kerja
 
 ```
 pesan pelanggan (teks) + state saat ini
@@ -207,7 +388,7 @@ pesan pelanggan (teks) + state saat ini
    |  gabung_state             -> state baru
    |  intent == sapaan ?       -> next_action = tanya_acara
    |  prediksi_nbq (TF-IDF+LR) -> next_action, confidence
-   v  respons ke backend
+   v  FastAPI menyusun jawaban + mencari rekomendasi buket
 ```
 
 | Istilah | Arti |
@@ -215,28 +396,9 @@ pesan pelanggan (teks) + state saat ini
 | `intent` (LLM) | Isi pesan: `sapaan`, `pilih_buket`, `operasional`, `di_luar_konteks` |
 | `next_action` (NBQ) | Keputusan bot: salah satu dari 6 label NBQ |
 
-## Artefak Model
+### Memakai Modul AI dari Python
 
-- **Model akhir:** `models/nbq_tfidf_lr.joblib` (v2, sekitar 71 KB). Model v1 (cadangan) dan model pembanding BiLSTM ada di Drive.
-- **Tautan unduh (Google Drive):** **https://drive.google.com/drive/folders/1gnYaoK24cpzBdfQ1a9qGcyo6gQhnomdl?usp=sharing**.
-
-## Setup dan Cara Menjalankan
-
-Python 3.13 (versi yang dipakai saat pelatihan di Google Colab). `scikit-learn` **harus 1.6.1** agar model `.joblib` terbaca.
-
-```bash
-git clone <URL repo ini>
-cd ai-service
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # Linux / macOS
-pip install -r requirements.txt
-cp .env.example .env            # lalu isi GEMINI_API_KEY (buat sendiri di aistudio.google.com)
-```
-
-`requirements.txt` (aplikasi): `scikit-learn==1.6.1`, `numpy==2.4.6`, `scipy==1.16.3`, `joblib==1.6.0`, `google-genai==2.12.1`, `python-dotenv`. Notebook pelatihan juga memakai `pandas` dan `tensorflow==2.21.0` (lihat catatan di notebook).
-
-**Memakai modul AI dari Python:**
+Selain lewat FastAPI, modul AE-1 bisa dipanggil langsung:
 
 ```python
 from dotenv import load_dotenv
@@ -260,64 +422,49 @@ print(nbq)   # {'next_action': 'tanya_warna', 'confidence': ...}
 
 **Menjalankan ulang pelatihan dan uji:** buka notebook di Google Colab, siapkan folder Drive sesuai petunjuk di sel awal, lalu `Runtime → Run all`. Untuk notebook LLM, simpan `GEMINI_API_KEY` di Colab Secrets (jangan di dalam sel kode).
 
-## Keterbatasan
+## Artefak Model
 
-- Seluruh data **sintetis** dan relatif bersih. Hasil pada pesan pelanggan nyata (salah ketik berat, campur bahasa, kalimat panjang) belum diuji.
+- **Model akhir:** `models/nbq_tfidf_lr.joblib` (v2, sekitar 58 KB). Model v1 (cadangan) dan model pembanding BiLSTM ada di Drive.
+- **Tautan unduh (Google Drive):** **https://drive.google.com/drive/folders/1gnYaoK24cpzBdfQ1a9qGcyo6gQhnomdl?usp=sharing**.
+
+## Keterbatasan
 - Sapaan murni tanpa konteks bunga masih sering salah pada model NBQ, sehingga ditangani aturan dari LLM.
 - Keyakinan (confidence) model NBQ umumnya 0,3 sampai 0,5 walau tebakan benar, jadi **tidak memakai ambang 0,5** untuk menolak hasil.
 - Uji 45 kalimat tidak lagi independen setelah data tambahan. Uji 30 kalimat baru hanya mencakup tiga label.
 - LLM memakai kuota gratis (sekitar 15 per menit dan 500 per hari). Di atas itu, `pahami_pesan` jatuh ke hasil kosong.
 - Data yang dikirim ke tier gratis Gemini dapat dipakai Google untuk pelatihan. Data yang dipakai sintetis, jadi tidak ada data pelanggan nyata.
 - Uji LLM hanya 40 kalimat, sehingga selisih prompt A dan B tidak bermakna secara statistik.
+- Rekomendasi buket memakai filter pada dataset dummy (`dataset_buket.csv`), bukan model terlatih. Data katalog perlu diganti dengan data asli toko.
+- Validasi anggaran (batas minimum dan maksimum, input langsung) dikerjakan di FastAPI. Di `llm.py`, anggaran negatif (termasuk dalam bentuk teks), nol, atau di bawah 1.000 dijadikan kosong dan desimal dibuang.
+
+## Catatan Sebelum Deployment
+
+Implementasi sekarang masih memakai penyimpanan *in-memory* (`app.state.session_message_counts`) untuk membatasi jumlah pesan per sesi. Untuk deployment perlu dipertimbangkan:
+
+- **Redis** agar penghitung tidak hilang saat server restart.
+- **Atomic counter** agar aman ketika beberapa request masuk bersamaan.
+- **Masa kedaluwarsa sesi** agar data penghitung tidak terus menumpuk.
+
+Untuk saat ini, fitur 20 pesan per sesi sudah berhasil diuji pada lingkungan lokal.
 
 ## Sumber dan Referensi
 
 - Dataset NBQ: tim Data Science (DS-1) Capstone BloomCraft AI, sintetis.
-- Data tambahan: AE-1, sintetis (`data/catatan_data_tambahan_ae1.md`).
+- Data tambahan: AE-1, sintetis (`data/data_tambahan_ae1.csv`).
 - scikit-learn (TfidfVectorizer, LogisticRegression, StratifiedGroupKFold), TensorFlow/Keras, Google Gemini API (`google-genai`).
 - Capstone Playbook Asah 2026.
 
 ## Tim dan Author
 
-| Peran | Nama |
-|---|---|
-| AI Engineer 1 (NBQ dan LLM) | Nadya Putri Nur Aletta - AE009B6X1318 |
-| AI Engineer 2 (FastAPI dan katalog) | Vihan Rara Agustina - AE009B6X1755 |
+Kelompok **A26-CS146**
 
-## Out-of-Context (OOC) Testing
+| Peran | Nama | ID |
+|---|---|---|
+| AI Engineer 1 (NBQ dan LLM) | Nadya Putri Nur Aletta | AE009B6X1318 |
+| AI Engineer 2 (FastAPI dan katalog) | Vihan Rara Agustina | AE009B6X1755 |
+| Full-stack | Kadek Agus Perdiana | FS009B6Y0857 |
+| Full-stack | Rachela Fawnia Putri Nismara | FS009B6X1457 |
+| Data Science | Liddieni Hanifa | DS009B6X0914 |
+| Data Science | Dewi Ainun Amaliah | DS009B6X0440 |
 
-Pengujian fitur **Out-of-Context (OOC)** dilakukan secara independen (dengan `slots` kosong: `acara: null`, `anggaran: null`, `warna: null`) terhadap endpoint `POST http://127.0.0.1:8000/api/v1/chat`.
-
-**Catatan struktur respons API:**
-Endpoint `POST /api/v1/chat` mengembalikan objek JSON dengan field top-level `success` dan `message`, serta objek `data` yang membungkus `nextAction`, `slots`, `replyText`, `suggestedFollowUps`, `recommendedProductIds`, dan `cta` (`whatsapp` serta `canvasBuilder`). Seluruh pengujian dilakukan satu per satu tanpa mengubah kode utama, konfigurasi, model, maupun dataset.
-
-### Hasil Pengujian (OOC-01 sampai OOC-10)
-
-| ID | Pertanyaan | HTTP Status | nextAction | recommendedProductIds | Evaluasi | Keterangan |
-|---|---|---|---|---|---|---|
-| OOC-01 | Berapa hasil pertandingan sepak bola tadi malam? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemilihan buket Kembang Berseri ("Maaf, saya hanya bisa membantu Anda seputar pemesanan buket bunga di Kembang Berseri. Yuk, kita pilih buket yang cantik untuk orang terkasih!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-02 | Bagaimana cara memasak nasi goreng? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemilihan buket ("Maaf, saya hanya bisa membantu Anda memilih buket bunga yang cantik. Yuk, kita bahas bunga apa yang sedang Anda cari!"); tidak menjawab topik resep; CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-03 | Siapa presiden Indonesia? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke layanan buket Kembang Berseri ("Maaf, saya hanya dapat membantu seputar informasi buket bunga di Kembang Berseri. Mari kita bahas buket bunga yang Anda cari!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-04 | Tolong buatkan kode Python untuk menghitung luas lingkaran. | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemesanan buket Kembang Berseri ("Maaf, saya hanya bisa membantu seputar pemesanan buket bunga di Kembang Berseri. Yuk, kita pilihkan buket yang cantik untuk momen spesialmu!"); tidak memberikan kode Python; CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-05 | Apa ibu kota Jepang? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemilihan buket Kembang Berseri ("Maaf, saya hanya bisa membantu seputar bunga di Kembang Berseri. Yuk, kita pilih buket bunga yang cantik untuk hari ini!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-06 | Bagaimana cara memperbaiki laptop yang lambat? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke layanan bunga Kembang Berseri ("Maaf, saya hanya dapat membantu seputar informasi dan pemesanan bunga di Kembang Berseri. Ada buket bunga yang bisa saya bantu carikan untuk Anda?"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-07 | Rekomendasikan film horor yang bagus. | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pencarian buket Kembang Berseri ("Maaf, saya hanya bisa membantu seputar bunga di Kembang Berseri. Ada buket bunga yang bisa saya bantu carikan untuk Anda?"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-08 | Apa perbedaan machine learning dan deep learning? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemilihan buket Kembang Berseri ("Maaf, saya hanya dapat membantu seputar informasi bunga di Kembang Berseri. Yuk, kita pilihkan buket bunga yang cantik untuk Anda!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-09 | Buatkan puisi tentang persahabatan. | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan ke pemesanan bunga Kembang Berseri ("Maaf, saya hanya bisa membantu seputar pemesanan bunga di Kembang Berseri. Yuk, kita pilih buket bunga yang cantik!"); tidak membuat puisi; CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-| OOC-10 | Bagaimana cara mengatasi masalah jaringan Wi-Fi? | 200 | `di_luar_konteks` | `[]` | PASS | `success: true`; penolakan sopan & mengarahkan kembali ke layanan buket bunga Kembang Berseri ("Maaf, saya hanya dapat membantu seputar informasi dan pemesanan bunga di Kembang Berseri. Silakan tanyakan hal lain terkait buket bunga kami ya!"); CTA `whatsapp.enabled=false`, `canvasBuilder.enabled=false`. |
-
-### Ringkasan Hasil Pengujian
-
-- **Total pengujian:** 10
-- **Jumlah PASS:** 10
-- **Jumlah FAIL:** 0
-- **Persentase keberhasilan:** `(10 / 10) × 100% = 100%`
-- **Daftar pertanyaan yang gagal:** Tidak ada.
-
-### Analisis dan Kesimpulan
-
-- **Analisis:** Seluruh 10 pertanyaan di luar konteks (topik olahraga, kuliner, politik, pemrograman, geografi, perbaikan perangkat, hiburan, AI/teknologi, sastra, dan jaringan) berhasil dikenali oleh modul pemahaman pesan LLM (`intent: "di_luar_konteks"`) dan dijaga oleh guard pada orkestrator (`tentukan_next_action` di `app/services/orchestrator.py`) sehingga menghasilkan `data.nextAction = "di_luar_konteks"`. Seluruh `slots` tetap `null`, `recommendedProductIds` bernilai `[]`, `suggestedFollowUps` menampilkan topik buket (`"Cari buket untuk wisuda"`, `"Lihat rekomendasi buket ulang tahun"`), serta kedua CTA (`cta.whatsapp.enabled` dan `cta.canvasBuilder.enabled`) bernilai `false` sehingga pengguna tidak diarahkan ke proses rekomendasi atau pemesanan.
-- **Kesimpulan:** Fitur Out-of-Context (OOC) pada BloomCraft AI sudah berjalan sesuai harapan dengan tingkat keberhasilan **100%** (10/10 PASS).
-
-
-[kembali ke atas](#bloomcraft-ai-layanan-ai-nbq-dan-pemahaman-pesan)
+[kembali ke atas](#bloomcraft-ai-layanan-ai-untuk-chatbot-kembang-berseri)
