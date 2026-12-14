@@ -349,10 +349,10 @@ Model akhir (**v2**) = TF-IDF + LR dilatih pada train DS-1 + data tambahan AE-1,
 
 | Uji | Hasil | Catatan |
 |---|---|---|
-| 45 kalimat manual, model v1, kamus lama | 38/45 (84%), arahkan_ke_whatsapp hanya 0,38 | Temuan kelemahan |
+| 45 kalimat manual, model v1, kamus lama | 38/45 (84%), arahkan_ke_whatsapp hanya 0,38 | Menunjukkan kelemahan model |
 | 45 kalimat manual, model v1, kamus diperbaiki | 39/45 (87%) | |
-| 45 kalimat manual, model v2 | 45/45 (100%) | **Tidak independen**: data tambahan membahas topik yang sama. Jangan dibaca sebagai kemampuan umum |
-| **30 kalimat baru**, model v2, dijalankan sekali | **26/30 (87%)** | Bukti yang lebih jujur |
+| 45 kalimat manual, model v2 | 45/45 (100%) | **Tidak independen:** topiknya sama dengan data tambahan, sehingga tidak mewakili kemampuan umum model |
+| **30 kalimat baru**, model v2, dijalankan sekali | **26/30 (87%)** | Pengujian yang lebih independen karena kalimatnya belum pernah dipakai untuk melatih model |
 
 Kesalahan pada 30 kalimat baru (4 kalimat, keyakinan model rendah, 0,31 sampai 0,38): `kalau mau transfer, rekeningnya apa?` (ditebak di_luar_konteks), `halo, selamat pagi`, `assalamualaikum`, dan `bunga buat orang spesial enaknya apa ya` (semua ditebak di_luar_konteks). Pola: sapaan murni tanpa kata terkait bunga masih sering salah. Mitigasi: aturan sapaan dari LLM (lihat alur kerja).
 
