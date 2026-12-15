@@ -27,6 +27,12 @@ Expected Result:
 - Komponen Gemini: configured
 - Dataset: loaded
 
+Hasil pengujian:
+- HTTP 200 OK, status: healthy
+- model_loaded: true, prompt_loaded: true
+- catalog_count: 32, catalog_source: backend_api
+- Status: LULUS
+
 ==================================================
 TC-02 – GREETING / SAPAAN
 ==================================================
@@ -52,6 +58,17 @@ Expected Result:
 - WhatsApp CTA: false
 - Canvas Builder CTA: false
 - Chatbot memberikan respons sapaan.
+
+Hasil pengujian:
+- HTTP Status: 200 OK
+- nextAction: tanya_acara
+- Semua slot bernilai null
+- recommendedProductIds: []
+- WhatsApp CTA: false
+- Canvas Builder CTA: false
+- replyText: "Halo! Selamat datang di Kembang Berseri. Buket bunganya ingin digunakan untuk acara apa kak?"
+- suggestedFollowUps: Untuk acara wisuda, Untuk ulang tahun, Untuk anniversary
+- Status: LULUS
 
 ==================================================
 TC-03 – EKSTRAKSI INFORMASI ACARA
@@ -80,6 +97,11 @@ Expected Result:
 - WhatsApp CTA: false
 - Canvas Builder CTA: false
 
+Hasil pengujian:
+- nextAction: tanya_anggaran, acara: wisuda, anggaran/warna: null
+- recommendedProductIds: [], CTA WhatsApp/Canvas: false
+- Status: LULUS
+
 ==================================================
 TC-04 – EKSTRAKSI INFORMASI ANGGARAN
 ==================================================
@@ -106,6 +128,11 @@ Expected Result:
 - recommendedProductIds: []
 - WhatsApp CTA: false
 - Canvas Builder CTA: false
+
+Hasil pengujian:
+- nextAction: tanya_warna, anggaran: 150000, warna: null
+- recommendedProductIds: [], CTA WhatsApp/Canvas: false
+- Status: LULUS
 
 ==================================================
 TC-05 – REKOMENDASI PRODUK
@@ -225,6 +252,11 @@ Expected Result:
 - Canvas Builder CTA: false
 - URL WhatsApp terbentuk dengan pesan otomatis.
 
+Hasil pengujian:
+- nextAction: arahkan_ke_whatsapp, state tetap tersimpan
+- recommendedProductIds: [], CTA WhatsApp: true (URL wa.me/62...), Canvas: false
+- Status: LULUS
+
 ==================================================
 TC-09 – PERMINTAAN KUSTOMISASI BUKET
 ==================================================
@@ -255,6 +287,12 @@ Expected Result:
   maxBudget: 150000
   baseProductId: null jika belum memilih produk dasar.
 
+Hasil pengujian:
+- nextAction: tampilkan_rekomendasi (harapan: kustomisasi_buket)
+- recommendedProductIds: 3 produk, baseProductId terisi
+- CTA Canvas: true, actionRoute: /builder, initialConfig: wisuda, putih, 150000
+- Status: SEBAGIAN (CTA Canvas sesuai; nextAction dan rekomendasi berbeda dari harapan)
+
 ==================================================
 TC-10 – PERTANYAAN DI LUAR KONTEKS
 ==================================================
@@ -280,6 +318,11 @@ Expected Result:
 - Canvas Builder CTA: false
 - Chatbot memberikan respons bahwa layanan hanya berfokus pada buket bunga Kembang Berseri.
 
+Hasil pengujian:
+- nextAction: di_luar_konteks, recommendedProductIds: [], CTA: false
+- Balasan menolak sopan dan mengarahkan kembali ke pemesanan buket
+- Status: LULUS
+
 ==================================================
 TC-11 – VALIDASI INPUT KOSONG
 ==================================================
@@ -303,6 +346,10 @@ Expected Result:
 - Error type: string_too_short
 - Pesan error: String should have at least 1 character.
 - Pesan tidak diteruskan ke Gemini.
+
+Hasil pengujian:
+- HTTP 422, error type: string_too_short
+- Status: LULUS
 
 ==================================================
 RINGKASAN PENGUJIAN
