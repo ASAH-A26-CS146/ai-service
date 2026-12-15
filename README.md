@@ -5,8 +5,6 @@ Repositori ini berisi layanan AI dari **BloomCraft AI**, chatbot rekomendasi buk
 - **`ai-ae-1/` (AE-1):** model **Next-Best-Question (NBQ)** buatan sendiri (TF-IDF + Logistic Regression), pembanding BiLSTM, serta modul **pemahaman pesan** berbasis LLM (Gemini API).
 - **`app/` (AE-2):** layanan **FastAPI** yang memanggil modul AI (salinan modul AE-1 di `app/ml/`), mencari rekomendasi buket dari katalog, dan melayani chatbot lewat endpoint HTTP.
 
-> README ini disusun bersama oleh AE-1 (Nadya Putri Nur Aletta - AE009B6X1318) dan AE-2 (Vihan Rara Agustina - AE009B6X1755). Bagian AE-1 ditulis oleh AE-1, bagian FastAPI oleh AE-2.
-
 ---
 
 ## Daftar Isi
@@ -20,10 +18,10 @@ Repositori ini berisi layanan AI dari **BloomCraft AI**, chatbot rekomendasi buk
 - [Petunjuk Penggunaan dan Kontrak API](#petunjuk-penggunaan-dan-kontrak-api)
 - [Bagian AI (AE-1)](#bagian-ai-ae-1)
 - [Artefak Model](#artefak-model)
+- [Pengujian API](#pengujian-api)
 - [Keterbatasan](#keterbatasan)
 - [Catatan Sebelum Deployment](#catatan-sebelum-deployment)
 - [Sumber dan Referensi](#sumber-dan-referensi)
-- [Pernyataan Penggunaan Bantuan AI](#pernyataan-penggunaan-bantuan-ai)
 - [Tim dan Author](#tim-dan-author)
 
 ---
@@ -123,7 +121,7 @@ ai-service/
 ├── data/                                       # Data yang dipakai aplikasi
 │   ├── dataset_nbq.csv                         # Dataset NBQ dari DS-1 (sintetis)
 │   ├── data_tambahan_ae1.csv                   # Data tambahan AE-1 (sintetis)
-│   ├── dummy_dataset_buket.csv                 # Katalog buket contoh untuk rekomendasi
+│   ├── dummy_dataset_buket.csv                 # Katalog contoh untuk uji (katalog aktif dari backend)
 │   ├── train.csv                               # Data latih
 │   ├── val.csv                                 # Data validasi
 │   └── test.csv                                # Data uji
@@ -140,7 +138,7 @@ ai-service/
 ├── boundary_testing_anggaran.txt               # Catatan uji batas anggaran
 ├── docker-compose.yml                          # Konfigurasi Docker Compose
 ├── Dockerfile                                  # Image untuk deployment
-├── main.py                                     # Titik masuk FastAPI (di root)
+├── main.py                                     # Versi lama; titik masuk aktif: app/main.py
 ├── readme.txt                                  # Catatan menjalankan layanan (AE-2)
 ├── requirements.txt                            # Dependensi aplikasi
 ├── testing.txt                                 # Catatan pengujian
@@ -151,7 +149,7 @@ ai-service/
 
 **Persyaratan**
 
-- Python 3.13 (versi yang dipakai saat pengembangan; Python 3.13.4 pada AE-2)
+- Python 3.13 (versi yang dipakai saat pengembangan; Python 3.13.4 pada AE-2). Python 3.12 juga berhasil dijalankan
 - `pip`
 - Gemini API Key (buat sendiri di [aistudio.google.com](https://aistudio.google.com))
 - `scikit-learn` **harus 1.6.1** agar model `.joblib` terbaca
@@ -179,6 +177,7 @@ ai-service/
    ```
    GEMINI_API_KEY=API_KEY
    ```
+   Periksa juga `.env.example` untuk variabel lain, misalnya `CATALOG_API_URL` (alamat katalog dari backend).
 
 `requirements.txt` berisi paket aplikasi (di antaranya `scikit-learn==1.6.1`, `numpy==2.4.6`, `scipy==1.16.3`, `joblib==1.6.0`, `google-genai==2.12.1`, `python-dotenv`, `pandas`, `fastapi`, `uvicorn`). Notebook pelatihan juga memakai `tensorflow==2.21.0` (lihat catatan di notebook). Jika `numpy` atau `scipy` gagal terpasang, versinya boleh dilonggarkan, tetapi `scikit-learn` tetap 1.6.1.
 
@@ -192,6 +191,8 @@ Setelah environment aktif dan `.env` terisi, jalankan FastAPI dari folder tempat
 uvicorn app.main:app --reload
 ```
 
+Setelah berjalan, dokumentasi interaktif (Swagger) ada di `http://127.0.0.1:8000/docs`. Dokumentasi online: [ISI LINK SWAGGERHUB].
+
 **Catatan:**
 
 - Pastikan virtual environment aktif dan semua dependensi sudah terpasang sebelum menjalankan Uvicorn.
@@ -204,39 +205,51 @@ uvicorn app.main:app --reload
 | Method | Path | Fungsi |
 |---|---|---|
 | GET | `/` | Cek bahwa API berjalan |
-| GET | `/health` | Status layanan |
-| GET | `/dataset` | Melihat seluruh katalog buket |
-| POST | `/chat` | Memproses pesan teks pelanggan |
-| POST | `/selection` | Memproses pilihan pop-up (acara, anggaran, atau warna) tanpa memanggil LLM |
+| GET | `/health` | Status layanan, model, prompt, dan katalog |
+| GET | `/dataset` | Melihat daftar katalog |
+| POST | `/api/v1/chat` | Memproses percakapan pelanggan |
+| POST | `/api/v1/selection` | Memproses pilihan pop-up pelanggan (acara, anggaran, atau warna) tanpa memanggil LLM |
 
-### `POST /chat`
+### `POST /api/v1/chat`
 
 Request:
 
 ```json
 {
-  "teks": "cari buket buat ultah mama, budget 300rb",
-  "state": {"acara": null, "anggaran": null, "warna": null}
+  "session_id": "sesi-001",
+  "message": "Saya ingin buket untuk wisuda",
+  "slots": {"acara": null, "anggaran": null, "warna": null}
 }
 ```
+
+`session_id` wajib dan dipakai untuk membatasi jumlah pesan per sesi. `message` minimal 1 karakter. Status percakapan (`slots`) dikirim ulang oleh client di setiap request.
 
 Response:
 
 ```json
 {
-  "status": "success",
-  "intent": "pilih_buket",
-  "next_action": "tanya_warna",
-  "confidence": 0.4,
-  "state": {"acara": "ulang tahun", "anggaran": 300000, "warna": null},
-  "jawaban": "...",
-  "rekomendasi": {"total": 0, "produk": []}
+  "success": true,
+  "message": "Respons AI berhasil dibuat",
+  "data": {
+    "replyText": "...",
+    "suggestedFollowUps": ["..."],
+    "recommendedProductIds": [],
+    "cta": {
+      "whatsapp": {"enabled": false, "label": "...", "templateMessage": "...", "prefilledUrl": null},
+      "canvasBuilder": {
+        "enabled": false, "label": "...", "actionRoute": null,
+        "initialConfig": {"occasion": null, "colorPalette": null, "maxBudget": null, "baseProductId": null}
+      }
+    },
+    "nextAction": "tanya_anggaran",
+    "slots": {"acara": "wisuda", "anggaran": null, "warna": null}
+  }
 }
 ```
 
-`rekomendasi` hanya muncul saat `next_action` adalah `tampilkan_rekomendasi`.
+`nextAction` adalah salah satu dari 6 label NBQ. `recommendedProductIds` terisi saat `nextAction` adalah `tampilkan_rekomendasi`.
 
-### `POST /selection`
+### `POST /api/v1/selection`
 
 Request:
 
@@ -244,26 +257,27 @@ Request:
 {
   "field": "anggaran",
   "value": 300000,
-  "state": {"acara": "ulang tahun", "anggaran": null, "warna": null}
+  "slots": {"acara": "ulang tahun", "anggaran": null, "warna": null},
+  "sessionId": "sesi-001"
 }
 ```
 
-`field` harus salah satu dari `acara`, `anggaran`, `warna`. Response berbentuk sama dengan `/chat`.
+`field` harus salah satu dari `acara`, `anggaran`, `warna`. Anggaran di bawah 1.000 ditolak (HTTP 400). Bentuk response sama dengan `/api/v1/chat`.
 
 ### Isi data
 
 | Istilah | Arti |
 |---|---|
-| `state.acara` | Salah satu dari: anniversary, ulang tahun, wisuda, just because flowers, hari ibu, valentine, atau `null` |
-| `state.anggaran` | Angka bulat (rupiah) atau `null` |
-| `state.warna` | Teks (boleh `bebas`) atau `null` |
-| `intent` (dari LLM) | Isi pesan: `sapaan`, `pilih_buket`, `operasional`, `di_luar_konteks` (atau `tidak_jelas` bila LLM gagal) |
-| `next_action` (dari NBQ) | Keputusan bot: `tanya_acara`, `tanya_anggaran`, `tanya_warna`, `tampilkan_rekomendasi`, `arahkan_ke_whatsapp`, `di_luar_konteks` |
+| `slots.acara` | Salah satu dari: anniversary, ulang tahun, wisuda, just because flowers, hari ibu, valentine, atau `null` |
+| `slots.anggaran` | Angka bulat (rupiah) atau `null` |
+| `slots.warna` | Teks (boleh `bebas`) atau `null` |
+| `nextAction` (dari NBQ) | Keputusan bot: `tanya_acara`, `tanya_anggaran`, `tanya_warna`, `tampilkan_rekomendasi`, `arahkan_ke_whatsapp`, `di_luar_konteks` |
 
-### Kode status dan galat
+### Kode status
 
-- `400`: input tidak valid (pesan kosong, `field` tidak dikenal, pilihan acara tidak resmi, anggaran bukan angka atau di bawah batas minimum).
-- `500`: kesalahan saat memproses pesan.
+- `200`: berhasil.
+- `400`: input tidak valid pada `/api/v1/selection` (misalnya `field` tidak dikenal atau anggaran di bawah batas minimum).
+- `422`: validasi request gagal (misalnya `message` kosong, error `string_too_short`).
 
 ## Bagian AI (AE-1)
 
@@ -427,15 +441,29 @@ print(nbq)   # {'next_action': 'tanya_warna', 'confidence': ...}
 - **Model akhir:** `models/nbq_tfidf_lr.joblib` (v2, sekitar 58 KB). Model v1 (cadangan) dan model pembanding BiLSTM ada di Drive.
 - **Tautan unduh (Google Drive):** **https://drive.google.com/drive/folders/1gnYaoK24cpzBdfQ1a9qGcyo6gQhnomdl?usp=sharing**.
 
+## Pengujian API
+
+Pengujian dilakukan manual lewat Swagger lokal. Rincian ada di `testing.txt` (TC-01 sampai TC-11) dan `boundary_testing_anggaran.txt` (BT-01 sampai BT-08).
+
+| Pengujian | Hasil |
+|---|---|
+| Uji API (TC-01 sampai TC-11) | 9 lulus, 1 sebagian (TC-09: `nextAction` kustomisasi berbeda dari harapan), 1 belum (TC-06: produk alternatif belum tersedia) |
+| Boundary testing anggaran (BT-01 sampai BT-08) | 2 lulus, 4 gagal, 3 perlu ditinjau. Rincian temuan ada di bagian Keterbatasan |
+
 ## Keterbatasan
+
 - Sapaan murni tanpa konteks bunga masih sering salah pada model NBQ, sehingga ditangani aturan dari LLM.
 - Keyakinan (confidence) model NBQ umumnya 0,3 sampai 0,5 walau tebakan benar, jadi **tidak memakai ambang 0,5** untuk menolak hasil.
 - Uji 45 kalimat tidak lagi independen setelah data tambahan. Uji 30 kalimat baru hanya mencakup tiga label.
 - LLM memakai kuota gratis (sekitar 15 per menit dan 500 per hari). Di atas itu, `pahami_pesan` jatuh ke hasil kosong.
 - Data yang dikirim ke tier gratis Gemini dapat dipakai Google untuk pelatihan. Data yang dipakai sintetis, jadi tidak ada data pelanggan nyata.
 - Uji LLM hanya 40 kalimat, sehingga selisih prompt A dan B tidak bermakna secara statistik.
-- Rekomendasi buket memakai filter pada dataset dummy (`dataset_buket.csv`), bukan model terlatih. Data katalog perlu diganti dengan data asli toko.
-- Validasi anggaran (batas minimum dan maksimum, input langsung) dikerjakan di FastAPI. Di `llm.py`, anggaran negatif (termasuk dalam bentuk teks), nol, atau di bawah 1.000 dijadikan kosong dan desimal dibuang.
+- Rekomendasi buket memakai filter berbasis aturan (acara, warna, anggaran) pada katalog yang diambil dari backend, bukan model terlatih. Kualitas rekomendasi bergantung pada kelengkapan data katalog (acara, warna, harga) di backend.
+- Pada jalur pesan, `llm.py` menjadikan anggaran negatif, nol, atau di bawah 1.000 kosong dan membuang desimal. Namun Gemini dapat mengekstrak angka negatif dalam pesan (misalnya "budget -50000") menjadi positif sebelum sampai ke validasi.
+- Pada jalur slot, FastAPI (`normalize_budget`) belum menerapkan batas minimum dan maksimum. Anggaran sangat kecil (misalnya Rp 1) atau string negatif ("-50000") masih diterima, dan sistem tetap menampilkan rekomendasi terdekat yang bisa melebihi anggaran.
+- Rekomendasi sengaja tidak pernah kosong: jika tidak ada produk yang sesuai acara, warna, dan anggaran, sistem menurunkan syarat bertahap sehingga produk yang tampil bisa melebihi anggaran.
+- Jika backend katalog tidak terjangkau saat layanan pertama kali menyala, katalog kosong dan rekomendasi kosong sampai backend bisa dijangkau lagi.
+- Produk alternatif ("tampilkan pilihan lainnya") belum tersedia: permintaan berulang dapat menampilkan produk yang sama.
 
 ## Catatan Sebelum Deployment
 
@@ -462,9 +490,5 @@ Kelompok **A26-CS146**
 |---|---|---|
 | AI Engineer 1 (NBQ dan LLM) | Nadya Putri Nur Aletta | AE009B6X1318 |
 | AI Engineer 2 (FastAPI dan katalog) | Vihan Rara Agustina | AE009B6X1755 |
-| Full-stack | Kadek Agus Perdiana | FS009B6Y0857 |
-| Full-stack | Rachela Fawnia Putri Nismara | FS009B6X1457 |
-| Data Science | Liddieni Hanifa | DS009B6X0914 |
-| Data Science | Dewi Ainun Amaliah | DS009B6X0440 |
 
 [kembali ke atas](#bloomcraft-ai-layanan-ai-untuk-chatbot-kembang-berseri)
